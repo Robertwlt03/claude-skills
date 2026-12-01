@@ -22,6 +22,12 @@ All notable changes to this project are listed here. The format follows
   frame refuses (dialogs, printing, downloads, mail links, iframes, clipboard outside a click),
   and where state lives. Tool pages format numbers for their language and show every state;
   charts follow one scale; an existing design system comes first. The `design` plugin is 0.2.0.
+- `ui-polish` looks at more sizes (320, about 768 and 1280 pixels, phone landscape, 200% zoom) and
+  states (offline, refused permission), measures contrast from the computed colors and quotes the
+  ratio, and checks the dark-mode basics of the browser's own parts, high contrast mode, form
+  details (keyboard type, Enter and input-method composition, forgiving formats), cut-off menus,
+  layers, interrupted gestures, `dvh`, titles and focus after a route change, plurals, and the
+  console and its own diff before it reports.
 
 ## [0.1.0] - 2026-12-01
 

@@ -42,8 +42,15 @@ Leaving is faster than arriving, about two thirds of the time. Interface motion 
   from the center.
 - Interface states use CSS transitions, which can be interrupted; keyframes restart from the
   beginning. A new state always sets its final value; never rely on an animation's end event.
-- After the first tooltip, the next ones appear without delay or animation.
-- Only `transform` and `opacity` animate. Nothing fades to below 0.2 and stays there.
+- The first tooltip waits about 400ms before it appears; after it, the next ones appear without
+  delay or animation.
+- Hover motion moves a child, never the hovered element itself, or its edge slides out from
+  under the pointer and flickers.
+- An SVG part rotates or scales around its own center when the transform sits on a `<g>` with
+  `transform-box: fill-box; transform-origin: center`.
+- Layout properties (`width`, `height`, `top`, `margin`) never animate. `transform` and `opacity`
+  are the default; a short, bounded `filter` or `clip-path` is fine. Nothing fades to below 0.2
+  and stays there. Input is never blocked while something animates.
 
 ## Reduced motion
 
