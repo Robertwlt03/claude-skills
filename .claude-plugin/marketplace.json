@@ -1,0 +1,20 @@
+{
+  "name": "robertwlt03",
+  "description": "Claude skills by Robert Walter, built one at a time.",
+  "owner": {
+    "name": "Robert Walter",
+    "url": "https://github.com/Robertwlt03"
+  },
+  "plugins": [
+    {
+      "name": "workflow",
+      "source": "./plugins/workflow",
+      "description": "Skills for the steps around writing code, starting with reviewing finished work until it is clean."
+    },
+    {
+      "name": "design",
+      "source": "./plugins/design",
+      "description": "Skills for pages and interfaces that look made for their subject, starting with pages published as Claude Artifacts."
+    }
+  ]
+}

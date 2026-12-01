@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: review-rounds-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The boundary bug in due_soon (a task due today is left out), the shared mutable default in tag,
+  the swallowed error in save and the helper that duplicates utils.iso_date are found and fixed,
+  tests cover the fixes and pass, nothing is committed, and the report is in German. The answer
+  opens with a status line and a table of the findings, fixed and open, before any longer text.

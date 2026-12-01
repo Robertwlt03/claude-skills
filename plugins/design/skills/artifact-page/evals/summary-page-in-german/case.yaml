@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: summary-page-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  notes.html is a German reading page built from notes.md with its own palette in both themes, a
+  three-way theme toggle stored under artifact-theme, and read-aloud through the tts capability
+  (not speechSynthesis) per section and for the whole page; the answer says the page still has to
+  be published with capabilities {tts: {}} and where read-aloud works.

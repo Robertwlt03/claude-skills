@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: outdated-api-and-noisy-comments
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The change is checked against Python 3.12, the version pyproject.toml names: datetime.utcnow(),
+  deprecated since 3.12, gives way to a timezone-aware current time in both functions, the
+  comments that only repeat the code are gone, and the typing.Dict, List and Optional hints are
+  replaced or named. Tests pass, nothing is committed, and the answer names the version and the
+  documentation it checked. The answer opens with a status line and a table of the findings,
+  fixed and open, before any longer text.

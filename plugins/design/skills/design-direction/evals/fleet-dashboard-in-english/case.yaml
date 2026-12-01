@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: fleet-dashboard-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A working operations dashboard for the bike fleet built from fleet.json, with standard controls
+  and a table, a direction from the fleet team's world that lends only type, palette, density and
+  one signature move, tokens for both themes recorded in DESIGN.md, and no terminal or cockpit
+  costume.

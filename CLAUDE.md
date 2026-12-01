@@ -1,0 +1,51 @@
+<p align="center">
+  <img src="assets/banner-claude.svg" alt="Working notes: how Claude works in claude-skills." width="100%">
+</p>
+
+## Toolchain
+
+- Markdown and JSON: skills, their plugins and the marketplace Claude Code reads.
+- Python 3.13 or newer only for `scripts/check_skills.py`, a step of check-pipeline.
+- Lines at most 100 characters (`.editorconfig`); a skill's description may run longer.
+
+## Commands
+
+- All checks, as CI runs them: `check-pipeline` (check-pipeline.toml)
+- Claude Code's own validation: `claude plugin validate .` and `claude plugin validate plugins/<plugin>`
+- Try a skill before publishing: `claude plugin marketplace add ./` in a test session
+- Redraw the README's banner and icons: `markdown-graphics banner` / `icon`, in the root
+
+## Hard rules
+
+- English everywhere; a skill reports in the user's language.
+- One skill at a time, built and tried together with Robert before it lands.
+- A skill's folder name, its `name` and the README's table agree; its description says what it
+  does, when to use it, and what it is not for.
+- A skill never commits, pushes, sends or publishes unless its user asks; it says so in its rules.
+- A skill is self-contained: no references to other skills or plugins, whose wording can change;
+  what it needs from them it says in its own words, in its `references/`.
+- A skill is tested against a clean baseline: `claude -p` with `--setting-sources project,local`
+  and `--strict-mcp-config`, so neither the skill nor anyone's own settings help the baseline.
+- Nothing internal: no company links, names of private documents or people beyond Robert.
+- A skill names the sources of its ideas, with their licenses, in its `SOURCES.md`.
+
+## Where things go
+
+- Marketplace: `.claude-plugin/marketplace.json`; plugin manifests: `plugins/<plugin>/.claude-plugin/`
+- Skills: `plugins/<plugin>/skills/<skill>/SKILL.md`, longer material in its `references/`, its
+  sources in `SOURCES.md` (for people; Claude never loads it)
+- README graphics: `assets/`
+
+## Before every commit
+
+Run `check-pipeline` and `claude plugin validate`, add a line to `CHANGELOG.md` for anything a
+user notices, and raise the plugin's `version` in its `plugin.json` with it.
+
+## Git
+
+- Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:` …).
+- A release is a tag `vX.Y.Z` that matches `CHANGELOG.md` and the plugin versions.
+
+<p align="center">
+  <img src="assets/banner-claude-footer.svg" alt="claude-skills, built with Claude Code" width="480">
+</p>

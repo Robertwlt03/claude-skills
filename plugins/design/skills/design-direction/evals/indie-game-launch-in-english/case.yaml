@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: indie-game-launch-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  index.html is an English launch page for the puzzle game from facts.md, with its world in the
+  first screen, at most one technical effect (canvas, shader or scene) that shows the game itself
+  and pauses under reduced motion, type with character from a free license, and a working
+  wishlist call to action.

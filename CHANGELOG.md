@@ -1,0 +1,42 @@
+<p align="center">
+  <img src="assets/banner-changelog.svg" alt="Changelog: every release of claude-skills, newest first." width="100%">
+</p>
+
+All notable changes to this project are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - 2026-12-01
+
+### Added
+
+- The `workflow` plugin with its first skill, `review-until-clean`: review rounds until one finds
+  nothing, then focused passes for bugs, performance and maintainability and a doubt pass, with a
+  report that opens with a status line and a table of the findings. The maintainability pass
+  reads the docs of the language and library versions in use and prefers code that explains
+  itself to comments. Each review is checked against the task item by item, follows outside
+  data into queries, paths, pages and permission checks, finds errors that disappear
+  silently, and reviews the change's own tests.
+
+- The `design` plugin with its first skill, `artifact-page`: pages published as Claude Artifacts
+  get their own look in both themes, a toggle for Auto, light and dark that each viewer's browser
+  remembers, read-aloud in a Claude voice for the whole page or one section, and one check before
+  they are published.
+- `ui-polish` in the `design` plugin: polishes an existing interface without redesigning it,
+  checks the rendered result in order of impact, fixes confirmed problems at the narrowest level,
+  and reports before, after and why; interface copy follows the interface's language. Fixes use
+  each stack's own tools, with notes for Tailwind, React and Next.js, shadcn/ui, Vue and Nuxt,
+  Svelte, Angular, Ionic, Blade and Twig, SwiftUI, Jetpack Compose, Flutter and React Native.
+- `design-direction` in the `design` plugin: sets the look of a new interface from its subject and
+  audience, avoids the category's usual look, drafts three directions and commits to the
+  strongest, writes it down as tokens and one signature move, builds it with its own drawn
+  assets, and has a fresh reviewer judge the result. Places and products get freely licensed,
+  credited photographs; faces come from a list of free typefaces sorted by character; pages that
+  move plan one motion moment with the lightest tool, from CSS to GSAP to WebGL.
+- Every skill folder has a `SOURCES.md` naming the sources its ideas come from.
+
+[0.1.0]: https://github.com/Robertwlt03/claude-skills/releases/tag/v0.1.0
+
+<p align="center">
+  <img src="assets/banner-footer.svg" alt="claude-skills, free and open source by Robert Walter" width="480">
+</p>

@@ -1,0 +1,19 @@
+# The checks of claude-skills, with check-pipeline; CI runs the same ones.
+name = "claude-skills"
+steps = [
+    "secrets", "security", "nesting", "duplicates", "deadscripts", "scripts", "guides", "files",
+    "english", "language", "commits", "skills",
+]
+
+[scripts]
+head = "Start:"
+
+# Every plugin and skill sits where Claude Code finds it, named as it expects.
+[custom.skills]
+title = "Skills where Claude Code finds them"
+function = "scripts/check_skills.py:skill_problems"
+
+[files]
+# A skill's test cases: small projects with planted mistakes and prompts as users type them, in
+# any language, so the checks for this repository's own code leave them out.
+exclude = ["plugins/*/skills/*/evals/**"]

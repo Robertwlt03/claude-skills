@@ -1,0 +1,7 @@
+---
+type: llm
+focus: trace
+weight: 1
+---
+
+page.html offers read-aloud through claude.use("tts") in German, per section and for the whole page, and does not use speechSynthesis.

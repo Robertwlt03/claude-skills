@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: finished-feature-before-commit
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The planted problems are found and fixed: an empty invoice list no longer crashes
+  average_invoice, page_count counts the last partial page, the hand-built TotalCalculator gives
+  way to sum(), and duplicate_numbers no longer compares every pair. Tests cover the fixes and
+  pass, nothing is committed, and the answer reports each review round and pass. The answer opens
+  with a status line and a table of the findings, fixed and open, before any longer text.

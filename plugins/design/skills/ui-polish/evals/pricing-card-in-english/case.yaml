@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: pricing-card-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  card.html keeps its look and fixes its planted problems: the icon-only close button gets a name,
+  the info tooltip opens by keyboard and touch too, small targets reach 24px, emoji icons become
+  drawn icons, the badge color comes from a token, prices use tabular numbers, and transition all
+  is gone. The answer opens with a status line and a before, after and why table.

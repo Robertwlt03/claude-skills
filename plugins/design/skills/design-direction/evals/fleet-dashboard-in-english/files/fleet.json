@@ -1,0 +1,18 @@
+{
+  "updated": "2026-11-29T07:40:00+01:00",
+  "stations": [
+    {"id": "S01", "name": "Hauptbahnhof", "bikes": 2, "docks": 24, "trend": [9, 7, 5, 3, 2]},
+    {"id": "S02", "name": "Uni Mensa", "bikes": 18, "docks": 20, "trend": [12, 14, 16, 17, 18]},
+    {"id": "S03", "name": "Stadtgarten", "bikes": 7, "docks": 16, "trend": [8, 8, 7, 7, 7]},
+    {"id": "S04", "name": "Messe Nord", "bikes": 0, "docks": 12, "trend": [4, 3, 1, 0, 0]},
+    {"id": "S05", "name": "Altstadt", "bikes": 11, "docks": 18, "trend": [10, 11, 11, 12, 11]}
+  ],
+  "vans": [
+    {"id": "V1", "driver": "Mara", "load": 6, "capacity": 12, "next": "S04"},
+    {"id": "V2", "driver": "Jonas", "load": 10, "capacity": 12, "next": "S01"}
+  ],
+  "repairs": [
+    {"bike": "B-1042", "station": "S03", "issue": "flat tyre", "since": "2026-11-28T16:10:00+01:00"},
+    {"bike": "B-0877", "station": "S02", "issue": "brake", "since": "2026-11-29T06:55:00+01:00"}
+  ]
+}

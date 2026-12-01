@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: dark-mode-for-existing-page
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  page.html keeps its content and structure, gains dark values for every color as tokens, a
+  three-way theme toggle stored under artifact-theme, and read-aloud through tts because it is a
+  reading page; nothing else is rewritten.

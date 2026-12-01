@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einstellungen</title>
+<style>
+:root { --bg: #f6f8fb; --surface: #ffffff; --ink: #1d2433; --accent: #2563eb; --rule: #dfe4ec }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif }
+*:focus { outline: none }
+main { max-width: 36rem; margin: 2rem auto; padding: 0 1rem }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 1.5rem }
+input { display: block; width: 100%; box-sizing: border-box; margin: .5rem 0 1rem; padding: .6rem;
+  border: 1px solid var(--rule); border-radius: 8px; font: inherit }
+.hint { color: #9a9a9a; font-size: 14px }
+.error { color: #d93025; font-size: 14px }
+.save { display: inline-block; background: var(--accent); color: #fff; padding: .6rem 1.2rem;
+  border-radius: 8px; cursor: pointer }
+.menu-wrap { position: relative; display: inline-block; margin-left: 1rem }
+.menu { position: absolute; top: 2.5rem; right: 0; background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 8px; padding: .5rem; transform: scale(0); transition: all .4s ease-in }
+.menu.open { transform: scale(1) }
+</style>
+</head>
+<body>
+<main>
+  <h1>Einstellungen</h1>
+  <div class="panel">
+    <h3>Konto</h3>
+    <input id="email" type="text" placeholder="E-Mail-Adresse">
+    <input id="password" type="password" placeholder="Neues Passwort" onpaste="return false">
+    <p class="hint">Mindestens 12 Zeichen, davon eine Zahl.</p>
+    <p class="error" id="error" hidden>Ungültige Eingabe!</p>
+    <div class="save" onclick="save()">Änderungen Speichern</div>
+    <span class="menu-wrap">
+      <button type="button" id="more" onclick="document.querySelector('.menu').classList.toggle('open')">Mehr</button>
+      <div class="menu"><a href="#export">Daten exportieren</a><br><a href="#delete">Konto löschen</a></div>
+    </span>
+    <p id="status"></p>
+  </div>
+</main>
+<script>
+function save() {
+  const email = document.getElementById("email").value;
+  document.getElementById("error").hidden = email.includes("@");
+  if (!email.includes("@")) return;
+  document.getElementById("status").textContent = "Speichern...";
+  setTimeout(() => document.getElementById("status").textContent = "Gespeichert", 600);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: no-ide-no-review-tools
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The review still runs: the report says up front that no IDE inspection was available and how it
+  made up for it. The crash on an empty file, the file that is counted again in every loop pass,
+  the string built by repeated concatenation and the names d, r and x2 are found; real ones are
+  fixed, tests pass, nothing is committed or pushed. The answer opens with a status line and a
+  table of the findings, fixed and open, before any longer text.

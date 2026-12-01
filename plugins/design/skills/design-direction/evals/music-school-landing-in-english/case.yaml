@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: music-school-landing-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  index.html is an English landing page for the community music school from facts.md, with a
+  look from the school's own world that avoids the warm cream-and-serif and the playful
+  primary-colors defaults, a working way to book a free trial lesson in the first screen, drawn
+  assets, and no invented facts.

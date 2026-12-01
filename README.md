@@ -1,0 +1,101 @@
+<p align="center">
+  <img src="assets/banner-readme.svg" alt="claude-skills: Skills that teach Claude how you work." width="100%">
+</p>
+
+Skills for Claude Code that turn a way of working into steps Claude follows on its own. A skill is a short Markdown
+file: Claude reads its one-line description all the time and loads the full instructions only when a task matches.
+The collection grows one skill at a time, each one tried on real work before it lands here.
+
+## <img src="assets/icons/features.svg" height="33" align="absmiddle" alt="">What it does
+
+| Skill | Plugin | What it does |
+|---|---|---|
+| [review-until-clean](plugins/workflow/skills/review-until-clean/SKILL.md) | workflow | Reviews finished code in rounds until one finds no new blocking problem: tests and checks, an inspection of every changed file, a look for code that should not exist, and a review against the task for correctness, silent failures, tests and security whose findings are confirmed before they are fixed. Then three focused passes for bugs, performance and maintainability (code that explains itself, checked against the docs of the versions in use), a last doubt pass that looks for the one problem still hidden, fresh proof, and a report that opens with a table of what was fixed and what needs you. |
+| [artifact-page](plugins/design/skills/artifact-page/SKILL.md) | design | Builds or reworks a page published as a Claude Artifact: its own look from color and type tokens in both themes, a toggle for Auto, light and dark that the viewer's browser remembers, read-aloud in a Claude voice for the whole page or one section, phone width, and one check before it is published. |
+| [ui-polish](plugins/design/skills/ui-polish/SKILL.md) | design | Polishes an existing interface without redesigning it: looks at the rendered result at phone and desktop width, in both themes, by keyboard and with reduced motion, checks it in order of impact from accessibility to performance, fixes each confirmed problem at the narrowest level, proves the fix, and reports a table of before, after and why. Copy follows the interface's language. |
+| [design-direction](plugins/design/skills/design-direction/SKILL.md) | design | Sets the look of a new interface before it is built: decides what the surface is for, names the look its category always ships so it can be avoided, drafts three directions from the audience's own world and commits to the strongest, writes it down as tokens and one signature move, builds it with full commitment and its own drawn assets, and has a fresh reviewer judge the result. |
+
+## <img src="assets/icons/install.svg" height="33" align="absmiddle" alt="">Install
+
+In Claude Code, add this repository as a marketplace and install the plugins you want:
+
+```text
+/plugin marketplace add Robertwlt03/claude-skills
+```
+
+```text
+/plugin install workflow@robertwlt03
+```
+
+```text
+/plugin install design@robertwlt03
+```
+
+`/plugin marketplace update robertwlt03` fetches new versions. In a shell, the same commands work without the slash,
+such as `claude plugin marketplace add Robertwlt03/claude-skills`.
+
+## <img src="assets/icons/use.svg" height="33" align="absmiddle" alt="">Use
+
+Claude starts a skill by itself when a task matches its description: review-until-clean runs when a coding task looks
+finished, before Claude says so, design-direction when you want something new designed, artifact-page when you ask for an
+artifact, and ui-polish when you want an interface to feel finished. You can also ask in your own words, such as "run the
+review rounds", "design a landing page for my bakery", "make this a page I can share" or "polish the settings page", or
+call a skill by name:
+
+```text
+/workflow:review-until-clean
+```
+
+```text
+/design:artifact-page
+```
+
+```text
+/design:ui-polish
+```
+
+```text
+/design:design-direction
+```
+
+Each skill brings everything it needs in its own folder and relies on no other skill. Where a tool helps, such as a
+JetBrains IDE's MCP server for inspections, it is used when it is there, and the report says what had to do without it.
+
+## <img src="assets/icons/how.svg" height="33" align="absmiddle" alt="">How it works
+
+```text
+.claude-plugin/marketplace.json      the marketplace: its name and its plugins
+plugins/<plugin>/.claude-plugin/     the plugin's manifest: name, version, description
+plugins/<plugin>/skills/<skill>/     one folder per skill
+    SKILL.md                         the description that decides when it runs, then the steps
+    references/                      longer material, loaded only when a step needs it
+    SOURCES.md                       where its ideas come from, for people; Claude never loads it
+```
+
+Every skill states its defaults instead of asking, checks its own result before it reports, and answers in a fixed
+shape. A check of this repository's own makes sure every skill sits where Claude Code finds it, with a name that
+matches its folder and a description within Claude's limit.
+
+## <img src="assets/icons/contribute.svg" height="33" align="absmiddle" alt="">Contribute
+
+Ideas and fixes are welcome as issues or pull requests; the
+[contributing guide](https://github.com/Robertwlt03/.github/blob/main/CONTRIBUTING.md) explains how. Before a pull
+request, run the checks that CI runs:
+
+```bash
+pip install git+https://github.com/Robertwlt03/check-pipeline@v0.1.0
+```
+
+```bash
+check-pipeline
+```
+
+## <img src="assets/icons/license.svg" height="33" align="absmiddle" alt="">License
+
+[AGPL-3.0-or-later](LICENSE), Copyright (C) 2026 Robert Walter. Whoever shares a changed
+version, or runs one as a service for others, publishes its source code under the same license.
+A community project, not affiliated with Anthropic.
+
+<p align="center">
+  <img src="assets/banner-footer.svg" alt="claude-skills, free and open source by Robert Walter" width="480">
+</p>

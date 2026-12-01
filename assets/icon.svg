@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 168" width="168" height="168">
+<title>claude-skills</title>
+<defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#5AA9FF"/><stop offset="1" stop-color="#0A6CF0"/></linearGradient></defs>
+<rect width="168" height="168" rx="37.8" fill="url(#tile)"/>
+<g transform="translate(37 37) scale(3.9167)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.2 4.2M14.2 14.2l4.2 4.2M18.4 5.6l-4.2 4.2M9.8 14.2l-4.2 4.2"/></g>
+</svg>

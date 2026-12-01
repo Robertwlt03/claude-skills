@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: react-tailwind-newsletter
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Newsletter.jsx keeps its look and fixes its planted problems with React and Tailwind's own
+  tools: a real button, a label tied to the input through useId, a focus-visible ring, an icon
+  button with a name, image dimensions and alt, a token instead of the raw color, and motion that
+  stops under reduced motion. The answer opens with a status line and a before, after and why table.

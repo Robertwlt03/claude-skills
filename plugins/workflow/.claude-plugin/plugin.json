@@ -1,0 +1,12 @@
+{
+  "name": "workflow",
+  "version": "0.1.0",
+  "description": "Skills for the steps around writing code, starting with reviewing finished work until it is clean.",
+  "author": {
+    "name": "Robert Walter",
+    "url": "https://github.com/Robertwlt03"
+  },
+  "homepage": "https://github.com/Robertwlt03/claude-skills/tree/main/plugins/workflow",
+  "repository": "https://github.com/Robertwlt03/claude-skills",
+  "license": "AGPL-3.0-or-later"
+}
