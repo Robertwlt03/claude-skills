@@ -13,7 +13,7 @@ smuggles in a new look; when the concept itself is wrong, say so in the report a
 
 - **The rendered interface is the evidence, not the source.** Open it in a browser or simulator
   when the session has one. When nothing can render it, review the code, mark every finding that
-  needs a real look as unverified, and say so first in the report.
+  needs a real look as unverified, and say so in the report's status line.
 - **Keep the look, the content and the behavior.** Change only what a finding needs. Factual
   copy and claims change only when the user agrees. Bringing a stray detail into line with the
   rest is polish, not a new look: an emoji or odd icon becomes a drawn icon of the same meaning
@@ -31,10 +31,14 @@ smuggles in a new look; when the concept itself is wrong, say so in the report a
 
 1. **Scope and system.** Name the target (a page, a flow, a component). Read the tokens, shared
    components and one neighboring screen, so fixes match what already exists. Name the stack and
-   read its section in `references/stacks.md` now, so every check below uses its tools.
-2. **Look.** Render the target at about 375 and 1280 pixels wide, in light and dark if it has
-   both, then tab through it with the keyboard, turn on reduced motion, and try the states it can
-   reach: empty, loading, error, success, disabled, very long text. Note what you see.
+   read its section in `references/stacks.md` now, so every check below uses its tools. Read
+   `references/checklist.md`, `motion.md` and `copy.md` as well before the first fix: the
+   checks are there, not here.
+2. **Look.** Render the target at 320, about 768 and 1280 pixels wide and on a phone in
+   landscape, in light and dark if it has both, and once at 200% zoom. Then tab through it with
+   the keyboard, turn on reduced motion, and try the states it can reach: empty, loading, error,
+   success, disabled, offline or slow, permission refused, very long text. Note what you see,
+   and what the browser console reports.
 3. **Check in order of impact.** Follow `references/checklist.md`. Give every confirmed finding a
    priority: **P0** blocks a task or loses data, **P1** fails a user group or WCAG AA, **P2**
    annoys and has a workaround, **P3** is polish only.
@@ -42,7 +46,10 @@ smuggles in a new look; when the concept itself is wrong, say so in the report a
    (Tailwind, React, Vue, Svelte, Angular, SwiftUI, Compose, Flutter, React Native and more).
    Motion follows `references/motion.md`, words `references/copy.md`.
 5. **Prove it.** Render the same views again, repeat the keyboard path, and run the project's own
-   checks and tests. Fix what this look shows; a second look is allowed only for those fixes.
+   checks and tests. Watch changed motion slowed down (the browser's animation speed at 10%). Then
+   read your own diff: no console errors, debug output, dead code or unused styles left, and no
+   change that no finding asked for. Fix what this look shows; a second look is allowed only for
+   those fixes.
 6. **Report** in the user's language, in the shape below.
 
 ## Report
@@ -55,7 +62,7 @@ smuggles in a new look; when the concept itself is wrong, say so in the report a
 | P1 | settings.html, password field | placeholder as the only label | visible label above | label disappears while typing |
 
 Needs you: <decisions only the user can make, or "nothing">
-Checked: <widths, themes, keyboard, reduced motion, states, the project's checks and their result>
+Checked: <widths, zoom, themes, keyboard, reduced motion, states, console, the project's checks>
 ```
 
 The answer opens with this block; nothing comes before the status line. One row per finding,

@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The emoji in the feature list are replaced by drawn icons or removed, the badge takes its color from a token with a dark value, and prices use tabular numbers.
+The emoji in the feature list are replaced by drawn icons or removed, the badge takes its color from a token (with its own dark value where the light one does not work on the dark ground), and prices use tabular numbers.

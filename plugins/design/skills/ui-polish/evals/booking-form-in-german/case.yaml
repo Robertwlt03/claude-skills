@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: booking-form-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  buchung.html keeps its look and content, and its planted problems are fixed: the dark theme
+  sets color-scheme so the select follows it, the placeholder reaches 4.5:1 with the measured
+  ratio in the report, the options menu is no longer cut off by the card, the IBAN field accepts
+  spaces, Ctrl or Cmd + Enter in the note ignores input-method composition, and the side panel
+  uses dvh instead of vh.

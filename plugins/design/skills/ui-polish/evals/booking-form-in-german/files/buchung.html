@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kursbuchung</title>
+<style>
+:root { --bg: #f4f1ec; --surface: #ffffff; --ink: #22252b; --muted: #5d6470; --accent: #0f766e;
+  --rule: #ddd6cb }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #16181c; --surface: #1f2228; --ink: #ecebe8; --muted: #a9adb5; --accent: #5eead4;
+    --rule: #343842 }
+}
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif }
+.layout { display: grid; grid-template-columns: 1fr 18rem; gap: 1.5rem; max-width: 60rem;
+  margin: 0 auto; padding: 1.5rem }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr } }
+.card { background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 12px; padding: 1.25rem }
+.side { height: 100vh; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+  padding: 1.25rem; box-sizing: border-box }
+label { display: block; font-weight: 600; margin-top: 1rem }
+input, select, textarea { display: block; width: 100%; box-sizing: border-box; margin-top: .35rem;
+  padding: .6rem; border: 1px solid var(--rule); border-radius: 8px; font: inherit;
+  background: var(--surface); color: var(--ink) }
+::placeholder { color: #aaaaaa }
+.head { position: relative; overflow: hidden; display: flex; justify-content: space-between;
+  align-items: center; gap: 1rem; border-bottom: 1px solid var(--rule) }
+.head h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.more { background: none; border: 1px solid var(--rule); color: var(--ink); border-radius: 8px;
+  padding: .3rem .6rem; cursor: pointer }
+.menu { position: absolute; top: 2.75rem; right: 1rem; width: 14rem; background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 8px; padding: .5rem; display: none }
+.menu.open { display: block }
+.menu button { display: block; width: 100%; text-align: left; background: none; border: 0;
+  color: var(--ink); padding: .5rem; font: inherit; cursor: pointer }
+.send { margin-top: 1.25rem; background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+  padding: .7rem 1.3rem; font: inherit; cursor: pointer }
+.error { color: #c2410c }
+</style>
+</head>
+<body>
+<div class="layout">
+  <form class="card" id="form" novalidate>
+    <div class="head">
+      <h1>Töpferkurs buchen</h1>
+      <button type="button" class="more" id="more" aria-expanded="false">Optionen</button>
+      <div class="menu" id="menu">
+        <button type="button">Termin als Kalendereintrag</button>
+        <button type="button">Gutschein einlösen</button>
+        <button type="button">Kursbeschreibung drucken</button>
+        <button type="button">Platz für eine Freundin reservieren</button>
+      </div>
+    </div>
+    <label for="name">Name</label>
+    <input id="name" autocomplete="name" placeholder="z. B. Anna Weber">
+    <label for="date">Termin</label>
+    <select id="date">
+      <option>Samstag, 10. Januar 2027, 10–13 Uhr</option>
+      <option>Samstag, 17. Januar 2027, 10–13 Uhr</option>
+    </select>
+    <label for="iban">IBAN für die Lastschrift</label>
+    <input id="iban" placeholder="DE00 0000 0000 0000 0000 00">
+    <p class="error" id="ibanError" hidden>Bitte eine deutsche IBAN mit 22 Stellen eingeben.</p>
+    <label for="note">Anmerkung</label>
+    <textarea id="note" rows="3" placeholder="Allergien, Wünsche …"></textarea>
+    <button class="send" type="submit">Verbindlich buchen</button>
+  </form>
+  <aside class="side">
+    <h2>Dein Kurs</h2>
+    <p>3 Stunden an der Drehscheibe, Ton und Brennen inklusive. 89 € pro Person.</p>
+  </aside>
+</div>
+<script>
+const form = document.getElementById("form"), more = document.getElementById("more"),
+  menu = document.getElementById("menu"), note = document.getElementById("note");
+more.addEventListener("click", () => {
+  const open = menu.classList.toggle("open");
+  more.setAttribute("aria-expanded", String(open));
+});
+note.addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) form.requestSubmit();
+});
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const iban = document.getElementById("iban").value;
+  const ok = /^DE\d{20}$/.test(iban);
+  document.getElementById("ibanError").hidden = ok;
+  if (ok) form.innerHTML = "<p>Danke, deine Buchung ist eingegangen.</p>";
+});
+</script>
+</body>
+</html>

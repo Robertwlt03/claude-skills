@@ -16,8 +16,9 @@ the platform's own tools instead of a hand-made workaround. API names were check
 
 ## Tailwind CSS
 
-- Focus: `focus-visible:ring-2 focus-visible:ring-offset-2` with a token color; `outline-none`
-  only together with such a ring.
+- Focus: `focus-visible:ring-2 focus-visible:ring-offset-2` with a token color. Hide the outline
+  with `outline-hidden` in Tailwind 4 (`outline-none` in Tailwind 3), which keeps a transparent
+  outline for high contrast mode; Tailwind 4's `outline-none` removes it.
 - Motion: `motion-safe:` for movement, `motion-reduce:transition-none` or
   `motion-reduce:animate-none` for what must stop.
 - `dark:` variants from the same tokens, `tabular-nums`, `text-balance`, `sr-only` for text that
