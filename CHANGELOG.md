@@ -8,6 +8,15 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `lean-code` in the `workflow` plugin: writes and changes code so a change holds only what the
+  task needs. It reads the touched code first and fixes a bug at its root, checks whether the
+  code base, the standard library, the platform or an installed dependency already does the job,
+  changes only the lines the task asks for, keeps what protects (validation, error handling,
+  security, accessibility), leaves one small check for logic that can break, and answers with
+  the code and at most three lines. The `workflow` plugin is 0.2.0.
+
 ### Fixed
 
 - `artifact-page` no longer drops an artifact's other capabilities when it adds read-aloud: a

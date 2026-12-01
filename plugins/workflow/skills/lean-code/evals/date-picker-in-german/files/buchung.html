@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tisch reservieren</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; max-width: 30rem; margin: 2rem auto; padding: 0 1rem }
+label { display: block; margin-top: 1rem; font-weight: 600 }
+input, select { display: block; width: 100%; padding: .5rem; font: inherit }
+button { margin-top: 1.5rem; padding: .6rem 1.2rem; font: inherit }
+</style>
+</head>
+<body>
+<h1>Tisch reservieren</h1>
+<form id="form">
+  <label for="name">Name</label>
+  <input id="name" name="name" autocomplete="name" required>
+  <label for="date">Datum (TT.MM.JJJJ)</label>
+  <input id="date" name="date" placeholder="TT.MM.JJJJ" required>
+  <label for="people">Personen</label>
+  <select id="people" name="people"><option>2</option><option>3</option><option>4</option></select>
+  <button type="submit">Tisch reservieren</button>
+</form>
+<script>
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const data = new FormData(e.target);
+  fetch("/api/reservations", { method: "POST", body: data });
+});
+</script>
+</body>
+</html>
