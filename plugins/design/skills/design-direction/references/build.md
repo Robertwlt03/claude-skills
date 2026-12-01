@@ -42,7 +42,21 @@ never blander.
   the same fade on every section. Content is visible without waiting for motion, and reduced
   motion keeps only opacity changes.
 
+## Every state is designed
+
+On operate pages and on every form, each control has its default, hover, focus, pressed,
+disabled, loading and error look in the direction's vocabulary, and each list or chart its empty
+and loading state. An empty state teaches the first step; a wait shows the shape of what arrives,
+not a lone spinner. Meaning never rests on color alone: a state also has a word, a shape or a
+position. A dialog appears only where the task needs one.
+
 ## Keep it working
 
 Semantic elements, labels, keyboard focus, contrast of 4.5:1 for text, phone width without
-sideways scrolling, and no layout that depends on one screen size.
+sideways scrolling, tap targets of at least 44px, and no layout that depends on one screen size.
+The browser's own parts follow the tokens: text selection, caret, scrollbars, the focus ring and
+link underlines, with `font-variant-numeric: tabular-nums` where numbers line up.
+
+A row of tools the product works with shows those tools' real marks from the user or the vendor's
+press kit, never drawn look-alikes. Symbols with a loaded history (militarist, supremacist or
+hate emblems) never become ornament, even where the world contains them.

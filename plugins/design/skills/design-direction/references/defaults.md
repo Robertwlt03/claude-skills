@@ -20,6 +20,14 @@ Open the page's source and look for each; every hit is rewritten unless the user
    make them a list. On a reading page, every chapter in the same boxed panel is this too: let
    chapters sit on the page, set apart by headings and space, and box only what differs in role
    (a warning, code, a table).
+7. A label with a spaced dash in the shape "WORD — fragment", `#111`, `#0b0b0b` or a similar
+   near-black standing in for the world's own dark, and `#d97757`, the accent of Claude's own
+   interface: each is a generated tell.
+8. The words in the copy list of `references/copy.md` ("elevate", "seamless", "where X meets Y",
+   three one-word claims in a row), and a headline made of slogan fragments ("Don't throw it
+   away. Fix it together.") instead of what this is and for whom.
+9. `box-shadow` with an offset and no blur (`8px 8px 0`), above all with thick dark outlines: the
+   neobrutalist kit. Keep it only when the world really is cut paper or a comic.
 
 ## Whole looks
 
@@ -28,6 +36,8 @@ Open the page's source and look for each; every hit is rewritten unless the user
 - a purple-to-blue gradient hero on white, Inter, and four cards in a grid
 - newspaper pastiche: hairline rules, no radius, dense columns, for a subject that is no paper
 - glass and blur panels over a gradient blob
+- flat saturated color with thick black outlines, hard shadows offset without blur, and a heavy
+  condensed display face (the neobrutalist kit), for a subject that has no such world
 
 ## Page scaffolds
 
