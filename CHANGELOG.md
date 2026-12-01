@@ -33,6 +33,10 @@ All notable changes to this project are listed here. The format follows
   designs every state on working screens and forms, tests its plan against the category before
   any code, names a craft bar, takes valid screenshots and drives the states, and writes
   DESIGN.md from what was built. It knows the neobrutalist look and three more generated tells.
+- `design-direction` no longer skips its checks: it reads its references before deciding, holds
+  the draft against a short list before writing the file, runs a script that lists generated
+  details by line, and writes DESIGN.md early and updates it at the end. The `design` plugin is
+  0.2.1.
 
 ## [0.1.0] - 2026-12-01
 

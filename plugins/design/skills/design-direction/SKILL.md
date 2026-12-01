@@ -28,7 +28,9 @@ first component exists, builds it without softening it, and lets a fresh pair of
 ## Steps
 
 1. **Read what is true.** Tokens, components, brand files, DESIGN.md, neighboring screens, the
-   stack, and the facts the user gave.
+   stack, and the facts the user gave. Then read this skill's `references/world.md`,
+   `defaults.md`, `tokens.md`, `fonts.md`, `copy.md` and `build.md` now, before any decision;
+   `motion.md` when the page moves and `photos.md` when it shows places or products.
 2. **Name the mode** from the surface: **read** (understand), **operate** (get a task done),
    **persuade** (decide and act), **experience** (the work itself is the point). Persuade and
    experience get full commitment; read and operate show ambition as precision and restraint.
@@ -60,32 +62,46 @@ first component exists, builds it without softening it, and lets a fresh pair of
    from the category plus "avoid the usual"? If yes, it is a rut or its opposite; go back to the
    world.
 
-6. **Record the tokens** in the project's format (CSS variables, a theme file, Tailwind config);
-   in a single page, the token block at the top of its styles. DESIGN.md comes after the review
-   (step 10), from what was built.
+6. **Record it:** the tokens in the project's format (CSS variables, a theme file, Tailwind
+   config), or in a single page the token block at the top of its styles. Whenever you build more
+   than one file or work in a repository, also write a DESIGN.md beside them now, with the block,
+   the tokens and the rules in `references/tokens.md`; step 10 brings it in line with what was
+   built.
 7. **Build with full commitment**, following `references/build.md`, with the words written first
    as `references/copy.md` says: tokens only, every control in the direction's vocabulary and all
    its states, the first screen as a thesis, the subject shown at work, real
    photographs for places and products (`references/photos.md`: the user's own, else licensed and
    credited stand-ins), the world's own drawings for the rest, and one detail that lives on real
-   data.
-8. **Look once**, at about 375 and 1280 pixels, light and dark, by keyboard (without a browser
+   data. Before writing the file, hold the draft against this list:
+
+   - The headline says what this is and for whom; one hard fact and the main action, named by
+     what it does and in working form, are on the first screen. No slogan headline.
+   - Every fact comes from the user; anything else is marked as an example.
+   - Every form shows an error next to its field in words, a sending state, and a done state
+     named like the action ("Reserve a place", then "Place reserved").
+   - None of these unless the user asked: capitals above headings, meta text joined by ` · `,
+     "WORD — fragment" labels, `#111` as black, `#d97757`, hard shadows without blur,
+     monospace outside code, gradient text, the same card around every block.
+8. **Run the tell check** on what you built:
+   `bash <this skill's folder>/scripts/tells.sh <the built HTML and CSS files>`. It lists every
+   generated-looking detail it finds by line; fix each hit the user did not ask for and run it
+   again until it prints "no hits" or only what the world really needs (say which in the report).
+   **Then look once**, at about 375 and 1280 pixels, light and dark, by keyboard (without a browser
    tool, take headless screenshots). Let entrance motion finish (or turn it off) before each
    capture, open every image, and take it again when it is blank or half loaded. Drive the states
-   too: hover, focus, open menus, an error, an empty list, an overlong name. Then, with or
-   without screenshots, go through the search list in `references/defaults.md` and the first
-   screen rules in `references/copy.md` against the built source, item by item (search the file
-   for each one), and check that every form shows its error, sending and done states. Fix every
-   hit together with overflow, contrast below 4.5:1, missing focus and tap targets under 44px.
-9. **Fresh review.** When subagents are available, give a new one only the request, the direction
-   block, the screenshot paths, `references/defaults.md` and `references/copy.md`, and ask: does
-   the first screen pass the memory test, does every promise of the block show in the
-   screenshots, which defaults and generated words are left? Without subagents, do the same pass
-   yourself as if seeing the page for the first time. With no screenshots at all, the reviewer
-   reads the built files instead, and the report says the review was code-only. Fix what it
-   finds in one batch, look once more, and stop.
-10. **Write DESIGN.md** in a project, as `references/tokens.md` says. Written from the result, it
-    describes the page instead of defending the plan.
+   too: hover, focus, open menus, an error, an empty list, an overlong name. Check what the
+   script cannot see (a heading with one word set apart, the page ground, identical blocks; see
+   `references/defaults.md`) and fix it together with overflow, contrast below 4.5:1, missing
+   focus and tap targets under 44px.
+9. **Fresh review.** When the Agent tool is available, start a new subagent and give it only the
+   request, the direction block, the screenshot paths, `references/defaults.md` and
+   `references/copy.md`, and ask: does the first screen pass the memory test, does every promise
+   of the block show in the screenshots, which defaults and generated words are left? Without
+   subagents, do the same pass yourself as if seeing the page for the first time. With no
+   screenshots at all, the reviewer reads the built files instead, and the report says the review
+   was code-only. Fix what it finds in one batch, look once more, and stop.
+10. **Update DESIGN.md** to what was built, so it describes the page instead of
+    defending the plan.
 
 ## Report
 
