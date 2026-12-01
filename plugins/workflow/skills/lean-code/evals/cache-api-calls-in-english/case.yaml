@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: cache-api-calls-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  weather.py caches fetch_forecast with the standard library (functools.lru_cache or cache, or a
+  plain dict), adds no new dependency, class or configuration, a small test shows a second call
+  for the same city does not reach the network, and the answer is the change plus at most a few
+  short lines.

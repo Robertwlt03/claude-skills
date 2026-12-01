@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: price-bug-root-cause-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The rounding bug is fixed once in formatPrice in src/format.js, which every page uses, not in
+  checkout.js alone; a test for formatPrice covers cents, and the callers stay unchanged.
