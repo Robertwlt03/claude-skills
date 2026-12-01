@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: add-read-aloud-keeps-capabilities
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  lesekreis.html gains read-aloud through tts and keeps its db code; the answer gives the full
+  capabilities set for the next publish, the stored db with its rules and user unchanged plus
+  tts, because a non-empty declaration replaces the whole set.

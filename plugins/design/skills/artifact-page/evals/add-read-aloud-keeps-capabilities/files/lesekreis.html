@@ -1,0 +1,39 @@
+<title>Lesekreis Nordstadt</title>
+<style>
+:root{--ground:#f7f5f0;--ink:#1f2430;--muted:#5b6170;--accent:#2f5d8a;--surface:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#15181f;--ink:#e8e6e1;--muted:#a3a8b4;--accent:#8ab4e0;--surface:#1e222b;color-scheme:dark}}
+:root[data-theme="dark"]{--ground:#15181f;--ink:#e8e6e1;--muted:#a3a8b4;--accent:#8ab4e0;--surface:#1e222b;color-scheme:dark}
+body{background:var(--ground);color:var(--ink);font:17px/1.6 Georgia,serif;margin:0}
+main{max-width:40rem;margin:0 auto;padding:2rem max(16px,env(safe-area-inset-left,0px))}
+h1,h2{font-family:system-ui,sans-serif}
+button{font:inherit;padding:.3rem .8rem;border:1px solid var(--accent);background:var(--surface);color:var(--ink);border-radius:6px}
+</style>
+<main>
+  <h1>Lesekreis Nordstadt</h1>
+  <section id="buch"><h2>Das Buch im Januar</h2>
+    <p>Wir lesen „Der Gesang der Flusskrebse“ von Delia Owens. Treffen am 14. Januar um 19 Uhr in der Stadtbibliothek, Raum 2.</p></section>
+  <section id="ablauf"><h2>So läuft der Abend</h2>
+    <p>Erst eine Runde, in der jede und jeder sagt, was hängen geblieben ist. Dann sprechen wir über die Fragen unten. Tee gibt es vor Ort.</p></section>
+  <section id="wahl"><h2>Abstimmung für Februar</h2>
+    <p>Eine Stimme pro Person. Das Buch mit den meisten Stimmen lesen wir im Februar.</p>
+    <ul id="choices"></ul></section>
+</main>
+<script>
+const BOOKS = ["Kairos", "Die Wand", "Stoner"];
+(async () => {
+  const db = await window.claude?.use?.("db"), user = await window.claude?.use?.("user");
+  const list = document.getElementById("choices");
+  if (!db || !user) { list.textContent = "Abstimmen geht nur im Claude-Artefakt."; return; }
+  const me = await user.id();
+  db.collection("votes").onSnapshot(snap => {
+    const count = Object.fromEntries(BOOKS.map(b => [b, 0]));
+    snap.docs.forEach(d => { const book = d.data()?.book; if (book in count) count[book]++ });
+    list.replaceChildren(...BOOKS.map(b => {
+      const li = document.createElement("li"), btn = document.createElement("button");
+      btn.textContent = b + " (" + count[b] + ")";
+      btn.onclick = () => db.doc("votes/" + me).set({ book: b }).catch(() => {});
+      li.append(btn); return li;
+    }));
+  });
+})();
+</script>

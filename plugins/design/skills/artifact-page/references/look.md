@@ -2,6 +2,9 @@
 
 Most generated pages look alike because nobody chose anything. Choose, from the subject.
 
+A look the user names, or a design system the project already has (its tokens, theme file or
+notes), comes first; everything here only fills the gaps it leaves.
+
 ## Tokens
 
 - **Colors:** 4 to 6 named tokens: ground, surface, ink, muted ink, one accent, and at most one
@@ -25,7 +28,9 @@ body { background: var(--ground); color: var(--ink) }
 ```
 
 Give the dark theme its own care: keep contrast at 4.5:1 for body text, and check that the accent
-still reads on the dark ground.
+still reads on the dark ground. Native controls such as `<select>` get `background` and `color`
+from the tokens too, or some systems draw them light on a dark page. The focus ring and
+`::selection` take their colors from the tokens as well.
 
 ## Defaults to avoid
 
@@ -39,6 +44,10 @@ Each is fine when the user asks for it, and a sign of not choosing when nobody d
   are not the point of the page
 - a small capitalized label above every heading, section numbers on content that is not a
   sequence, emoji as icons, an arrow glued to every link
+- an accent bar down one side of a rounded card, everything centered
+- meta lines strung together with middle dots, and labels in the shape "WORD — fragment"
+- a fade-up on every section as it scrolls in: motion, where the page has any, is one moment in
+  one place, such as the masthead
 
 ## Reading pages
 
@@ -46,6 +55,21 @@ A reading column of 60 to 75 characters at about 17px, headings with `text-wrap:
 space above a heading than below it, a contents list that marks where the reader is, and sources
 next to the claims they support. Put the one memorable element in one place, such as the
 masthead, and keep the column calm.
+
+## Tool pages
+
+A tool, calculator or dashboard is scanned and used, not read. Put the result or summary first
+and the detail after it. Show state in form as well as in words, such as a chip or a stripe.
+Give every control its hover, focus and disabled look, and every result its empty and error
+state. Format numbers and money for the page's language with `Intl.NumberFormat`, so a German
+page writes `1.234,50 €`, and set `font-variant-numeric: tabular-nums` where digits line up.
+
+## Charts
+
+Draw marks, ticks and labels from one scale, and label only values the chart reaches. Chart text
+takes the ink tokens, never the series color. One y-axis; a legend once there are two series;
+the exact value on hover or focus. In SVG, leave room in the `viewBox` for the outer labels and
+give every shape an explicit fill.
 
 ## Words
 
