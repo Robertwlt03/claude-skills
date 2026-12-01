@@ -54,6 +54,8 @@ readable:
 - One scale with a fixed ratio, about 1.2 for working screens and 1.25 to 1.333 for reading and
   persuading pages, for example 13, 16, 20, 25, 31, 39. Body line height about 1.5, headings 1.1
   to 1.2, display text at most about 6rem.
+- Running text 65 to 75 characters wide, never past 80; letter spacing never tighter than
+  -0.04em; `text-wrap: balance` on headings and `pretty` on paragraphs.
 
 ## Space, shape, depth
 
@@ -73,6 +75,7 @@ reduced motion, keep opacity and color changes and drop movement.
 
 ## DESIGN.md
 
-In a project, write the direction block, the token values and three to five rules a newcomer
-must keep (where the signature move may appear, which roles the accent plays, what never gets a
-shadow). Keep it under a page: it is read before every change.
+In a project, after the build and its review, write the direction block as it was built, the
+token values and three to five rules a newcomer must keep (where the signature move may appear,
+which roles the accent plays, what never gets a shadow). Keep it under a page: it is read before
+every change.

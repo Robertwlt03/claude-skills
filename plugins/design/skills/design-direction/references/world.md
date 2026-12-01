@@ -40,7 +40,10 @@ denser grid, a more honest structure) and adopt that discipline, not its decorat
 - **Persuade:** the world may carry the page's structure, but the offer and the main action are
   clear in the first screen, in their working form (a booking form, open slots, add to cart, not
   a link to them). Show the real thing: the product, the place, the people, the software's own
-  interface, never decoration standing in for it.
+  interface, never decoration standing in for it. A strong world fails here by becoming a
+  picture of itself, a poster or a cover with no working parts: the world shapes a working page,
+  and an object world keeps the real form of its object (a ticket can be torn off, a timetable
+  read).
 - **Experience:** the work leads from the first screen; the interface steps back.
 
 ## The signature move

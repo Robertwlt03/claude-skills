@@ -28,6 +28,11 @@ All notable changes to this project are listed here. The format follows
   details (keyboard type, Enter and input-method composition, forgiving formats), cut-off menus,
   layers, interrupted gestures, `dvh`, titles and focus after a route change, plurals, and the
   console and its own diff before it reports.
+- `design-direction` writes the words before the layout (a headline that says what and for whom,
+  one hard fact on the first screen, actions named by what they do, no generated phrases),
+  designs every state on working screens and forms, tests its plan against the category before
+  any code, names a craft bar, takes valid screenshots and drives the states, and writes
+  DESIGN.md from what was built. It knows the neobrutalist look and three more generated tells.
 
 ## [0.1.0] - 2026-12-01
 
