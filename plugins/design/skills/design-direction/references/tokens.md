@@ -75,7 +75,6 @@ reduced motion, keep opacity and color changes and drop movement.
 
 ## DESIGN.md
 
-In a project, after the build and its review, write the direction block as it was built, the
-token values and three to five rules a newcomer must keep (where the signature move may appear,
-which roles the accent plays, what never gets a shadow). Keep it under a page: it is read before
-every change.
+In a project, write the direction block, the token values and three to five rules a newcomer
+must keep (where the signature move may appear, which roles the accent plays, what never gets a
+shadow). Keep it under a page: it is read before every change.
