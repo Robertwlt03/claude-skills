@@ -17,7 +17,6 @@ All notable changes to this project are listed here. The format follows
   itself to comments. Each review is checked against the task item by item, follows outside
   data into queries, paths, pages and permission checks, finds errors that disappear
   silently, and reviews the change's own tests.
-
 - The `design` plugin with its first skill, `artifact-page`: pages published as Claude Artifacts
   get their own look in both themes, a toggle for Auto, light and dark that each viewer's browser
   remembers, read-aloud in a Claude voice for the whole page or one section, and one check before
