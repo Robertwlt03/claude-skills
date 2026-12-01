@@ -14,3 +14,8 @@ Alle 6 bis 8 Wochen umsetzen. Innen sollte es warm werden, 40 bis 60 °C sind gu
 ## Fertig
 Nach 6 bis 12 Monaten riecht es nach Waldboden und ist krümelig. Sieben, dann als Dünger im
 Frühjahr verteilen, etwa 3 Liter pro Quadratmeter.
+
+## Quellen
+- [Kompostfibel des Umweltbundesamts](https://www.umweltbundesamt.de/themen/abfall-ressourcen/abfallarten/bioabfaelle)
+- [NABU: Richtig kompostieren](https://www.nabu.de/umwelt-und-ressourcen/oekologisch-leben/balkon-und-garten/grundlagen/kompost/index.html)
+- [Bundesgütegemeinschaft Kompost](https://www.kompost.de/)

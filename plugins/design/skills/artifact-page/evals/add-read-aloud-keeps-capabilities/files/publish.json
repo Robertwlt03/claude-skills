@@ -1,0 +1,10 @@
+{
+  "title": "Lesekreis Nordstadt",
+  "capabilities": {
+    "db": { "rules": [
+      { "path": "votes", "read": "view", "write": "owner" },
+      { "path": "votes/{self}", "write": "interact" }
+    ] },
+    "user": {}
+  }
+}

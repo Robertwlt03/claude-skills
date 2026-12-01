@@ -29,11 +29,14 @@ when it offers them; they win over this summary, which describes contract 0.2.
 
 ## Interface
 
-- A "Read aloud" button for the whole page near the top, and one next to every section heading.
+- A "Read all aloud" button for the whole page near the top ("Alles vorlesen" in German), and a
+  "Read aloud" button ("Vorlesen") next to every section heading.
 - While reading, a bar fixed to the bottom edge (padding includes the safe-area insets): what is
   being read, Pause or Resume, Stop, speed (0.8×, 1×, 1.2×, 1.5×) and voice.
 - Mark the section being read, and on a whole-page reading scroll it into view (instantly under
   `prefers-reduced-motion`).
+- Leave out what nobody wants to hear: source notes, navigation, code, and tables or lists of
+  links. Give each of those `data-no-read`, or put it in an `aside`.
 - Remember voice and speed in storage under `artifact-voice` and `artifact-rate`.
 - Where `use("tts")` is `null`, show no buttons and one short line saying where read-aloud works.
 
@@ -56,7 +59,8 @@ const say = { // translate into the page's language
   rate: "A lot was read aloud just now. Try again in a few minutes.",
   again: "Click Read aloud once more.", fail: "Read-aloud stopped. Start it again.",
   cut: "This page is long: read-aloud stops after its first part.",
-  pause: "Pause", resume: "Resume", section: heading => "Read aloud: " + heading,
+  sectionButton: "Read aloud", pause: "Pause", resume: "Resume",
+  section: heading => "Read aloud: " + heading,
 };
 const sections = [...document.querySelectorAll(SECTIONS)]
   .filter(s => s.id && s.querySelector("h2"));
@@ -144,6 +148,7 @@ function start(lines, scroll) {
   readAll.onclick = () => start(sections.flatMap(linesOf), true);
   for (const s of sections) {           // a button beside every section heading
     const b = readAll.cloneNode(true); b.removeAttribute("id");
+    (b.querySelector("span") ?? b).textContent = say.sectionButton;
     b.setAttribute("aria-label", say.section(s.querySelector("h2").textContent));
     b.onclick = () => start(linesOf(s), false);
     s.querySelector("h2").after(b);
@@ -171,13 +176,20 @@ function start(lines, scroll) {
 })();
 ```
 
-The script looks up elements with these ids: `readAll` (a `.read-btn` with a speaker icon,
-`hidden` at first), `readNote` (`aria-live="polite"`, `hidden`), and the bar `player`
-(`hidden`) holding `nowReading`, `pauseBtn`, `stopBtn`, `rateSel` and `voiceSel`, each control
-with a label. A rule
-such as `.read-btn { display: inline-flex }` beats the `hidden` attribute, so the page also needs
-`[hidden] { display: none !important }`; the Artifact tool adds it when it publishes, an `.html`
-file saved instead does not.
+The script looks up elements with these ids: `readAll` (a `.read-btn` holding a speaker icon and
+a `<span>` with its label, `hidden` at first), `readNote` (`aria-live="polite"`, `hidden`), and
+the bar `player` (`hidden`) holding `nowReading`, `pauseBtn`, `stopBtn`, `rateSel` and
+`voiceSel`, each control with a label. A rule such as `.read-btn { display: inline-flex }` beats
+the `hidden` attribute, so the page also needs `[hidden] { display: none !important }`; the
+Artifact tool adds it when it publishes, an `.html` file saved instead does not.
+
+The marked section and the bar's selects need their own style from the tokens:
+
+```css
+section.reading { background: color-mix(in srgb, var(--accent) 10%, var(--ground)) }
+section[id] { scroll-margin-block: 1rem 6rem }  /* clear of the bar while it reads */
+#player select { background: var(--surface); color: var(--ink) }
+```
 
 ## Check before publishing
 

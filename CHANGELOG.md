@@ -6,6 +6,23 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- `artifact-page` no longer drops an artifact's other capabilities when it adds read-aloud: a
+  declaration is the whole set, so it names the existing ones again with their config.
+- `artifact-page` labels each section's read-aloud button "Read aloud" ("Vorlesen") instead of
+  repeating the whole-page label, marks the section being read, and leaves link lists out.
+
+### Changed
+
+- `artifact-page` carries the artifact page contract itself, so a page saved as an HTML file
+  follows it too: the skeleton and title, the allowed script and font hosts, what the viewer's
+  frame refuses (dialogs, printing, downloads, mail links, iframes, clipboard outside a click),
+  and where state lives. Tool pages format numbers for their language and show every state;
+  charts follow one scale; an existing design system comes first. The `design` plugin is 0.2.0.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added

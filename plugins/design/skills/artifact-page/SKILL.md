@@ -5,11 +5,11 @@ description: Builds or reworks a Claude Artifact, an HTML page published on clau
 
 # Artifact page
 
-A Claude Artifact is an HTML page the Artifact tool publishes privately on claude.ai. The tool's
-own description is the contract: how the page is wrapped, which hosts may load scripts and fonts,
-what the viewer's frame refuses, and how `capabilities` are declared. Read it before the first
-publish; where it and this skill differ, the tool wins. This skill adds what the contract leaves
-open: a page that looks made for its subject, a theme toggle, read-aloud, and one honest check.
+A Claude Artifact is an HTML page the Artifact tool publishes privately on claude.ai. What such a
+page may load and do, and how its `capabilities` are declared, is in `references/contract.md`;
+read it before writing the page. Where the Artifact tool's own description differs, the tool
+wins. This skill adds what the contract leaves open: a page that looks made for its subject, a
+theme toggle, read-aloud, and one honest check.
 
 ## Ground rules
 
@@ -28,38 +28,47 @@ open: a page that looks made for its subject, a theme toggle, read-aloud, and on
 1. **Read the request.** Decide what the page is for: read (a summary, guide, report), operate
    (a tool, calculator, tracker) or look at (a showcase). A reading page gets read-aloud; a tool
    or game gets it only when asked. A tool opens in a working state: example values filled in
-   and its result showing, so the first view shows what it does.
+   and its result showing, so the first view shows what it does. A page that must keep what
+   people enter for others or for later needs a capability for it (`references/contract.md`).
 2. **Plan tokens first**, as the top of the page's `<style>`: 4 to 6 named colors, a display and
-   a body face, and a one-line layout comment. Follow `references/look.md`. Every color is a
-   token with a light value on bare `:root` and dark values in the two dark blocks; `body` sets
-   its background from a token.
+   a body face, and a one-line layout comment. Follow `references/look.md`; a design system the
+   user or the project already has comes first. Every color is a token with a light value on
+   bare `:root` and dark values in the two dark blocks; `body` sets its background from a
+   token.
 3. **Add the theme toggle.** Follow `references/theme-toggle.md`: three states, an early script
    so the page never flashes the wrong theme, and the storage key `artifact-theme`.
-4. **Add read-aloud** to a reading page. Follow `references/read-aloud.md`, and declare
-   `capabilities: {tts: {}}` on the publish that adds it.
-5. **Build the page** from the tokens. Layout with grid or flex and `gap`, a side gutter of at
-   least 16px, nothing wider than the screen at 400px except tables and code in their own
-   `overflow-x: auto` box, visible keyboard focus, and `prefers-reduced-motion` respected.
+4. **Add read-aloud** to a reading page. Follow `references/read-aloud.md`, and declare `tts` on
+   the publish that adds it. The declaration is the whole set: on an artifact that already has
+   capabilities, name them all again with their config, or adding `tts` revokes them.
+5. **Build the page** from the tokens. Layout with grid or flex and `gap`, a side gutter of
+   `max(16px, env(safe-area-inset-left, 0px))` and its right twin, nothing wider than the screen
+   at 400px except tables and code in their own `overflow-x: auto` box, visible keyboard focus,
+   and `prefers-reduced-motion` respected. Everything meant to be read is visible without
+   scrolling or waiting: nothing starts at `opacity: 0` for an observer to reveal.
 6. **Check once, then publish.** Run each inline script through a syntax check
    (`node --check` on the extracted script) and look at the rendered page once, where the session
-   offers a preview or a browser: phone and desktop width, light and dark. Fix what that one look
-   shows, then publish. No loop of screenshots.
+   offers a way: the Artifact tool's preview or check where it has one, otherwise a browser at
+   phone and desktop width, light and dark. Fix what that one look shows, then publish. No loop
+   of screenshots. A page that stores data gets one read of what it stored after the publish.
 7. **Report** in the user's language, in the shape below.
 
 ## Updating an existing artifact
 
 Keep its content, structure and look. Add the theme toggle and, on a reading page, read-aloud
-where they are missing, fix what breaks the rules above, and change nothing else unless asked.
-Publish to the same artifact, so the link stays the same; a publish that leaves out
-`capabilities` keeps the ones already declared.
+where they are missing, even when the user asked only for something else such as dark mode: both
+belong on every artifact. Fix what breaks the rules above, and change nothing else unless asked.
+Publish to the same artifact, so the link stays the same. Leaving out `capabilities` keeps the
+declared ones; when step 4 adds `tts`, name the existing ones again.
 
 ## Report
 
 ```text
-<link or file path>
+<link or file path>, titled "<the page's title>"
 <one sentence: what the page shows and the look you chose>
+Capabilities: <the full set to declare, such as {tts: {}} | none>
 Theme: Auto / light / dark toggle, remembered per viewer in this browser
 Read-aloud: <on, per section and whole page | not added, with the reason>
+Left out: <what was asked for that an artifact cannot do, such as printing, and why | nothing>
 Checked: <script syntax, the one look: widths and themes> | not checked: <what and why>
 ```
 
