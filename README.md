@@ -17,6 +17,7 @@ The collection grows one skill at a time, each one tried on real work before it 
 | [ui-polish](plugins/design/skills/ui-polish/SKILL.md) | design | Polishes an existing interface without redesigning it: looks at the rendered result at phone and desktop width, in both themes, by keyboard and with reduced motion, checks it in order of impact from accessibility to performance, fixes each confirmed problem at the narrowest level, proves the fix, and reports a table of before, after and why. Copy follows the interface's language. |
 | [design-direction](plugins/design/skills/design-direction/SKILL.md) | design | Sets the look of a new interface before it is built: decides what the surface is for, names the look its category always ships so it can be avoided, drafts three directions from the audience's own world and commits to the strongest, writes it down as tokens and one signature move, builds it with full commitment and its own drawn assets, and has a fresh reviewer judge the result. |
 | [plain-writing](plugins/writing/skills/plain-writing/SKILL.md) | writing | Writes everything Claude says or puts on paper in plain, complete language: the answer first, no announcing, recap or closing offer, every fact and condition kept, short active sentences, terms explained for a reader who was not there, structure only where it helps, and code and errors word for word. For answers, reports, status updates, README sections, commit and pull request texts and mails. |
+| [game-feel](plugins/games/skills/game-feel/SKILL.md) | games | Finds where a game's actions feel flat and adds feel: response at once, feedback in motion, sound, camera, particles and rumble scaled to how often the action happens, weight through hit stop, and forgiveness such as coyote time and jump buffering, all from one table of values, with switches for shake and flashes and the player's reduced-motion setting respected. Worked-out code for Roblox in Luau, notes for browser games, Godot and Unity. |
 
 ## <img src="assets/icons/install.svg" height="33" align="absmiddle" alt="">Install
 
@@ -38,6 +39,10 @@ In Claude Code, add this repository as a marketplace and install the plugins you
 /plugin install writing@robertwlt03
 ```
 
+```text
+/plugin install games@robertwlt03
+```
+
 `/plugin marketplace update robertwlt03` fetches new versions. In a shell, the same commands work without the slash,
 such as `claude plugin marketplace add Robertwlt03/claude-skills`.
 
@@ -46,9 +51,10 @@ such as `claude plugin marketplace add Robertwlt03/claude-skills`.
 Claude starts a skill by itself when a task matches its description: build-plan when you want work planned before it
 is built, lean-code before the first code change of a task, review-until-clean when a coding task looks finished,
 before Claude says so, design-direction when you want something new designed, artifact-page when you ask for an
-artifact, ui-polish when you want an interface to feel finished, and plain-writing for every answer and text Claude
-writes. You can also ask in your own words, such as "run the review rounds", "design a landing page for my bakery",
-"make this a page I can share" or "polish the settings page", or call a skill by name:
+artifact, ui-polish when you want an interface to feel finished, plain-writing for every answer and text Claude
+writes, and game-feel when a game should feel better. You can also ask in your own words, such as "run the review
+rounds", "design a landing page for my bakery", "make this a page I can share" or "polish the settings page", or call
+a skill by name:
 
 plain-writing is most useful when it shapes every answer, not only the ones that trigger the skill. The `writing`
 plugin brings it as an output style too; switch it on once:

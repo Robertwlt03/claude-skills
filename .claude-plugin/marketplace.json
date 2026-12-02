@@ -20,6 +20,11 @@
       "name": "writing",
       "source": "./plugins/writing",
       "description": "Skills for the texts Claude writes, starting with plain, complete writing that wastes no words."
+    },
+    {
+      "name": "games",
+      "source": "./plugins/games",
+      "description": "Skills for making games, starting with game feel: feedback and forgiveness that make every action land."
     }
   ]
 }
