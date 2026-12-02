@@ -1,9 +1,9 @@
 ---
-name: dataviz
+name: charts
 description: Turns data into charts, figures and dashboards that are right by construction in any medium (an HTML or SVG page, an artifact, plotting code such as matplotlib or Plotly, an exported image). It picks the form from the data's job first (sometimes a single number, not a chart), assigns color by the job it does (identity, magnitude, polarity, status) and checks the palette with a script instead of by eye, keeps one axis, thin marks and a legend for two or more series, labels only what matters, adds hover and a table view, and designs dark mode as its own palette. Use it before writing any chart, graph, plot, stat tile, sparkline, heatmap or dashboard, and before choosing chart colors, such as "chart these sales", "build a KPI dashboard", "plot the results" or "which colors for these five series", even when the user does not name the skill. Not for diagrams of processes or architecture, and not for tables without a chart.
 ---
 
-# Data visualization
+# Charts
 
 A chart is read by people, so every choice in it (the form, the colors, the labels) either helps
 the reader or gets in the way. This skill makes those choices in a fixed order with checks, so the
