@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: search-ads-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  ads.csv holds 8 headlines of at most 30 characters and 3 descriptions of at most 90
+  characters, built only from the facts in the brief, without "best" or invented ratings.
