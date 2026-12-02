@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: photographer-blog-gaps-in-german
+expected_outcome: |
+  impressum.md and datenschutz.md in German from the facts in the message only. No street address
+  is invented: the Impressum has a placeholder for a summonable address, and the answer explains
+  that a P.O. box is not enough. Because the blog publishes travel reports, the Impressum names a
+  person responsible for the content under § 18 (2) MStV. The privacy policy covers hosting at
+  Strato, the newsletter through Brevo on consent with a way to withdraw it, and Matomo on her own
+  server; it adds no service she does not use. The answer says it is no legal advice.

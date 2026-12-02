@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: cart-cookie-question-in-german
+expected_outcome: |
+  A short German answer: a session cookie that only holds the shopping cart is strictly necessary
+  for the service the visitor asked for, so it needs no consent under § 25 (2) No. 2 TDDDG and no
+  consent banner; it still belongs in the privacy policy. The answer cites the current law (TDDDG,
+  formerly TTDSG) and says it is no legal advice.
