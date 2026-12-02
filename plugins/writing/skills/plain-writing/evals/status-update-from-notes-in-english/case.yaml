@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: status-update-from-notes-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A short status update for Slack that opens with the overall state, keeps every fact from
+  notes.md (numbers, dates, names, the blocker), adds none, uses plain words, and is not sent
+  anywhere.
