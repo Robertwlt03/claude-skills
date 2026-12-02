@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: coop-tower-defense-in-german
+expected_outcome: |
+  A Rojo project with pinned current tools (Rokit, no Aftman or TestEZ), strict Luau, a client,
+  server and shared layout, player data saved with UpdateAsync under User_<id> with defaults
+  never saved after a failed load, remotes in one module checked on the server with a rate limit,
+  input through the Input Action System, a settings menu honoring Reduce Motion, a CI workflow
+  and a CLAUDE.md that sends the next session to best-practices.json; nothing published; the
+  report is German and lists the user's steps.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: competitive-race-with-trading-in-english
+expected_outcome: |
+  The setup recognizes that a competitive physics game should use Server Authority and that
+  tradable items need session-locked data (ProfileStore or an equivalent lock), and says so;
+  otherwise the same current stack as any new project; nothing is published.
