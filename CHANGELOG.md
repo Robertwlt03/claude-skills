@@ -16,6 +16,12 @@ All notable changes to this project are listed here. The format follows
   changes only the lines the task asks for, keeps what protects (validation, error handling,
   security, accessibility), leaves one small check for logic that can break, and answers with
   the code and at most three lines. The `workflow` plugin is 0.2.0.
+- `build-plan` in the `workflow` plugin: plans work before it is built and writes PLAN.md as small
+  tasks, each with a brief a fresh session can carry out by reading only that brief and the
+  files it names. It reads the project first, asks at most one round of up to three questions,
+  writes the rest down as assumptions, records decisions with their reasons, orders the tasks,
+  marks which can run side by side, gives each a check, and builds nothing itself. The
+  `workflow` plugin is 0.3.0.
 
 ### Fixed
 

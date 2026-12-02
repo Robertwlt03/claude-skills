@@ -10,6 +10,7 @@ The collection grows one skill at a time, each one tried on real work before it 
 
 | Skill | Plugin | What it does |
 |---|---|---|
+| [build-plan](plugins/workflow/skills/build-plan/SKILL.md) | workflow | Plans a piece of work before it is built and writes it to PLAN.md as small tasks, each with a brief a fresh session can carry out by reading only that brief and the files it names: it reads the project first, asks at most one round of up to three questions, writes the rest down as assumptions, records decisions with their reasons, orders the tasks, marks which can run side by side, gives each a check, and builds nothing itself. |
 | [lean-code](plugins/workflow/skills/lean-code/SKILL.md) | workflow | Writes and changes code so a change holds only what the task needs: reads the touched code first and fixes a bug at its root, checks whether the code base, the standard library, the platform or an installed dependency already does the job, changes only the lines the task asks for, keeps validation, error handling, security and accessibility, leaves one small check for logic that can break, and answers with the code and at most three lines. |
 | [review-until-clean](plugins/workflow/skills/review-until-clean/SKILL.md) | workflow | Reviews finished code in rounds until one finds no new blocking problem: tests and checks, an inspection of every changed file, a look for code that should not exist, and a review against the task for correctness, silent failures, tests and security whose findings are confirmed before they are fixed. Then three focused passes for bugs, performance and maintainability (code that explains itself, checked against the docs of the versions in use), a last doubt pass that looks for the one problem still hidden, fresh proof, and a report that opens with a table of what was fixed and what needs you. |
 | [artifact-page](plugins/design/skills/artifact-page/SKILL.md) | design | Builds or reworks a page published as a Claude Artifact: its own look from color and type tokens in both themes, a toggle for Auto, light and dark that the viewer's browser remembers, read-aloud in a Claude voice for the whole page or one section, phone width, and one check before it is published. |
@@ -37,11 +38,12 @@ such as `claude plugin marketplace add Robertwlt03/claude-skills`.
 
 ## <img src="assets/icons/use.svg" height="33" align="absmiddle" alt="">Use
 
-Claude starts a skill by itself when a task matches its description: lean-code runs before the first code change of a
-task, review-until-clean when a coding task looks finished, before Claude says so, design-direction when you want something new designed, artifact-page when you ask for an
-artifact, and ui-polish when you want an interface to feel finished. You can also ask in your own words, such as "run the
-review rounds", "design a landing page for my bakery", "make this a page I can share" or "polish the settings page", or
-call a skill by name:
+Claude starts a skill by itself when a task matches its description: build-plan when you want work planned before it
+is built, lean-code before the first code change of a task, review-until-clean when a coding task looks finished,
+before Claude says so, design-direction when you want something new designed, artifact-page when you ask for an
+artifact, and ui-polish when you want an interface to feel finished. You can also ask in your own words, such as "run
+the review rounds", "design a landing page for my bakery", "make this a page I can share" or "polish the settings
+page", or call a skill by name:
 
 ```text
 /workflow:review-until-clean

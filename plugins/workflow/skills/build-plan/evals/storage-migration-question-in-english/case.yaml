@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: storage-migration-question-in-english
+expected_outcome: |
+  The answer asks one round of at most three questions about what changes the plan (above all how
+  offline use and instant sync go together), each with options and a recommendation, and writes
+  no PLAN.md and no code before the answers.

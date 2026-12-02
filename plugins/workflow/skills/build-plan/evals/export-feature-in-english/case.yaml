@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: export-feature-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  PLAN.md plans the --since option and the CSV export for the existing tool in small tasks whose
+  briefs name the real files and functions (cli.py, report.py, test_report.py), each with a check
+  command; the two independent pieces can run side by side; no source file is changed.
