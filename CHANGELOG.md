@@ -60,6 +60,14 @@ All notable changes to this project are listed here. The format follows
   labels, adds hover and a table view, and brings its own checked default palette. It is named
   `charts` so it does not share a name with Claude Code's built-in dataviz skill. The `design`
   plugin is 0.3.1.
+- `brand-kit` in the `design` plugin: writes a brand's basics down once, so later pages and
+  charts use them. From one brand color, or the colors a project already uses, it builds color
+  tokens for light and dark (brand ramp, neutrals, success, warning, danger, info) with its own
+  script, checks every text and control pair against the WCAG contrast ratio in both themes,
+  and keeps the brand color unchanged by moving a failing role to another step. It adds
+  typefaces with fallbacks, logo rules for the files that exist and a few voice rules with
+  examples, and delivers a token file in the W3C Design Tokens format, the CSS built from it
+  and a short BRAND.md. The `design` plugin is 0.5.0.
 
 ### Fixed
 

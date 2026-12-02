@@ -1,0 +1,42 @@
+:root {
+  --blue: #1a5fb4;
+  --ink: #241f31;
+  --paper: #fafafa;
+}
+
+body {
+  margin: 0;
+  font-family: "Atkinson Hyperlegible", Verdana, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+h1, h2 {
+  font-family: "Fraunces", Georgia, serif;
+  color: #1a5fb5;
+}
+
+.button {
+  background: var(--blue);
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+}
+
+.button:hover {
+  background: #3584e4;
+}
+
+.note {
+  color: #9a9996;
+}
+
+.badge-done {
+  background: #2ec27e;
+  color: #ffffff;
+}
+
+footer {
+  border-top: 1px solid #deddda;
+  color: #77767b;
+}

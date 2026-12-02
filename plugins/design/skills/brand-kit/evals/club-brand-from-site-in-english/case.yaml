@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: club-brand-from-site-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  brand/BRAND.md takes #1a5fb4 from the logo and buttons as the brand color, merges #1a5fb5 into
+  it, keeps Fraunces and Atkinson Hyperlegible with fallbacks, describes logo.svg with clear
+  space, smallest size and backgrounds, lists light and dark colors with computed contrast, and
+  has voice rules drawn from the site's copy; the site's own files stay unchanged.
