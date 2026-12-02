@@ -18,6 +18,7 @@ The collection grows one skill at a time, each one tried on real work before it 
 | [design-direction](plugins/design/skills/design-direction/SKILL.md) | design | Sets the look of a new interface before it is built: decides what the surface is for, names the look its category always ships so it can be avoided, drafts three directions from the audience's own world and commits to the strongest, writes it down as tokens and one signature move, builds it with full commitment and its own drawn assets, and has a fresh reviewer judge the result. |
 | [plain-writing](plugins/writing/skills/plain-writing/SKILL.md) | writing | Writes everything Claude says or puts on paper in plain, complete language: the answer first, no announcing, recap or closing offer, every fact and condition kept, short active sentences, terms explained for a reader who was not there, structure only where it helps, and code and errors word for word. For answers, reports, status updates, README sections, commit and pull request texts and mails. |
 | [game-feel](plugins/games/skills/game-feel/SKILL.md) | games | Finds where a game's actions feel flat and adds feel: response at once, feedback in motion, sound, camera, particles and rumble scaled to how often the action happens, weight through hit stop, and forgiveness such as coyote time and jump buffering, all from one table of values, with switches for shake and flashes and the player's reduced-motion setting respected. Worked-out code for Roblox in Luau, notes for browser games, Godot and Unity. |
+| [roblox-starter](plugins/games/skills/roblox-starter/SKILL.md) | games | Sets up a new Roblox game as a file-based project an AI agent can work on with the current stack: it reads Roblox's own guidance for code agents first, then creates a Rojo project with pinned tools, strict Luau, player data saved safely, remotes checked on the server, input through the Input Action System, a settings menu that honors the player's accessibility settings, tests and CI, a project CLAUDE.md, and the connection to Studio's MCP server. |
 
 ## <img src="assets/icons/install.svg" height="33" align="absmiddle" alt="">Install
 
@@ -52,9 +53,9 @@ Claude starts a skill by itself when a task matches its description: build-plan 
 is built, lean-code before the first code change of a task, review-until-clean when a coding task looks finished,
 before Claude says so, design-direction when you want something new designed, artifact-page when you ask for an
 artifact, ui-polish when you want an interface to feel finished, plain-writing for every answer and text Claude
-writes, and game-feel when a game should feel better. You can also ask in your own words, such as "run the review
-rounds", "design a landing page for my bakery", "make this a page I can share" or "polish the settings page", or call
-a skill by name:
+writes, game-feel when a game should feel better, and roblox-starter when you start a Roblox game. You can also ask in
+your own words, such as "run the review rounds", "design a landing page for my bakery", "make this a page I can share"
+or "polish the settings page", or call a skill by name:
 
 plain-writing is most useful when it shapes every answer, not only the ones that trigger the skill. The `writing`
 plugin brings it as an output style too; switch it on once:

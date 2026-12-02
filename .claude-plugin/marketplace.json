@@ -24,7 +24,7 @@
     {
       "name": "games",
       "source": "./plugins/games",
-      "description": "Skills for making games, starting with game feel: feedback and forgiveness that make every action land."
+      "description": "Skills for making games: game feel that makes every action land, and a Roblox starter on the current stack."
     }
   ]
 }

@@ -35,6 +35,13 @@ All notable changes to this project are listed here. The format follows
   buffering, from one table of values, with switches for shake and flashes, the player's
   reduced-motion setting respected and no more than three flashes a second. It has worked-out
   code for Roblox in Luau and notes for browser games, Godot and Unity.
+- `roblox-starter` in the `games` plugin: sets up a new Roblox game as a file-based project for
+  AI-assisted work with the current stack. It reads Roblox's guidance for code agents first
+  (best practices and deprecated APIs), pins current tools (Rokit, Rojo, Wally, selene, StyLua,
+  luau-lsp, Jest Roblox), and lays the foundations: strict Luau, player data saved with
+  UpdateAsync, remotes checked on the server with rate limits, the Input Action System, a
+  settings menu that honors accessibility settings, ConfigService tuning, CI, a project
+  CLAUDE.md and the connection to Studio's MCP server. The `games` plugin is 0.2.0.
 
 ### Fixed
 
