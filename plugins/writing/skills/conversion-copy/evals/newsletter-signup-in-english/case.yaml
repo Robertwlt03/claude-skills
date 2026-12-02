@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: newsletter-signup-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  popup.md is rewritten so the heading says what readers get, one line says what comes and how
+  often, the button names the result, the decline link is neutral, and the subscriber count
+  stays exact.

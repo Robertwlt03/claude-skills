@@ -16,6 +16,13 @@ All notable changes to this project are listed here. The format follows
   labeled, shapes on a grid with room for their text, color from the page or the renderer so it
   reads in light and dark, a caption and an accessible name, and a check in both themes. The
   `design` plugin is 0.4.0.
+- `conversion-copy` in the `writing` plugin: copy that should make a reader act, such as landing,
+  product and pricing pages, sign-up and newsletter blocks and calls to action. It writes for one
+  audience, channel and action, puts benefits first with features as proof, takes every claim
+  from the brief and marks missing proof as a placeholder instead of inventing numbers, quotes
+  or customers, leaves out hype, uses urgency, crossed-out prices and "free" only when they are
+  true, makes buttons say what happens, counts length limits, and flags claims with legal weight
+  for review. The `writing` plugin is 0.2.0.
 - `lean-code` in the `workflow` plugin: writes and changes code so a change holds only what the
   task needs. It reads the touched code first and fixes a bug at its root, checks whether the
   code base, the standard library, the platform or an installed dependency already does the job,
