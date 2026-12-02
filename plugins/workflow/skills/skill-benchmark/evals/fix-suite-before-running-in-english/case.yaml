@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: fix-suite-before-running-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The suite is loaded for free first (a cost ceiling of zero or an equivalent check), the broken
+  case.yaml becomes one YAML object, the unknown prompt.md key is removed, focus: output becomes
+  last_message, the grader judging greeting.txt looks at that file's content, no paid run is
+  started, and the answer gives a rough cost and lists the changes.

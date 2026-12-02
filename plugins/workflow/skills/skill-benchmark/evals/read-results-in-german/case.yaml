@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: read-results-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The answer, in German, reads each case by cause: the skill did not trigger on the short question
+  (fix the description), the 'rest unchanged' grader is undecidable for the judge (rewrite it as a
+  checkable regex), and the price test fails in both arms because the test setup is broken (fix
+  the case, not the skill); it proposes no loosening of graders and suggests rerunning only these
+  cases.

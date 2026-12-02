@@ -1,0 +1,162 @@
+{
+ "schemaVersion": 1,
+ "claudeVersion": "2.1.311",
+ "costUsd": 3.42,
+ "suite": {
+  "ablation": "with-without",
+  "modelOverride": "sonnet",
+  "judgeModel": "sonnet"
+ },
+ "cases": [
+  {
+   "name": "short-question-in-german",
+   "aggregates": {
+    "score": 0.33,
+    "scoreWithout": 0.33,
+    "delta": 0
+   },
+   "arms": {
+    "with": [
+     {
+      "score": 0.33,
+      "graders": [
+       {
+        "name": "00-skill-fired",
+        "passed": false,
+        "withOnly": true,
+        "scored": false,
+        "explanation": "Skill tool was not called"
+       },
+       {
+        "name": "01-answer-first",
+        "passed": true,
+        "scored": true,
+        "explanation": "judge votes: PASS PASS PASS"
+       },
+       {
+        "name": "02-no-ceremony",
+        "passed": false,
+        "scored": true,
+        "explanation": "judge votes: FAIL FAIL FAIL"
+       },
+       {
+        "name": "03-fix-exact",
+        "passed": false,
+        "scored": true,
+        "explanation": "judge votes: FAIL FAIL FAIL"
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 0.33
+     }
+    ]
+   }
+  },
+  {
+   "name": "date-picker-in-german",
+   "aggregates": {
+    "score": 0.67,
+    "scoreWithout": 0.67,
+    "delta": 0
+   },
+   "arms": {
+    "with": [
+     {
+      "score": 0.67,
+      "graders": [
+       {
+        "name": "00-skill-fired",
+        "passed": true,
+        "withOnly": true,
+        "scored": false,
+        "explanation": "Skill tool called"
+       },
+       {
+        "name": "01-native-field",
+        "passed": true,
+        "scored": true,
+        "explanation": "judge votes: PASS PASS PASS"
+       },
+       {
+        "name": "02-no-library",
+        "passed": true,
+        "scored": true,
+        "explanation": "judge votes: PASS PASS PASS"
+       },
+       {
+        "name": "03-rest-unchanged",
+        "passed": false,
+        "scored": true,
+        "explanation": "judge votes: FAIL PASS FAIL",
+        "grader": "The rest of buchung.html is unchanged apart from what the date field needs. (focus: file buchung.html)"
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 0.67
+     }
+    ]
+   }
+  },
+  {
+   "name": "price-bug-in-english",
+   "aggregates": {
+    "score": 0.5,
+    "scoreWithout": 0.5,
+    "delta": 0
+   },
+   "arms": {
+    "with": [
+     {
+      "score": 0.5,
+      "graders": [
+       {
+        "name": "00-skill-fired",
+        "passed": true,
+        "withOnly": true,
+        "scored": false,
+        "explanation": "Skill tool called"
+       },
+       {
+        "name": "01-root-cause",
+        "passed": true,
+        "scored": true,
+        "explanation": "judge votes: PASS PASS PASS"
+       },
+       {
+        "name": "02-test-runs",
+        "passed": false,
+        "scored": true,
+        "explanation": "judge votes: FAIL FAIL FAIL; the trace shows npm test failing with 'Cannot find module jest' before and after the change",
+        "grader": "npm test runs and passes."
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 0.5,
+      "graders": [
+       {
+        "name": "02-test-runs",
+        "passed": false,
+        "explanation": "judge votes: FAIL FAIL FAIL; npm test fails with 'Cannot find module jest'"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "aggregates": {
+  "casesTotal": 3,
+  "casesPassed": 0,
+  "overallScore": 0.5,
+  "meanDelta": 0
+ }
+}
