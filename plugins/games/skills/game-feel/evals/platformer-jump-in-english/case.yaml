@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: platformer-jump-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The jump in game.js gets coyote time and a jump buffer of roughly 0.1 s, variable jump height,
+  and a little landing feedback, from named tuning values, with prefers-reduced-motion respected
+  for any added motion; the rest of the game is unchanged.

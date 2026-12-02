@@ -29,6 +29,12 @@ All notable changes to this project are listed here. The format follows
   steps and questions are never shortened. The plugin also brings the output style
   `writing:plain`, which applies the same rules to every answer once it is switched on with
   `/output-style writing:plain`.
+- The `games` plugin with its first skill, `game-feel`: finds where a game's actions feel flat
+  and adds response, feedback (motion, sound, camera, particles, rumble) scaled to how often an
+  action happens, weight through hit stop, and forgiveness such as coyote time and jump
+  buffering, from one table of values, with switches for shake and flashes, the player's
+  reduced-motion setting respected and no more than three flashes a second. It has worked-out
+  code for Roblox in Luau and notes for browser games, Godot and Unity.
 
 ### Fixed
 

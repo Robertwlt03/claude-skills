@@ -1,0 +1,12 @@
+{
+  "name": "games",
+  "version": "0.1.0",
+  "description": "Skills for making games, starting with game feel: feedback and forgiveness that make every action land.",
+  "author": {
+    "name": "Robert Walter",
+    "url": "https://github.com/Robertwlt03"
+  },
+  "homepage": "https://github.com/Robertwlt03/claude-skills/tree/main/plugins/games",
+  "repository": "https://github.com/Robertwlt03/claude-skills",
+  "license": "AGPL-3.0-or-later"
+}
