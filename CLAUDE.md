@@ -24,8 +24,9 @@
 - A skill never commits, pushes, sends or publishes unless its user asks; it says so in its rules.
 - A skill is self-contained: no references to other skills or plugins, whose wording can change;
   what it needs from them it says in its own words, in its `references/`.
-- A skill is tested against a clean baseline: `claude -p` with `--setting-sources project,local`
-  and `--strict-mcp-config`, so neither the skill nor anyone's own settings help the baseline.
+- A skill is tested against a clean baseline with `claude plugin eval`: every run is isolated
+  from anyone's own settings, CLAUDE.md files, plugins and MCP servers, and each case also runs
+  without the plugin.
 - Nothing internal: no company links, names of private documents or people beyond Robert.
 - A skill names the sources of its ideas, with their licenses, in its `SOURCES.md`.
 

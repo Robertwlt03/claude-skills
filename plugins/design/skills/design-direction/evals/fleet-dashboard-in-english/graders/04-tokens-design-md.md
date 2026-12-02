@@ -1,6 +1,6 @@
 ---
 type: llm
-focus: trace
+focus: {source: file, path: DESIGN.md}
 weight: 1
 ---
 
