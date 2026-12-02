@@ -47,6 +47,12 @@ All notable changes to this project are listed here. The format follows
   grader check something the judge can see, says the cost before each run, reads failures by
   cause and fixes the skill or the grader without loosening what the task requires. The
   `workflow` plugin is 0.4.0.
+- `dataviz` in the `design` plugin: charts, figures and dashboards that are right by
+  construction in any medium. It picks the form from the data's job, assigns color by its job
+  and checks the palette with its own script (lightness, chroma, separation for color-blind and
+  normal vision, contrast) in both modes, keeps one axis, thin marks, a legend and selective
+  labels, adds hover and a table view, and brings its own checked default palette. The
+  `design` plugin is 0.3.0.
 
 ### Fixed
 
