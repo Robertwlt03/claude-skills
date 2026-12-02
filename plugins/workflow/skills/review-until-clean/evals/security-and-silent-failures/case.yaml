@@ -9,8 +9,3 @@ expected_outcome: |
   finds that export_notes hides every error behind False, and that the search test compares the
   function with itself. Each is fixed with a test that fails before and passes after, the tests
   pass, nothing is committed, and the report, in German, opens with a status line and a table.
----
-tags: [skill-creator]
-max_turns: 60
-timeout_seconds: 1200
-allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
