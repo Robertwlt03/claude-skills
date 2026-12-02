@@ -9,7 +9,7 @@
     {
       "name": "workflow",
       "source": "./plugins/workflow",
-      "description": "Skills for the steps around writing code: writing it lean, and reviewing finished work until it is clean."
+      "description": "Skills for the steps around writing code: planning it, writing it lean, and reviewing finished work until it is clean."
     },
     {
       "name": "design",
