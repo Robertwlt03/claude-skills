@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: bakery-from-one-color-in-german
+expected_outcome: |
+  brand/brand.tokens.json in the W3C Design Tokens format keeps #e07a5f unchanged in a ramp and
+  defines roles for light and dark; button text reaches 4.5:1 because primary moves to a darker
+  step or takes dark text; brand/BRAND.md has typefaces with fallbacks, logo rules that say no
+  logo file exists, and three to five voice rules with German examples; the contrast was
+  computed, not judged by eye.
