@@ -42,9 +42,17 @@ All notable changes to this project are listed here. The format follows
   UpdateAsync, remotes checked on the server with rate limits, the Input Action System, a
   settings menu that honors accessibility settings, ConfigService tuning, CI, a project
   CLAUDE.md and the connection to Studio's MCP server. The `games` plugin is 0.2.0.
+- `skill-benchmark` in the `workflow` plugin: measures whether a skill helps with
+  `claude plugin eval` against a clean baseline. It loads the suite for free first, makes every
+  grader check something the judge can see, says the cost before each run, reads failures by
+  cause and fixes the skill or the grader without loosening what the task requires. The
+  `workflow` plugin is 0.4.0.
 
 ### Fixed
 
+- Every eval suite loads in `claude plugin eval` again: `focus: output` is now `last_message`,
+  graders that judge one file's content look at that file, and a broken `case.yaml` in
+  review-until-clean is repaired. The runner's result folders stay out of Git.
 - `artifact-page` no longer drops an artifact's other capabilities when it adds read-aloud: a
   declaration is the whole set, so it names the existing ones again with their config.
 - `artifact-page` labels each section's read-aloud button "Read aloud" ("Vorlesen") instead of
