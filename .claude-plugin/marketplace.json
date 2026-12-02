@@ -15,6 +15,11 @@
       "name": "design",
       "source": "./plugins/design",
       "description": "Skills for pages and interfaces that look made for their subject, starting with pages published as Claude Artifacts."
+    },
+    {
+      "name": "writing",
+      "source": "./plugins/writing",
+      "description": "Skills for the texts Claude writes, starting with plain, complete writing that wastes no words."
     }
   ]
 }

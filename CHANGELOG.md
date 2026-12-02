@@ -15,13 +15,20 @@ All notable changes to this project are listed here. The format follows
   code base, the standard library, the platform or an installed dependency already does the job,
   changes only the lines the task asks for, keeps what protects (validation, error handling,
   security, accessibility), leaves one small check for logic that can break, and answers with
-  the code and at most three lines. The `workflow` plugin is 0.2.0.
+  the changed files and at most three lines. The `workflow` plugin is 0.2.0.
 - `build-plan` in the `workflow` plugin: plans work before it is built and writes PLAN.md as small
   tasks, each with a brief a fresh session can carry out by reading only that brief and the
   files it names. It reads the project first, asks at most one round of up to three questions,
   writes the rest down as assumptions, records decisions with their reasons, orders the tasks,
   marks which can run side by side, gives each a check, and builds nothing itself. The
   `workflow` plugin is 0.3.0.
+- The `writing` plugin with its first skill, `plain-writing`: everything Claude says or writes in
+  plain, complete language. The answer comes first; announcing, recaps and closing offers go;
+  every fact and condition stays; sentences are short and active; terms are explained for a
+  reader who was not there; code, commands and errors stay word for word. Warnings, ordered
+  steps and questions are never shortened. The plugin also brings the output style
+  `writing:plain`, which applies the same rules to every answer once it is switched on with
+  `/output-style writing:plain`.
 
 ### Fixed
 

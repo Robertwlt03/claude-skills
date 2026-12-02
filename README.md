@@ -11,11 +11,12 @@ The collection grows one skill at a time, each one tried on real work before it 
 | Skill | Plugin | What it does |
 |---|---|---|
 | [build-plan](plugins/workflow/skills/build-plan/SKILL.md) | workflow | Plans a piece of work before it is built and writes it to PLAN.md as small tasks, each with a brief a fresh session can carry out by reading only that brief and the files it names: it reads the project first, asks at most one round of up to three questions, writes the rest down as assumptions, records decisions with their reasons, orders the tasks, marks which can run side by side, gives each a check, and builds nothing itself. |
-| [lean-code](plugins/workflow/skills/lean-code/SKILL.md) | workflow | Writes and changes code so a change holds only what the task needs: reads the touched code first and fixes a bug at its root, checks whether the code base, the standard library, the platform or an installed dependency already does the job, changes only the lines the task asks for, keeps validation, error handling, security and accessibility, leaves one small check for logic that can break, and answers with the code and at most three lines. |
+| [lean-code](plugins/workflow/skills/lean-code/SKILL.md) | workflow | Writes and changes code so a change holds only what the task needs: reads the touched code first and fixes a bug at its root, checks whether the code base, the standard library, the platform or an installed dependency already does the job, changes only the lines the task asks for, keeps validation, error handling, security and accessibility, leaves one small check for logic that can break, and answers with the changed files and at most three lines. |
 | [review-until-clean](plugins/workflow/skills/review-until-clean/SKILL.md) | workflow | Reviews finished code in rounds until one finds no new blocking problem: tests and checks, an inspection of every changed file, a look for code that should not exist, and a review against the task for correctness, silent failures, tests and security whose findings are confirmed before they are fixed. Then three focused passes for bugs, performance and maintainability (code that explains itself, checked against the docs of the versions in use), a last doubt pass that looks for the one problem still hidden, fresh proof, and a report that opens with a table of what was fixed and what needs you. |
 | [artifact-page](plugins/design/skills/artifact-page/SKILL.md) | design | Builds or reworks a page published as a Claude Artifact: its own look from color and type tokens in both themes, a toggle for Auto, light and dark that the viewer's browser remembers, read-aloud in a Claude voice for the whole page or one section, phone width, and one check before it is published. |
 | [ui-polish](plugins/design/skills/ui-polish/SKILL.md) | design | Polishes an existing interface without redesigning it: looks at the rendered result at phone and desktop width, in both themes, by keyboard and with reduced motion, checks it in order of impact from accessibility to performance, fixes each confirmed problem at the narrowest level, proves the fix, and reports a table of before, after and why. Copy follows the interface's language. |
 | [design-direction](plugins/design/skills/design-direction/SKILL.md) | design | Sets the look of a new interface before it is built: decides what the surface is for, names the look its category always ships so it can be avoided, drafts three directions from the audience's own world and commits to the strongest, writes it down as tokens and one signature move, builds it with full commitment and its own drawn assets, and has a fresh reviewer judge the result. |
+| [plain-writing](plugins/writing/skills/plain-writing/SKILL.md) | writing | Writes everything Claude says or puts on paper in plain, complete language: the answer first, no announcing, recap or closing offer, every fact and condition kept, short active sentences, terms explained for a reader who was not there, structure only where it helps, and code and errors word for word. For answers, reports, status updates, README sections, commit and pull request texts and mails. |
 
 ## <img src="assets/icons/install.svg" height="33" align="absmiddle" alt="">Install
 
@@ -33,6 +34,10 @@ In Claude Code, add this repository as a marketplace and install the plugins you
 /plugin install design@robertwlt03
 ```
 
+```text
+/plugin install writing@robertwlt03
+```
+
 `/plugin marketplace update robertwlt03` fetches new versions. In a shell, the same commands work without the slash,
 such as `claude plugin marketplace add Robertwlt03/claude-skills`.
 
@@ -41,9 +46,16 @@ such as `claude plugin marketplace add Robertwlt03/claude-skills`.
 Claude starts a skill by itself when a task matches its description: build-plan when you want work planned before it
 is built, lean-code before the first code change of a task, review-until-clean when a coding task looks finished,
 before Claude says so, design-direction when you want something new designed, artifact-page when you ask for an
-artifact, and ui-polish when you want an interface to feel finished. You can also ask in your own words, such as "run
-the review rounds", "design a landing page for my bakery", "make this a page I can share" or "polish the settings
-page", or call a skill by name:
+artifact, ui-polish when you want an interface to feel finished, and plain-writing for every answer and text Claude
+writes. You can also ask in your own words, such as "run the review rounds", "design a landing page for my bakery",
+"make this a page I can share" or "polish the settings page", or call a skill by name:
+
+plain-writing is most useful when it shapes every answer, not only the ones that trigger the skill. The `writing`
+plugin brings it as an output style too; switch it on once:
+
+```text
+/output-style writing:plain
+```
 
 ```text
 /workflow:review-until-clean

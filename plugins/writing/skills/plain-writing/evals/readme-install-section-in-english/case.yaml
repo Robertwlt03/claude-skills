@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: readme-install-section-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  README.md gains one section in the file's own style that explains installing and running the
+  tool in numbered steps with the exact commands, in plain words, without changing the rest of
+  the file.
