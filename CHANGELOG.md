@@ -10,6 +10,12 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- `diagram` in the `design` plugin: diagrams that show how something works (flows,
+  architecture, sequences, state machines, timelines, before and after) as hand-written inline
+  SVG for pages and artifacts or as Mermaid for READMEs. One claim per figure, every arrow
+  labeled, shapes on a grid with room for their text, color from the page or the renderer so it
+  reads in light and dark, a caption and an accessible name, and a check in both themes. The
+  `design` plugin is 0.4.0.
 - `lean-code` in the `workflow` plugin: writes and changes code so a change holds only what the
   task needs. It reads the touched code first and fixes a bug at its root, checks whether the
   code base, the standard library, the platform or an installed dependency already does the job,

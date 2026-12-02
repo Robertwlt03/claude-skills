@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: cache-options-page-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  cache-options.html shows the two caching options from NOTES.md in one inline SVG figure (or
+  two in the same layout) side by side, with the element that differs highlighted, labeled
+  arrows, ink from currentColor or tokens that work in light and dark, a caption and an
+  accessible name.

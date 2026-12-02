@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: webhook-flow-readme-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  README.md gains a Mermaid flowchart (no fixed theme or fill colors) of the real path of a
+  webhook in app/webhooks.py: signature check (401 on failure), queue, worker, three retries with
+  backoff, dead-letter queue; labeled edges, accTitle and accDescr, and the rest of the README kept.
