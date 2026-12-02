@@ -23,6 +23,13 @@ All notable changes to this project are listed here. The format follows
   or customers, leaves out hype, uses urgency, crossed-out prices and "free" only when they are
   true, makes buttons say what happens, counts length limits, and flags claims with legal weight
   for review. The `writing` plugin is 0.2.0.
+- `legal-pages-de` in the `writing` plugin: drafts the Impressum, the privacy policy and the
+  note on cookies and consent of a German website from the facts the user gives and the services
+  the site's code really loads. It cites the law in force (DDG, TDDDG, GDPR, MStV, VSBG) instead
+  of the replaced TMG and TTDSG, drops the link to the closed EU dispute resolution platform,
+  writes one part per service and none for services the site does not use, marks every missing
+  fact with a typed placeholder, says plainly that it is no legal advice, and lists what a lawyer
+  should check. The `writing` plugin is 0.3.0.
 - `lean-code` in the `workflow` plugin: writes and changes code so a change holds only what the
   task needs. It reads the touched code first and fixes a bug at its root, checks whether the
   code base, the standard library, the platform or an installed dependency already does the job,

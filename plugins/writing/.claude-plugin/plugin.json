@@ -1,7 +1,7 @@
 {
   "name": "writing",
-  "version": "0.2.0",
-  "description": "Skills for the texts Claude writes: plain, complete writing that wastes no words, and copy that makes a reader act without inventing proof.",
+  "version": "0.3.0",
+  "description": "Skills for the texts Claude writes: plain, complete writing that wastes no words, copy that makes a reader act without inventing proof, and the legal pages of a German website.",
   "author": {
     "name": "Robert Walter",
     "url": "https://github.com/Robertwlt03"

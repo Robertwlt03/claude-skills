@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: bakery-shop-pages-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  impressum.md and datenschutz.md in German, built only from fakten.md and the site's code: the
+  Impressum names the GmbH, its address, the managing director, HRB 12345, the e-mail and § 5 DDG
+  (not the old TMG), marks the missing VAT ID with a placeholder instead of inventing one, gives
+  the consumer dispute resolution statement (14 employees) and no link to the closed EU ODR
+  platform. The privacy policy covers hosting at Hetzner, Google Fonts loaded from Google's
+  servers, the embedded Google Map and the order form sent through Formspree (a US service the
+  facts do not name, found in the code), and nothing the site does not use. The answer says it is
+  no legal advice, lists the open placeholders and what a lawyer should check.
