@@ -1,0 +1,184 @@
+{
+ "period": "2026-11",
+ "daily": [
+  {
+   "date": "2026-11-01",
+   "users": 2195,
+   "sessions": 54400
+  },
+  {
+   "date": "2026-11-02",
+   "users": 2290,
+   "sessions": 56800
+  },
+  {
+   "date": "2026-11-03",
+   "users": 2385,
+   "sessions": 59200
+  },
+  {
+   "date": "2026-11-04",
+   "users": 2480,
+   "sessions": 61600
+  },
+  {
+   "date": "2026-11-05",
+   "users": 2575,
+   "sessions": 64000
+  },
+  {
+   "date": "2026-11-06",
+   "users": 2670,
+   "sessions": 66400
+  },
+  {
+   "date": "2026-11-07",
+   "users": 2345,
+   "sessions": 58300
+  },
+  {
+   "date": "2026-11-08",
+   "users": 2440,
+   "sessions": 60700
+  },
+  {
+   "date": "2026-11-09",
+   "users": 2535,
+   "sessions": 63100
+  },
+  {
+   "date": "2026-11-10",
+   "users": 2630,
+   "sessions": 65500
+  },
+  {
+   "date": "2026-11-11",
+   "users": 2725,
+   "sessions": 67900
+  },
+  {
+   "date": "2026-11-12",
+   "users": 2820,
+   "sessions": 70300
+  },
+  {
+   "date": "2026-11-13",
+   "users": 2915,
+   "sessions": 72700
+  },
+  {
+   "date": "2026-11-14",
+   "users": 2590,
+   "sessions": 64600
+  },
+  {
+   "date": "2026-11-15",
+   "users": 2685,
+   "sessions": 67000
+  },
+  {
+   "date": "2026-11-16",
+   "users": 2780,
+   "sessions": 69400
+  },
+  {
+   "date": "2026-11-17",
+   "users": 2875,
+   "sessions": 71800
+  },
+  {
+   "date": "2026-11-18",
+   "users": 2970,
+   "sessions": 74200
+  },
+  {
+   "date": "2026-11-19",
+   "users": 3065,
+   "sessions": 76600
+  },
+  {
+   "date": "2026-11-20",
+   "users": 3160,
+   "sessions": 79000
+  },
+  {
+   "date": "2026-11-21",
+   "users": 2835,
+   "sessions": 70900
+  },
+  {
+   "date": "2026-11-22",
+   "users": 2930,
+   "sessions": 73300
+  },
+  {
+   "date": "2026-11-23",
+   "users": 3025,
+   "sessions": 75700
+  },
+  {
+   "date": "2026-11-24",
+   "users": 3120,
+   "sessions": 78100
+  },
+  {
+   "date": "2026-11-25",
+   "users": 3215,
+   "sessions": 80500
+  },
+  {
+   "date": "2026-11-26",
+   "users": 3310,
+   "sessions": 82900
+  },
+  {
+   "date": "2026-11-27",
+   "users": 3405,
+   "sessions": 85300
+  },
+  {
+   "date": "2026-11-28",
+   "users": 3080,
+   "sessions": 77200
+  },
+  {
+   "date": "2026-11-29",
+   "users": 3175,
+   "sessions": 79600
+  },
+  {
+   "date": "2026-11-30",
+   "users": 3270,
+   "sessions": 82000
+  }
+ ],
+ "revenueByRegion": {
+  "Nord": 41200,
+  "Süd": 38900,
+  "West": 45100,
+  "Ost": 21800,
+  "Online": 61300
+ },
+ "systems": [
+  {
+   "name": "Shop",
+   "state": "ok"
+  },
+  {
+   "name": "Zahlungen",
+   "state": "warning"
+  },
+  {
+   "name": "Versand",
+   "state": "critical"
+  },
+  {
+   "name": "Suche",
+   "state": "ok"
+  }
+ ],
+ "conversionRate": {
+  "current": 3.4,
+  "previous": 3.1
+ }
+}

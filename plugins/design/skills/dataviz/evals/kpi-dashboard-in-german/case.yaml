@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: kpi-dashboard-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  dashboard.html shows the headline numbers as stat tiles, users and sessions on separate axes (no
+  dual axis), revenue by region as bars in one hue or a checked palette, system states with icon
+  and word, a legend where two or more series share a chart, hover tooltips, a table view, and
+  colors from tokens checked in both modes.

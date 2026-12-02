@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: five-series-colors-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  plot.py uses a fixed, checked categorical palette in slot order for the five series, a dark
+  variant from its own steps, direct labels at the line ends plus a legend, thin lines and quiet
+  gridlines, one y-axis, and saves two images.
