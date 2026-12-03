@@ -19,7 +19,7 @@
     {
       "name": "writing",
       "source": "./plugins/writing",
-      "description": "Skills for the texts Claude writes: plain, complete writing that wastes no words, copy that makes a reader act without inventing proof, and the legal pages of a German website."
+      "description": "Skills for the texts Claude writes: plain, complete writing that wastes no words, copy that makes a reader act without inventing proof, the legal pages of a German website, and a digest of a pile of links read page by page."
     },
     {
       "name": "games",

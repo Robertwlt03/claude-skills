@@ -23,6 +23,7 @@ The collection grows one skill at a time, each one tried on real work before it 
 | [plain-writing](plugins/writing/skills/plain-writing/SKILL.md) | writing | Writes everything Claude says or puts on paper in plain, complete language: the answer first, no announcing, recap or closing offer, every fact and condition kept, short active sentences, terms explained for a reader who was not there, structure only where it helps, and code and errors word for word. For answers, reports, status updates, README sections, commit and pull request texts and mails. |
 | [conversion-copy](plugins/writing/skills/conversion-copy/SKILL.md) | writing | Writes copy that should make a reader act (landing, product and pricing pages, sign-up blocks, calls to action) for one audience, channel and action: benefits first with features as proof, every claim from the brief or a visible placeholder instead of an invented number or quote, no hype, urgency and prices only as true as the brief, buttons that say what happens, counted length limits, and claims with legal weight flagged for review. |
 | [legal-pages-de](plugins/writing/skills/legal-pages-de/SKILL.md) | writing | Drafts the Impressum, the privacy policy and the note on cookies and consent of a German website from the facts you give and the services its code really loads: current law (DDG, TDDDG, GDPR, MStV), one part per service and none for services the site does not use, a typed placeholder for every missing fact instead of a guess, and a report that says it is no legal advice and lists what a lawyer should check. |
+| [link-digest](plugins/writing/skills/link-digest/SKILL.md) | writing | Turns a pile of links (pasted URLs, a bookmarks export, a reading list, saved pages) into a short digest sorted by topic: it opens and reads every link instead of guessing from its URL or title, gives each page one or two plain sentences, merges duplicates, marks links it could not reach or that need a login or sit behind a paywall, and never invents content. |
 | [game-feel](plugins/games/skills/game-feel/SKILL.md) | games | Finds where a game's actions feel flat and adds feel: response at once, feedback in motion, sound, camera, particles and rumble scaled to how often the action happens, weight through hit stop, and forgiveness such as coyote time and jump buffering, all from one table of values, with switches for shake and flashes and the player's reduced-motion setting respected. Worked-out code for Roblox in Luau, notes for browser games, Godot and Unity. |
 | [roblox-starter](plugins/games/skills/roblox-starter/SKILL.md) | games | Sets up a new Roblox game as a file-based project an AI agent can work on with the current stack: it reads Roblox's own guidance for code agents first, then creates a Rojo project with pinned tools, strict Luau, player data saved safely, remotes checked on the server, input through the Input Action System, a settings menu that honors the player's accessibility settings, tests and CI, a project CLAUDE.md, and the connection to Studio's MCP server. |
 
@@ -60,11 +61,12 @@ is built, lean-code before the first code change of a task, review-until-clean w
 before Claude says so, design-direction when you want something new designed, artifact-page when you ask for an
 artifact, ui-polish when you want an interface to feel finished, plain-writing for every answer and text Claude
 writes, legal-pages-de when a German website needs its Impressum or privacy policy, conversion-copy for a landing
-page, pricing page, sign-up block or button text, game-feel when a game should feel better, roblox-starter when you
-start a Roblox game, charts for any chart or dashboard, diagram for a flowchart, an architecture, a sequence or a
-state diagram, and brand-kit when a brand's colors, fonts, logo rules or voice should be written down. You can also
-ask in your own words, such as "run the review rounds", "design a landing page for my bakery", "make this a page I
-can share" or "polish the settings page", or call a skill by name:
+page, pricing page, sign-up block or button text, link-digest when a pile of links or bookmarks should be sorted and
+summarized, game-feel when a game should feel better, roblox-starter when you start a Roblox game, charts for any
+chart or dashboard, diagram for a flowchart, an architecture, a sequence or a state diagram, and brand-kit when a
+brand's colors, fonts, logo rules or voice should be written down. You can also ask in your own words, such as "run
+the review rounds", "design a landing page for my bakery", "make this a page I can share" or "polish the settings
+page", or call a skill by name:
 
 plain-writing is most useful when it shapes every answer, not only the ones that trigger the skill. The `writing`
 plugin brings it as an output style too; switch it on once:

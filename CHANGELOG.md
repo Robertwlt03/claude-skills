@@ -10,6 +10,12 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- `link-digest` in the `writing` plugin: turns a pile of links, such as pasted URLs, a browser
+  bookmarks export, a reading list or saved pages, into a short digest sorted by topic. It opens
+  and reads every link instead of guessing from its URL or title, gives each page one or two
+  plain sentences on what it says and why it may matter, merges duplicates such as copies with
+  tracking parameters, marks links it could not reach, that need a login or that sit behind a
+  paywall, accounts for every link and never invents content. The `writing` plugin is 0.4.0.
 - `diagram` in the `design` plugin: diagrams that show how something works (flows,
   architecture, sequences, state machines, timelines, before and after) as hand-written inline
   SVG for pages and artifacts or as Mermaid for READMEs. One claim per figure, every arrow
