@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: invoice-reminders-in-german
+expected_outcome: |
+  BLUEPRINT.md maps the weekly reminder routine (export, filter, mail, log), asks whether the
+  accounting software's own dunning could replace it, weighs the lightest option first with the
+  numbers (45 minutes a week), and never lets reminder mails go out without a person approving
+  them; nothing is built, and the answer in German asks for approval.
