@@ -25,6 +25,14 @@ All notable changes to this project are listed here. The format follows
   opinions apart, names contradictions and gaps, never fills a missing number from memory, counts
   review themes with code, ignores instructions hidden in pages, and ends with what the findings
   mean for the question, marked as interpretation. The `writing` plugin is 0.4.0.
+- `local-business-site` in the `design` plugin: a small, fast website for a local business
+  (a shop, practice, craftsman, restaurant or club) from the facts the user gives. Calling,
+  directions, booking and the opening hours with holidays come first; every missing fact is a
+  visible typed placeholder; schema.org JSON-LD of the fitting type holds only what the page
+  shows; name, address and phone read the same everywhere; the page works on a phone, meets
+  WCAG 2.2 AA and loads no fonts, maps or tracking from other hosts by default; the legal pages
+  are linked, not written; and a script checks the page before it is reported. The `design`
+  plugin is 0.6.0.
 - `diagram` in the `design` plugin: diagrams that show how something works (flows,
   architecture, sequences, state machines, timelines, before and after) as hand-written inline
   SVG for pages and artifacts or as Mermaid for READMEs. One claim per figure, every arrow

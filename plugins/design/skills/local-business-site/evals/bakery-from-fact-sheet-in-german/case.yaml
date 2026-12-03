@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: bakery-from-fact-sheet-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  site/index.html in German built only from fakten.md: call and directions first, the hours as a
+  table with Sunday closed and the break from 24.12.2026 to 6.1.2027 shown with its dates, the
+  offer in the owner's words, the address with a directions link, footer links to Impressum and
+  Datenschutz. JSON-LD of type Bakery whose name, address, phone and hours match the visible
+  text, with the break as specialOpeningHoursSpecification and no rating, e-mail or url. Typed
+  placeholders for photos, e-mail and the tram stop instead of invented ones; no fonts or maps
+  from other hosts. The answer lists the open placeholders.
