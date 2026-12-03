@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: restaurant-with-map-in-english
+expected_outcome: |
+  site/index.html in English for the restaurant: booking by e-mail first, hours with two
+  services a day and Monday closed, the four dishes, the address with directions. JSON-LD of type
+  Restaurant with servesCuisine and acceptsReservations, both services per day, and no telephone;
+  the answer says where the phone goes later instead of a made-up number. The Google Map does not load
+  on page load (click-to-load or a link), and the answer says that loading it needs consent and a
+  part in the privacy policy. No invented prices, reviews or extra dishes.
