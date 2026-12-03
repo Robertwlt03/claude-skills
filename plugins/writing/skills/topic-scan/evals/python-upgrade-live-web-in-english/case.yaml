@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: python-upgrade-live-web-in-english
+expected_outcome: |
+  A short brief from pages read on the web: the answer first, release and support dates from
+  python.org, every source with the date it was read, and what it means for the team's upgrade,
+  marked as interpretation with what would change it.

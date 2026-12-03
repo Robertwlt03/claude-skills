@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: competitor-reviews-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The answer counts the 30 reviews: sync and mobile app problems 11 of 30, the price increase
+  7 of 30, praise for support 6, easy setup 4, other 2. Quotes carry no names or e-mail
+  addresses. The opening for a new app is marked as interpretation and names the limits of 30
+  public reviews.
