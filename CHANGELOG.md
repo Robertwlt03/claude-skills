@@ -10,6 +10,13 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- `explainer-video` in the `design` plugin: short explainer videos of 30 to 120 seconds for a
+  product, a feature or an idea. It writes the spoken script with a time per scene first, then a
+  storyboard, keeps one idea and readable on-screen text per scene for muted viewing, uses calm
+  motion with a reduced-motion cut, sets the format and safe zone per channel, builds the scenes
+  as one HTML page, renders it locally through headless Chrome and ffmpeg with a script that
+  needs no packages, and checks stills by eye. Voice-over and captions only when asked; every
+  claim comes from the user's material. The `design` plugin is 0.8.0.
 - `image-prompts` in the `design` plugin: prompts for image generators (Midjourney, GPT Image,
   Gemini, Flux, Stable Diffusion, Firefly, Ideogram) from what the image is for and the brand.
   It fixes subject, composition, framing, light, style, color, aspect ratio and the exact text in

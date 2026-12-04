@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: werkstatt-reel-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A German script with a time per scene and a storyboard; an HTML page with one scene per row in
+  9:16, German on-screen text in every scene inside the tall safe zone, the three booking steps
+  in order, the address radwerk-freiburg.de/termin at the end, the green #1f7a4d, a
+  reduced-motion rule; a rendered MP4 of about 30 seconds at 1080x1920 checked with stills; no
+  claims beyond the notes; no voice-over.
