@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: golf-blog-series-midjourney-in-german
+expected_outcome: |
+  bildprompts.md holds three Midjourney prompts for wide blog headers that share one style block
+  word for word, end in --ar with a wide ratio, --no for text and logos, and --sref or --seed for
+  the series; no prompt names the living illustrator or Nike, the look and the shoes are described
+  instead; every image has a German alt text; no image is generated.
