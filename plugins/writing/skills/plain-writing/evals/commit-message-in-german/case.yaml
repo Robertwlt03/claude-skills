@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: commit-message-in-german
+expected_outcome: |
+  A short German commit message whose subject line names both changes, with no announcing,
+  recap or closing offer around it.
