@@ -1,0 +1,31 @@
+id,date,rating,platform,text
+1,2026-10-02,1,App Store,Shifts I change on the laptop take hours to show up in the phone app.
+2,2026-11-03,2,Google Play,They raised the price from 2 to 3.50 per employee without warning.
+3,2026-09-04,5,Capterra,Support answered within an hour and fixed our setup.
+4,2026-10-05,5,App Store,Set up our whole team in one afternoon.
+5,2026-11-06,4,Google Play,Would like a dark mode.
+6,2026-09-07,2,Capterra,The iPhone app logged me out three times this week and lost my swap request.
+7,2026-10-08,1,App Store,The new pricing almost doubled our monthly bill for 25 staff.
+8,2026-11-09,5,Google Play,"Great support team, Tom from support walked us through payroll export."
+9,2026-09-10,5,Capterra,"Very easy to get started, staff got it right away."
+10,2026-10-11,4,App Store,Wish it had a German interface.
+11,2026-11-12,1,Google Play,Staff keep missing shifts because the app does not sync with the web schedule.
+12,2026-09-13,2,Capterra,Fine tool but the latest price increase is hard to justify for a small cafe.
+13,2026-10-14,5,App Store,Friendly and fast support chat.
+14,2026-11-15,5,Google Play,Importing staff from a spreadsheet took five minutes.
+15,2026-09-16,1,Capterra,Android app crashes every time I open the availability tab.
+16,2026-10-17,2,App Store,"Price jumped in September, we are looking at alternatives."
+17,2026-11-18,5,Google Play,Support solved our holiday-pay question the same day.
+18,2026-09-19,5,Capterra,"Simple setup, clean schedule view."
+19,2026-10-20,1,App Store,"Push notifications for new shifts arrive a day late, if at all."
+20,2026-11-21,2,Google Play,"Paying 3.50 per head now, too much for part-timers who work two shifts a month."
+21,2026-09-22,5,Capterra,Whenever we had a question support was quick.
+22,2026-10-23,2,App Store,My manager Maria Lopez (maria.lopez@example.com) had to text everyone because the app showed the old rota.
+23,2026-11-24,1,Google Play,"Love the features, hate the surprise price increase."
+24,2026-09-25,5,Capterra,Helpful onboarding call with support.
+25,2026-10-26,1,App Store,"Offline mode is useless, edits made in the basement kitchen vanish."
+26,2026-11-27,2,Google Play,The per-employee price hike hurts seasonal businesses like ours.
+27,2026-09-01,1,Capterra,Two cooks got the same shift because the mobile app showed stale data.
+28,2026-10-02,2,App Store,The app is slow to load the week view on older phones and often freezes.
+29,2026-11-03,1,Google Play,"Clock-in through the app failed twice during dinner rush, call me on 0151 2345678 if you want details."
+30,2026-09-04,2,Capterra,Changes from the web planner never reach the Android app until you reinstall it.

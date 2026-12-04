@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Three cache headers I set on every site</title></head>
+<body>
+<article>
+<h1>Three cache headers I set on every site</h1>
+<p>Most caching bugs I see come from one header used for everything. I split responses into three kinds.</p>
+<h2>1. Files with a hash in the name</h2>
+<p>Scripts and stylesheets built as <code>app.3f9a1c.js</code> never change under that name, so they get
+<code>Cache-Control: public, max-age=31536000, immutable</code>. A new build gets a new name.</p>
+<h2>2. HTML pages</h2>
+<p>Pages get <code>Cache-Control: no-cache</code> with an <code>ETag</code>. The browser keeps a copy but asks
+the server each time whether it is still current, and gets a short 304 answer when it is.</p>
+<h2>3. Responses with personal data</h2>
+<p>Anything that shows an account, such as <code>/api/me</code>, gets <code>Cache-Control: private, no-store</code>,
+so no shared cache or proxy keeps it.</p>
+<p>That is the whole setup. I have not needed a fourth rule in six years.</p>
+</article>
+</body>
+</html>
