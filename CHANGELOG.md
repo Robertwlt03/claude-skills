@@ -10,6 +10,14 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- `automation-blueprint` in the `workflow` plugin: plans how a recurring workflow gets automated
+  before anything is built and writes a one-page BLUEPRINT.md for the user to approve. It maps
+  today's steps with their inputs, outputs, owners and minutes, asks which steps can be cut,
+  weighs time saved against the cost to build and keep it running, climbs from the lightest
+  option (a checklist, a script run by hand, a scheduled job, a tool already in use) to Claude
+  Code skills, hooks and scheduled tasks only when the lighter ones fall short, and names the
+  trigger, the failure handling, the owner and a human gate for every step that sends, pays,
+  deletes or publishes. The `workflow` plugin is 0.5.0.
 - `topic-scan` in the `writing` plugin: researches a topic, a market or competitors on the web
   and writes a short brief someone can decide on. It fixes the question and scope first, reads
   the pages rather than search snippets, gives every claim a source with the date it was
