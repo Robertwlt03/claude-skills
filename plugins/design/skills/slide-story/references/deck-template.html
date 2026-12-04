@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<!--
+  The slide-story deck: one self-contained file, 16:9 slides scaled to the window, arrow keys to
+  move, N for the speaker notes, print for one slide per page. Replace the three sample slides;
+  keep the structure (section.slide, one h1 or h2, aside.notes) that deck-check.mjs reads.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck title as a statement</title>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #1b1f24;
+    --muted: #5b616b;
+    --accent: #b4441b;
+    --line: #d9d6cf;
+    --frame: #2b2d31;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--frame); color: var(--ink); }
+  .slide {
+    position: relative;
+    container-type: inline-size;
+    width: min(100vw, 177.78vh);
+    aspect-ratio: 16 / 9;
+    margin: 0 auto 2vh;
+    padding: 5cqw 6cqw 3cqw;
+    background: var(--bg);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 2.5cqw;
+  }
+  h1, h2 { margin: 0; line-height: 1.15; font-weight: 700; max-width: 40ch; }
+  h1 { font-size: 4.6cqw; }
+  h2 { font-size: 3.4cqw; }
+  p, li, td, th, figcaption { font-size: 2.2cqw; line-height: 1.35; }
+  .body { display: grid; align-content: center; gap: 2cqw; min-height: 0; }
+  .split { grid-template-columns: 3fr 2fr; align-items: center; }
+  .stat strong { display: block; font-size: 11cqw; line-height: 1; color: var(--accent); }
+  .muted, .source, .meta { color: var(--muted); }
+  .source, .meta { font-size: 1.5cqw; margin: 0; }
+  .meta { display: flex; justify-content: space-between; }
+  .meta::after { content: attr(data-number); }
+  figure { margin: 0; }
+  figure.body { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; }
+  figure svg, figure img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+  table { border-collapse: collapse; }
+  th, td {
+    text-align: left;
+    padding: 0.6cqw 1.6cqw 0.6cqw 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .missing {
+    border: 0.25cqw dashed var(--accent);
+    padding: 0 0.6cqw;
+    font-style: italic;
+    color: var(--accent);
+  }
+  .notes { display: none; }
+  .nav { display: none; }
+
+  /* With script: one slide at a time, centered, with notes on demand. */
+  .js body { height: 100vh; display: grid; place-items: center; overflow: hidden; }
+  .js .slide { margin: 0; }
+  .js .slide:not(.current) { display: none; }
+  .js .show-notes { place-items: start center; }
+  .js .show-notes .slide { width: min(100vw, 115vh); }
+  .js .show-notes .notes {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 30vh;
+    overflow: auto;
+    padding: 1em 0;
+    color: #e8e6e1;
+    font-size: 16px;
+  }
+  .js .nav {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    color: #e8e6e1;
+    font-size: 14px;
+  }
+  .nav button { font: inherit; padding: 4px 10px; }
+
+  @media print {
+    @page { size: 13.333in 7.5in; margin: 0; }
+    .js body { display: block; height: auto; overflow: visible; background: none; }
+    .slide, .js .slide, .js .show-notes .slide { width: 13.333in; margin: 0; break-after: page; }
+    .js .slide:not(.current) { display: grid; }
+    .notes, .js .show-notes .notes, .nav, .js .nav { display: none; }
+  }
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<main>
+
+<section class="slide" aria-roledescription="slide">
+  <h1>We need two more support staff by March to keep answers within a day</h1>
+  <div class="body"><p class="muted">Support team review, Jane Doe, 12 March 2026</p></div>
+  <aside class="notes">
+    Open with the ask, then say you will show why in four minutes. Sample slide: replace it.
+  </aside>
+</section>
+
+<section class="slide" aria-roledescription="slide">
+  <h2>Tickets fell 38 % after the help center went live</h2>
+  <div class="body split">
+    <p class="stat"><strong>−38 %</strong> tickets per week, May to September</p>
+    <p>Most of the drop came from password and invoice questions.</p>
+  </div>
+  <p class="meta"><span class="source">Source: tickets.csv, weekly totals</span></p>
+  <aside class="notes">
+    Explain what the help center answers and why those two topics dropped first.
+    Source: tickets.csv, weekly totals, weeks 18 and 39. Sample slide: replace it.
+  </aside>
+</section>
+
+<section class="slide" aria-roledescription="slide">
+  <h2>How many tickets the new product brings is still open</h2>
+  <figure class="body">
+    <svg viewBox="0 0 600 260" role="img" aria-labelledby="c3">
+      <title id="c3">Tickets per week: 420 in Q1, 260 in Q3; Q2 next year is missing</title>
+      <g fill="var(--muted)">
+        <rect x="40" y="50" width="120" height="170"/>
+        <rect x="240" y="115" width="120" height="105"/>
+      </g>
+      <rect x="440" y="20" width="120" height="200" fill="none" stroke="var(--accent)"
+            stroke-width="3" stroke-dasharray="10 8"/>
+      <g fill="var(--ink)" font-size="22" text-anchor="middle">
+        <text x="100" y="250">Q1 · 420</text>
+        <text x="300" y="250">Q3 · 260</text>
+        <text x="500" y="250">Q2 next · ?</text>
+      </g>
+    </svg>
+    <figcaption>
+      Forecast for Q2 next year: <span class="missing">[missing: launch forecast]</span>
+    </figcaption>
+  </figure>
+  <p class="meta"><span class="source">Source: tickets.csv, quarterly means</span></p>
+  <aside class="notes">
+    Walk through the two bars, then say which number the product team still owes. Sample slide.
+  </aside>
+</section>
+
+</main>
+<nav class="nav" aria-label="Slides">
+  <button type="button" data-step="-1" aria-label="Previous slide">‹</button>
+  <span aria-live="polite" id="where"></span>
+  <button type="button" data-step="1" aria-label="Next slide">›</button>
+  <button type="button" id="notes-toggle" aria-pressed="false">Notes (N)</button>
+</nav>
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const where = document.getElementById("where");
+  const toggle = document.getElementById("notes-toggle");
+  let shown = 0;
+  slides.forEach((slide, i) => slide.querySelector(".meta")?.setAttribute("data-number", i + 1));
+
+  function show(index) {
+    shown = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((slide, i) => slide.classList.toggle("current", i === shown));
+    where.textContent = `${shown + 1} / ${slides.length}`;
+    try {
+      history.replaceState(null, "", `#${shown + 1}`);
+    } catch {
+      // A sandboxed frame may refuse; the deck works without the slide number in the address.
+    }
+  }
+
+  function toggleNotes() {
+    const on = document.body.classList.toggle("show-notes");
+    toggle.setAttribute("aria-pressed", String(on));
+  }
+
+  const keys = {
+    ArrowRight: 1, ArrowDown: 1, PageDown: 1, " ": 1,
+    ArrowLeft: -1, ArrowUp: -1, PageUp: -1,
+  };
+  const step = (event) => (event.shiftKey && event.key === " " ? -1 : keys[event.key]);
+  document.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === "Home") show(0);
+    else if (event.key === "End") show(slides.length - 1);
+    else if (event.key === "n" || event.key === "N") toggleNotes();
+    else if (event.key in keys) show(shown + step(event));
+    else return;
+    event.preventDefault();
+  });
+  document.querySelectorAll("[data-step]").forEach((button) =>
+    button.addEventListener("click", () => show(shown + Number(button.dataset.step))));
+  toggle.addEventListener("click", toggleNotes);
+  show(Number(location.hash.slice(1)) - 1 || 0);
+</script>
+</body>
+</html>

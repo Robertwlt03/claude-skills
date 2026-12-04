@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CI Migration</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; }
+  .slide { width: 960px; height: 540px; padding: 40px; box-sizing: border-box; border-bottom: 1px solid #ccc; }
+  h2 { color: #003366; }
+  li { font-size: 18px; margin: 6px 0; }
+</style>
+</head>
+<body>
+<section class="slide">
+  <h1>CI Migration</h1>
+  <p>Platform team, Sam</p>
+</section>
+<section class="slide">
+  <h2>Agenda</h2>
+  <ul>
+    <li>Background</li>
+    <li>What we did</li>
+    <li>Results</li>
+    <li>Lessons learned</li>
+    <li>Next steps</li>
+    <li>Q&A</li>
+  </ul>
+</section>
+<section class="slide">
+  <h2>Background</h2>
+  <ul>
+    <li>CI ran on self-hosted Jenkins since 2019</li>
+    <li>Builds took 22 minutes on average (main branch, March)</li>
+    <li>9 % of runs failed because of flaky tests</li>
+    <li>Two people spent about a day a week on Jenkins upkeep</li>
+    <li>Developers batched commits to avoid waiting</li>
+  </ul>
+</section>
+<section class="slide">
+  <h2>What we did</h2>
+  <ul>
+    <li>Moved all 14 repositories to GitHub Actions in April and May</li>
+    <li>Split the test suite into 6 parallel shards</li>
+    <li>Cached dependencies and Docker layers</li>
+    <li>Quarantined 37 flaky tests and fixed 29 of them</li>
+    <li>Removed the nightly full rebuild</li>
+  </ul>
+</section>
+<section class="slide">
+  <h2>Results</h2>
+  <ul>
+    <li>Builds now take 7 minutes on average (main branch, September)</li>
+    <li>Flaky failures down to 2 % of runs</li>
+    <li>CI cost went from $3,400 to $2,100 a month</li>
+    <li>Jenkins upkeep is gone</li>
+    <li>Deploys per week went from 11 to 26</li>
+  </ul>
+</section>
+<section class="slide">
+  <h2>Lessons learned</h2>
+  <ul>
+    <li>Measure before you migrate</li>
+    <li>Flaky tests are the real bottleneck</li>
+    <li>Caching gave more than bigger runners</li>
+    <li>Migrate one repo end to end first</li>
+    <li>Tell people what changes for them</li>
+  </ul>
+</section>
+<section class="slide">
+  <h2>Next steps</h2>
+  <ul>
+    <li>Fix the last 8 quarantined tests</li>
+    <li>Move the mobile builds (not started)</li>
+    <li>Look at merge queues</li>
+    <li>Write a migration guide for other teams</li>
+  </ul>
+</section>
+<section class="slide">
+  <h2>Q&A</h2>
+  <ul>
+    <li>Questions?</li>
+    <li>Thanks!</li>
+  </ul>
+</section>
+</body>
+</html>

@@ -10,6 +10,13 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- `slide-story` in the `design` plugin: a presentation that tells one story, as a self-contained
+  HTML deck by default or in the format the user names. It starts from the audience and the one
+  thing they should do or know afterwards, writes the slide titles first as full statements that
+  carry the argument when read alone, gives each slide one message proved by evidence instead of
+  bullets, writes speaker notes, marks missing data as a visible placeholder instead of inventing
+  it, checks titles, words, notes, alt text and speaking time against the slot with a script, and
+  looks at every rendered slide for overflow. The `design` plugin is 0.10.0.
 - `social-carousel` in the `design` plugin: swipeable carousels for Instagram, LinkedIn and
   similar platforms from a topic or a text. A first slide that makes people swipe, one idea per
   slide and one next step at the end, the platform's current size, large type with 4.5:1
