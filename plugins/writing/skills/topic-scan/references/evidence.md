@@ -6,12 +6,12 @@
 |---|---|---|
 | Fact | Stated by a source and checkable by others (a price on the pricing page, a release date) | Plain, with source number |
 | Figure | A count or amount someone measured (revenue in a filing, users in a report) | With unit, period and source number |
-| Estimate | A number someone modeled (market size, forecast, "about 40 %") | "estimate by <who>", the method if given, the range when sources differ |
+| Estimate | A number someone modeled (market size, forecast, "about 40 %") | `estimate by <who>`, the method if given, the range when sources differ |
 | Opinion | A judgment ("the leader", "too expensive", "easy to use") | Whose it is, as a quote or close paraphrase |
 | Interpretation | Claude's own reading of the findings | Only in "What it means", with the findings it rests on |
 
 Never write "doesn't have", "is the leader" or "has stopped" as fact unless a source says it.
-Not observed is "not found on <pages>, as of <date>". Never state a motive ("because they move
+Not observed is `not found on <pages>, as of <date>`. Never state a motive ("because they move
 upmarket") that nobody said publicly.
 
 ## When a claim counts as confirmed
@@ -52,4 +52,4 @@ When the scan reads many reviews, comments or answers, count instead of guessing
 5. Name the bias: reviewers lean towards strong opinions and heavy users; complaints in support
    forums lean towards problems.
 
-Write it as "<theme>: <k> of <n> reviews (<share>), e.g. '<quote>' [n]".
+Write it as `<theme>: <k> of <n> reviews (<share>), e.g. '<quote>' [n]`.

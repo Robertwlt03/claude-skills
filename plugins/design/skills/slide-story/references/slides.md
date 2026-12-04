@@ -47,7 +47,7 @@ The brief's own words ("audience: management", "the ask") never appear on a slid
 - What the speaker says, in spoken language: an opening line, the explanation of the evidence,
   the bridge to the next slide. About 100 to 200 words per slide for a live talk.
 - Where the details go that left the slide: the full number, the method, the caveat.
-- The source of every number on the slide, as "Source: <file or document>, <where in it>".
+- The source of every number on the slide, as `Source: <file or document>, <where in it>`.
 - In the HTML deck an `<aside class="notes">` per slide; in other formats the format's notes
   field, never a text box on the slide.
 

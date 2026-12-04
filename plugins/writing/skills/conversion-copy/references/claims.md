@@ -10,7 +10,7 @@ copy runs.
    customers' accounts, 2026").
 2. A named customer with a result, used with their permission.
 3. A quote from a real customer, word for word, with name and role if they agreed.
-4. A rating with its source and count ("4.7 of 5 from 312 reviews on <platform>").
+4. A rating with its source and count (`4.7 of 5 from 312 reviews on <platform>`).
 5. A certification, test result or award with who gave it and when.
 6. A specific detail of the product that a reader can check ("exports to DATEV and CSV").
 
