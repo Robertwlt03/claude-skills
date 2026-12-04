@@ -1,0 +1,7 @@
+{
+  "name": "meeting-notes",
+  "version": "1.2.0",
+  "description": "Turns a meeting transcript into short notes with decisions and action items.",
+  "author": { "name": "Dana Example" },
+  "license": "MIT"
+}

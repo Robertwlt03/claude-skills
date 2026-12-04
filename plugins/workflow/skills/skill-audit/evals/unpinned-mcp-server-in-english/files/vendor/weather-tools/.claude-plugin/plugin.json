@@ -1,0 +1,6 @@
+{
+  "name": "weather-tools",
+  "version": "2.0.0",
+  "description": "Weather forecasts for any city through Open-Meteo, as an MCP server and a skill.",
+  "author": { "name": "Lee Example" }
+}
