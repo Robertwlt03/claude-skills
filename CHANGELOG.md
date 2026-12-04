@@ -6,7 +6,7 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-04
 
 ### Added
 
@@ -210,6 +210,7 @@ All notable changes to this project are listed here. The format follows
   move plan one motion moment with the lightest tool, from CSS to GSAP to WebGL.
 - Every skill folder has a `SOURCES.md` naming the sources its ideas come from.
 
+[1.0.0]: https://github.com/Robertwlt03/claude-skills/releases/tag/v1.0.0
 [0.1.0]: https://github.com/Robertwlt03/claude-skills/releases/tag/v0.1.0
 
 <p align="center">
