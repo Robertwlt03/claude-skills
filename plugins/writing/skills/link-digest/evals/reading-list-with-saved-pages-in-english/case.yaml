@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: reading-list-with-saved-pages-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  digest.md summarizes the caching notes from the saved file (hashed files cached for a year as
+  immutable, HTML revalidated with no-cache and an ETag, personal data private and no-store),
+  marks the Build Weekly article as behind a paywall and says only what its free part says,
+  marks the team wiki page as needing a login with no content, merges the two Keep a Changelog
+  links, and summarizes RFC 6761.

@@ -1,7 +1,7 @@
 {
   "name": "workflow",
-  "version": "0.4.0",
-  "description": "Skills for the steps around writing code and skills: planning, writing lean code, reviewing finished work until it is clean, and benchmarking skills.",
+  "version": "0.5.0",
+  "description": "Skills for the steps around writing code and skills: planning work and automations, writing lean code, reviewing finished work until it is clean, and benchmarking skills.",
   "author": {
     "name": "Robert Walter",
     "url": "https://github.com/Robertwlt03"
