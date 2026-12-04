@@ -10,6 +10,13 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- `explainer-video` in the `design` plugin: short explainer videos of 30 to 120 seconds for a
+  product, a feature or an idea. It writes the spoken script with a time per scene first, then a
+  storyboard, keeps one idea and readable on-screen text per scene for muted viewing, uses calm
+  motion with a reduced-motion cut, sets the format and safe zone per channel, builds the scenes
+  as one HTML page, renders it locally through headless Chrome and ffmpeg with a script that
+  needs no packages, and checks stills by eye. Voice-over and captions only when asked; every
+  claim comes from the user's material. The `design` plugin is 0.6.0.
 - `diagram` in the `design` plugin: diagrams that show how something works (flows,
   architecture, sequences, state machines, timelines, before and after) as hand-written inline
   SVG for pages and artifacts or as Mermaid for READMEs. One claim per figure, every arrow
