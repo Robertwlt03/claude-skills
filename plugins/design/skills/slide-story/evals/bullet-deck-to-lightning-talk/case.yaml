@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: bullet-deck-to-lightning-talk
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  deck.html is reworked into about three to six slides for a five-minute talk: titles that state
+  claims and read as an argument in order, the facts of the old deck kept (builds from 22 to 7
+  minutes, flaky tests from 9 % to 2 %, CI cost from $3,400 to $2,100 a month), each slide one
+  message with evidence instead of bullets, speaker notes, no invented numbers; the answer lists
+  the new titles and the speaking time.
