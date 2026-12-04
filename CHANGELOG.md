@@ -10,6 +10,13 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- `image-prompts` in the `design` plugin: prompts for image generators (Midjourney, GPT Image,
+  Gemini, Flux, Stable Diffusion, Firefly, Ideogram) from what the image is for and the brand.
+  It fixes subject, composition, framing, light, style, color, aspect ratio and the exact text in
+  the image, words each prompt the way its generator reads it, keeps a series consistent with one
+  shared style block and the tool's seeds or references, describes a look instead of naming
+  living artists, real people or trademarks, and writes an alt text per image. It generates and
+  sends nothing unless asked. The `design` plugin is 0.6.0.
 - `diagram` in the `design` plugin: diagrams that show how something works (flows,
   architecture, sequences, state machines, timelines, before and after) as hand-written inline
   SVG for pages and artifacts or as Mermaid for READMEs. One claim per figure, every arrow
