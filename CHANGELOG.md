@@ -10,6 +10,13 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- `social-carousel` in the `design` plugin: swipeable carousels for Instagram, LinkedIn and
+  similar platforms from a topic or a text. A first slide that makes people swipe, one idea per
+  slide and one next step at the end, the platform's current size, large type with 4.5:1
+  contrast checked by a script, safe margins and one layout in the user's brand, one PNG per
+  slide and a PDF for LinkedIn rendered with headless Chrome and looked at before it is done, a
+  caption and alt text per slide, every figure from the user's material, and nothing posted.
+  The `design` plugin is 0.6.0.
 - `diagram` in the `design` plugin: diagrams that show how something works (flows,
   architecture, sequences, state machines, timelines, before and after) as hand-written inline
   SVG for pages and artifacts or as Mermaid for READMEs. One claim per figure, every arrow
