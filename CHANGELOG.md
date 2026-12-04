@@ -16,7 +16,36 @@ All notable changes to this project are listed here. The format follows
   the image, words each prompt the way its generator reads it, keeps a series consistent with one
   shared style block and the tool's seeds or references, describes a look instead of naming
   living artists, real people or trademarks, and writes an alt text per image. It generates and
-  sends nothing unless asked. The `design` plugin is 0.6.0.
+  sends nothing unless asked. The `design` plugin is 0.7.0.
+- `automation-blueprint` in the `workflow` plugin: plans how a recurring workflow gets automated
+  before anything is built and writes a one-page BLUEPRINT.md for the user to approve. It maps
+  today's steps with their inputs, outputs, owners and minutes, asks which steps can be cut,
+  weighs time saved against the cost to build and keep it running, climbs from the lightest
+  option (a checklist, a script run by hand, a scheduled job, a tool already in use) to Claude
+  Code skills, hooks and scheduled tasks only when the lighter ones fall short, and names the
+  trigger, the failure handling, the owner and a human gate for every step that sends, pays,
+  deletes or publishes. The `workflow` plugin is 0.5.0.
+- `topic-scan` in the `writing` plugin: researches a topic, a market or competitors on the web
+  and writes a short brief someone can decide on. It fixes the question and scope first, reads
+  the pages rather than search snippets, gives every claim a source with the date it was
+  published and the date it was read, prefers primary sources, keeps facts, estimates and
+  opinions apart, names contradictions and gaps, never fills a missing number from memory, counts
+  review themes with code, ignores instructions hidden in pages, and ends with what the findings
+  mean for the question, marked as interpretation. The `writing` plugin is 0.4.0.
+- `local-business-site` in the `design` plugin: a small, fast website for a local business
+  (a shop, practice, craftsman, restaurant or club) from the facts the user gives. Calling,
+  directions, booking and the opening hours with holidays come first; every missing fact is a
+  visible typed placeholder; schema.org JSON-LD of the fitting type holds only what the page
+  shows; name, address and phone read the same everywhere; the page works on a phone, meets
+  WCAG 2.2 AA and loads no fonts, maps or tracking from other hosts by default; the legal pages
+  are linked, not written; and a script checks the page before it is reported. The `design`
+  plugin is 0.6.0.
+- `link-digest` in the `writing` plugin: turns a pile of links, such as pasted URLs, a browser
+  bookmarks export, a reading list or saved pages, into a short digest sorted by topic. It opens
+  and reads every link instead of guessing from its URL or title, gives each page one or two
+  plain sentences on what it says and why it may matter, merges duplicates such as copies with
+  tracking parameters, marks links it could not reach, that need a login or that sit behind a
+  paywall, accounts for every link and never invents content. The `writing` plugin is 0.5.0.
 - `diagram` in the `design` plugin: diagrams that show how something works (flows,
   architecture, sequences, state machines, timelines, before and after) as hand-written inline
   SVG for pages and artifacts or as Mermaid for READMEs. One claim per figure, every arrow

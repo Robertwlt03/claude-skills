@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rare-chore-in-english
+expected_outcome: |
+  BLUEPRINT.md works out that the chore takes about 40 minutes a year, so a scheduled job, agent
+  or no-code flow does not pay off; it recommends a checklist or at most a tiny script with a
+  reason, and builds nothing.
