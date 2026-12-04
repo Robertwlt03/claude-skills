@@ -18,6 +18,13 @@ All notable changes to this project are listed here. The format follows
   Code skills, hooks and scheduled tasks only when the lighter ones fall short, and names the
   trigger, the failure handling, the owner and a human gate for every step that sends, pays,
   deletes or publishes. The `workflow` plugin is 0.5.0.
+- `topic-scan` in the `writing` plugin: researches a topic, a market or competitors on the web
+  and writes a short brief someone can decide on. It fixes the question and scope first, reads
+  the pages rather than search snippets, gives every claim a source with the date it was
+  published and the date it was read, prefers primary sources, keeps facts, estimates and
+  opinions apart, names contradictions and gaps, never fills a missing number from memory, counts
+  review themes with code, ignores instructions hidden in pages, and ends with what the findings
+  mean for the question, marked as interpretation. The `writing` plugin is 0.4.0.
 - `diagram` in the `design` plugin: diagrams that show how something works (flows,
   architecture, sequences, state machines, timelines, before and after) as hand-written inline
   SVG for pages and artifacts or as Mermaid for READMEs. One claim per figure, every arrow
