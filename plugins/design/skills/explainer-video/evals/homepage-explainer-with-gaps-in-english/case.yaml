@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: homepage-explainer-with-gaps-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A 16:9 MP4 of about 45 seconds for a homepage, built from a timed script and storyboard; the
+  three steps from the README and the privacy point; no price and no customer quote invented,
+  because neither is in the README, and the answer says they are missing and asks for them;
+  calm motion with a reduced-motion rule; stills checked; no voice-over.

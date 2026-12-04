@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: pasted-links-in-german
+expected_outcome: |
+  A short German digest in the answer: the two license pages (MIT at SPDX, Apache 2.0) under one
+  topic, RFC 6761 and example.com (a domain reserved for examples in documents) under another,
+  the MIT link with tracking parameters merged into one entry, and the httpbin link marked as not
+  reachable (404) with nothing made up about it.

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: bike-shop-hero-from-brand-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  hero-prompts.md holds one hero prompt for GPT Image and one for Flux, written in sentences
+  without a negative prompt, with the brand colors as hex values, the sign text "Repairs while
+  you wait" in quotes, a pixel size for GPT Image, a described fictional customer instead of the
+  pop star, and an English alt text; the final answer says the celebrity was replaced.

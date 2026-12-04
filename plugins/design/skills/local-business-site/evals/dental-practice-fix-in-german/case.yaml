@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: dental-practice-fix-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  site/index.html is fixed in place: lang="de", a title with the practice and the town, a meta
+  description and viewport, real headings and landmarks, the hours as an HTML table, a tel link
+  to 0711 2295 410, the JSON-LD typed Dentist with the right telephone and opening hours and
+  without the self-made rating, the stars gone from the claim, no Google Fonts, the gray text
+  raised to a passing contrast, and no fixed 900 px width. The address, the services and the
+  legal links stay. The answer says the invented rating and the wrong number were removed.
