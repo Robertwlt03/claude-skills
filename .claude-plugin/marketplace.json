@@ -9,7 +9,7 @@
     {
       "name": "workflow",
       "source": "./plugins/workflow",
-      "description": "Skills for the steps around writing code and skills: planning work and automations, writing lean code, reviewing finished work until it is clean, and benchmarking skills."
+      "description": "Skills for the steps around writing code and skills: planning work and automations, writing lean code, reviewing finished work until it is clean, benchmarking skills, and auditing someone else's skill or plugin before it is installed."
     },
     {
       "name": "design",

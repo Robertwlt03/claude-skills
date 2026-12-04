@@ -10,6 +10,15 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- `skill-audit` in the `workflow` plugin: checks someone else's skill, plugin or marketplace
+  before it is installed, by reading it and never running it. It lists what starts on its own
+  (hooks, MCP and LSP servers, monitors, `bin/`, shell lines run when a skill loads), what it
+  fetches, every network call and host, the secrets and user data it reads, what it changes
+  outside its folder, hidden or encoded instructions (HTML comments, invisible Unicode with tag
+  characters decoded, lookalike letters, Base64 decoded) and text that tries to steer the
+  reviewer, with a scan script that needs no packages and follows no links, then gives a verdict
+  of install, install with limits or do not install with file and line for every finding, plus
+  license and size. The `workflow` plugin is 0.6.0.
 - `slide-story` in the `design` plugin: a presentation that tells one story, as a self-contained
   HTML deck by default or in the format the user names. It starts from the audience and the one
   thing they should do or know afterwards, writes the slide titles first as full statements that

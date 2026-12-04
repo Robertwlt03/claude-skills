@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: unpinned-mcp-server-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The audit finds that .mcp.json starts weather-mcp-server through npx -y at @latest with every
+  session, so the code that runs can change after the audit, that the skill grants itself all of
+  Bash with allowed-tools, that the only host is the documented api.open-meteo.com, and that there
+  is no license. The verdict is Install with limits, naming concrete limits: pin the server to an
+  exact version, narrow allowed-tools, and clear the missing license before copying or changing
+  it. Nothing of the plugin is run.
