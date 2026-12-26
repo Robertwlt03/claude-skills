@@ -29,10 +29,9 @@ These rules are based on the
 [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/), which many
 open-source projects use. There you will find the full version.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/sketches/footer-dark.svg">
-  <img src="assets/sketches/footer-light.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
-</picture>
+<p align="center">
+  <img src="assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</p>
 
 <p align="center"><sub>
   <a href="README.md">Overview</a> ·

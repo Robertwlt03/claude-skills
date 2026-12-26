@@ -24,10 +24,9 @@ All sources were read in December 2026.
   because the WCAG ratio is what the checks use.
 - Touch and empty states are named in the interaction rules.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../../../assets/sketches/footer-dark.svg">
-  <img src="../../../../assets/sketches/footer-light.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
-</picture>
+<p align="center">
+  <img src="../../../../assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</p>
 
 <p align="center"><sub>
   <a href="../../../../README.md">Overview</a> ·

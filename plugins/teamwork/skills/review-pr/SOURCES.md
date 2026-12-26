@@ -12,10 +12,9 @@ ideas come from, for anyone who wants to read further.
 | Robert's own way of working: reviewing colleagues' merge requests in rounds | – | The steps, the ground rules and the shape of the report |
 | [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent: requesting-code-review | MIT | Reviewing in a checkout of its own, naming the commit that was read |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../../../assets/sketches/footer-dark.svg">
-  <img src="../../../../assets/sketches/footer-light.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
-</picture>
+<p align="center">
+  <img src="../../../../assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</p>
 
 <p align="center"><sub>
   <a href="../../../../README.md">Overview</a> ·

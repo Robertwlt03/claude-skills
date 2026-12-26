@@ -21,10 +21,9 @@ ideas come from, for anyone who wants to read further. All sources were read in 
 - A free load check and a cost estimate before every paid run, and a rule against loosening
   graders to reach a score.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../../../assets/sketches/footer-dark.svg">
-  <img src="../../../../assets/sketches/footer-light.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
-</picture>
+<p align="center">
+  <img src="../../../../assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</p>
 
 <p align="center"><sub>
   <a href="../../../../README.md">Overview</a> ·

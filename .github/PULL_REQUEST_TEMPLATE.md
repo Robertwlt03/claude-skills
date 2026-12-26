@@ -18,10 +18,9 @@
 
 <!-- One line on the result, and what could not be checked. -->
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Robertwlt03/double-sniff-claude-skills/main/assets/sketches/footer-dark.svg">
-  <img src="https://raw.githubusercontent.com/Robertwlt03/double-sniff-claude-skills/main/assets/sketches/footer-light.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
-</picture>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Robertwlt03/double-sniff-claude-skills/main/assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</p>
 
 <p align="center"><sub>
   <a href="https://github.com/Robertwlt03/double-sniff-claude-skills/blob/main/README.md">Overview</a> ·

@@ -12,10 +12,9 @@ ideas come from, for anyone who wants to read further.
 | Robert's own way of working: working through review comments | – | The steps, the ground rules and the shape of the report |
 | [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent: receiving-code-review | MIT | Checking a comment before following it, and saying why when it does not hold |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../../../assets/sketches/footer-dark.svg">
-  <img src="../../../../assets/sketches/footer-light.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
-</picture>
+<p align="center">
+  <img src="../../../../assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</p>
 
 <p align="center"><sub>
   <a href="../../../../README.md">Overview</a> ·

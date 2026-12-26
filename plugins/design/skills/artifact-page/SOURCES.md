@@ -17,10 +17,9 @@ December 2026.
 | [impeccable](https://github.com/pbakaus/impeccable), its craft floor and reading mode | Apache-2.0 | Measure and spacing of reading pages, defaults that read as unchosen, the one-sided accent bar, states for every control, themed selection and focus |
 | [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) by Vercel | MIT | Visible focus, reduced motion, native selects styled for dark, `Intl.NumberFormat`, scroll margins |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../../../assets/sketches/footer-dark.svg">
-  <img src="../../../../assets/sketches/footer-light.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
-</picture>
+<p align="center">
+  <img src="../../../../assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</p>
 
 <p align="center"><sub>
   <a href="../../../../README.md">Overview</a> ·

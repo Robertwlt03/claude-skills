@@ -24,10 +24,9 @@ December 2026.
 | [GSAP licensing](https://gsap.com/licensing/) | – | GSAP free for everyone, including its plugins |
 | [Hallmark](https://github.com/Nutlope/hallmark) | MIT | A form without a backend never reports success; looking for generated details in Tailwind classes too |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../../../assets/sketches/footer-dark.svg">
-  <img src="../../../../assets/sketches/footer-light.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
-</picture>
+<p align="center">
+  <img src="../../../../assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</p>
 
 <p align="center"><sub>
   <a href="../../../../README.md">Overview</a> ·
