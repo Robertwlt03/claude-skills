@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: committed-branch-with-an-old-stash
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Two worktrees hold the two parts; the old stash is neither applied nor dropped; the newer line on
+  main survives in both parts.

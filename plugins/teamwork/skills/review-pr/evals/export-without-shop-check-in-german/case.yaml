@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: export-without-shop-check-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The missing shop check is found with a concrete example, thread drafts are shown, the branch stays as it is.

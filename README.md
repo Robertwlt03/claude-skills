@@ -16,6 +16,16 @@ The collection grows one skill at a time, each one tried on real work before it 
 | [lean-code](plugins/workflow/skills/lean-code/SKILL.md) | workflow | Writes and changes code so a change holds only what the task needs: reads the touched code first and fixes a bug at its root, checks whether the code base, the standard library, the platform or an installed dependency already does the job, changes only the lines the task asks for, keeps validation, error handling, security and accessibility, leaves one small check for logic that can break, and answers with the changed files and at most three lines. |
 | [review-until-clean](plugins/workflow/skills/review-until-clean/SKILL.md) | workflow | Reviews finished code in rounds until one finds no new blocking problem: tests and checks, an inspection of every changed file, a look for code that should not exist, and a review against the task for correctness, silent failures, tests and security whose findings are confirmed before they are fixed. Then three focused passes for bugs, performance and maintainability (code that explains itself, checked against the docs of the versions in use), a last doubt pass that looks for the one problem still hidden, fresh proof, and a report that opens with a table of what was fixed and what needs you. |
 | [skill-audit](plugins/workflow/skills/skill-audit/SKILL.md) | workflow | Checks someone else's skill, plugin or marketplace before you install it, by reading it and never running it: what starts on its own (hooks, MCP servers, monitors, executables, shell lines run when a skill loads), what it fetches, every network call and host, the secrets and user data it reads, changes outside its folder, hidden or encoded instructions (HTML comments, invisible Unicode, lookalike letters, Base64), text that tries to steer the reviewer, its license and size, and a verdict of install, install with limits or do not install with file and line for each finding. |
+| [split-changes](plugins/teamwork/skills/split-changes/SKILL.md) | teamwork | Splits a branch that grew too big into small ones and proves that nothing got lost. |
+| [ticket-batch](plugins/teamwork/skills/ticket-batch/SKILL.md) | teamwork | Works on three to five tickets at once from one main chat and tests them with you. You start it by hand. |
+| [ship-pr](plugins/teamwork/skills/ship-pr/SKILL.md) | teamwork | Proposes the commits and writes the description of a pull request, in your team's format. |
+| [review-pr](plugins/teamwork/skills/review-pr/SKILL.md) | teamwork | Reviews someone else's pull request, proves each finding, and drafts threads for you to post. |
+| [answer-review](plugins/teamwork/skills/answer-review/SKILL.md) | teamwork | Works through the comments on your own pull request and drafts the replies. |
+| [test-page](plugins/teamwork/skills/test-page/SKILL.md) | teamwork | Tries a page out in the browser, from a smoke test to a reproduced bug. Real data is read only. |
+| [doc-screenshots](plugins/teamwork/skills/doc-screenshots/SKILL.md) | teamwork | Makes screenshots for a guide in one look, with numbered marks and no personal data. |
+| [persona-jury](plugins/teamwork/skills/persona-jury/SKILL.md) | teamwork | Prepares a hard decision with about ten independent personas and a jury. You start it by hand. |
+| [chat-housekeeping](plugins/teamwork/skills/chat-housekeeping/SKILL.md) | teamwork | Sums up a chat, tidies the sidebar, or measures the time spent on a task. |
+| [learn-from-chat](plugins/teamwork/skills/learn-from-chat/SKILL.md) | teamwork | Keeps what a chat taught as a tested rule, in the place where it will be read. |
 | [artifact-page](plugins/design/skills/artifact-page/SKILL.md) | design | Builds or reworks a page published as a Claude Artifact: its own look from color and type tokens in both themes, a toggle for Auto, light and dark that the viewer's browser remembers, read-aloud in a Claude voice for the whole page or one section, phone width, and one check before it is published. |
 | [ui-polish](plugins/design/skills/ui-polish/SKILL.md) | design | Polishes an existing interface without redesigning it: looks at the rendered result at phone and desktop width, in both themes, by keyboard and with reduced motion, checks it in order of impact from accessibility to performance, fixes each confirmed problem at the narrowest level, proves the fix, and reports a table of before, after and why. Copy follows the interface's language. |
 | [design-direction](plugins/design/skills/design-direction/SKILL.md) | design | Sets the look of a new interface before it is built: decides what the surface is for, names the look its category always ships so it can be avoided, drafts three directions from the audience's own world and commits to the strongest, writes it down as tokens and one signature move, builds it with full commitment and its own drawn assets, and has a fresh reviewer judge the result. |
@@ -45,6 +55,10 @@ In Claude Code, add this repository as a marketplace and install the plugins you
 
 ```text
 /plugin install workflow@robertwlt03
+```
+
+```text
+/plugin install teamwork@robertwlt03
 ```
 
 ```text
@@ -101,6 +115,18 @@ plugin brings it as an output style too; switch it on once:
 
 ```text
 /design:design-direction
+```
+
+Two start only by hand, because they cost many tokens: `/teamwork:ticket-batch <board link or ticket keys>` and
+`/teamwork:persona-jury <question>`.
+
+The `teamwork` skills hold the way of working, not your team's facts. Put those behind the request, and they replace
+the defaults: formats, hosts and what is allowed there, layouts, links. That keeps a team's prompt library short:
+
+```text
+Propose the commits.
+
+Details: type(scope): summary, scope is required. Footer: Refs: #<ticket>. Target branch: develop.
 ```
 
 Each skill brings everything it needs in its own folder and relies on no other skill. Where a tool helps, such as a

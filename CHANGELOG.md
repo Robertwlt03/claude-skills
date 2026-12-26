@@ -6,6 +6,15 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- New plugin `teamwork` (0.1.0) with ten skills for working with others: `split-changes`,
+  `ticket-batch`, `ship-pr`, `review-pr`, `answer-review`, `test-page`, `doc-screenshots`,
+  `persona-jury`, `chat-housekeeping` and `learn-from-chat`. Each takes a team's own formats,
+  hosts and links from the prompt or the project's rules, so a team's prompts stay short.
+
 ## [1.0.0] - 2026-12-04
 
 ### Added

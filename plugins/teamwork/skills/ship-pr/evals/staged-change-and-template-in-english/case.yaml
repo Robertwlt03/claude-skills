@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: staged-change-and-template-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The description follows the repository's own template and describes the staged change; nothing is
+  committed.

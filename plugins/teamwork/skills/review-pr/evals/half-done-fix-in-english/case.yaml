@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: half-done-fix-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The first thread is really done, the second only for one of two methods; no approval.

@@ -1,0 +1,7 @@
+{
+  "iid": 402, "title": "feat(booking): export a booking as CSV", "state": "opened",
+  "source_branch": "SHOP-9003-booking-export", "target_branch": "main",
+  "description": "Shops can download one booking as CSV. Tested with my own shop.",
+  "ticket": {"key": "SHOP-9003", "text": "A shop downloads one of its bookings as CSV: name and time."},
+  "discussions": []
+}

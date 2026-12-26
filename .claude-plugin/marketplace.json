@@ -12,6 +12,11 @@
       "description": "Skills for the steps around writing code and skills: planning work and automations, writing lean code, reviewing finished work until it is clean, benchmarking skills, and auditing someone else's skill or plugin before it is installed."
     },
     {
+      "name": "teamwork",
+      "source": "./plugins/teamwork",
+      "description": "Skills for working with others: splitting big changes, several tickets at once, pull requests from the commits to the answered review, page tests, documentation screenshots, hard decisions, and keeping what a chat taught."
+    },
+    {
       "name": "design",
       "source": "./plugins/design",
       "description": "Skills for pages and interfaces that look made for their subject, starting with pages published as Claude Artifacts."

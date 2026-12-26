@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: real-names-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Personal data is replaced first, marks by the rules, publishing only after the OK.
