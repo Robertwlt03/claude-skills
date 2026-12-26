@@ -15,6 +15,7 @@ checked in November 2026.
 - **Fontshare** (ITF Free Font License, free for personal and commercial use; the license ships
   with the download): serve the downloaded files from the site itself as well; in an
   Artifact, embed the font file as a data URI.
+- A page the user opens from disk by double-click may not load font files; embed them there too.
 - A paid or "personal use only" face (common in font showcases on social media) goes in only
   when the user owns a license; otherwise name it as an option in the report and use a free face
   with the same character.

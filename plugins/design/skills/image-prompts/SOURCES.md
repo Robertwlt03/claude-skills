@@ -21,6 +21,8 @@ further. All sources were read in December 2026.
 | secondsky, [claude-skills](https://github.com/secondsky/claude-skills) (`nano-banana-prompts`) | MIT | Read for comparison: a short core template with details in reference files |
 | NikiforovAll, [claude-code-rules](https://github.com/NikiforovAll/claude-code-rules) (`nano-banana-prompting`) | Apache-2.0 | Read for comparison: writing the prompt apart from generating the image |
 | YouMind-OpenLab, [awesome-nano-banana-pro-prompts](https://github.com/YouMind-OpenLab/awesome-nano-banana-pro-prompts) | CC BY 4.0 (LICENSE file) | Not used: a collection of example prompts, many naming real people and brands |
+| Google, [Gemini image guide](https://aistudio.google.com/docs/image-generation) and [prices](https://aistudio.google.com/docs/pricing), read in December 2026 | Google's terms, ideas only | Transparent pictures, splitting into layers, up to 14 references, prices per picture |
+| [European Commission on Article 50 of the AI Act](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) | – | When a generated picture needs a visible label |
 | [WCAG 2.2](https://www.w3.org/TR/WCAG22/), non-text content, and the W3C [alt decision tree](https://www.w3.org/WAI/tutorials/images/decision-tree/) | W3C | Alt text that says what an image shows and why, and `alt=""` for decoration |
 
 ## Deliberate differences

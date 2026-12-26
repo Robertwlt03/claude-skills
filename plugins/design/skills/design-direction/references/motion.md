@@ -6,51 +6,74 @@ pages keep to the two motion tokens in `tokens.md`.
 
 ## Decide the one moment first
 
-Motion is part of the direction, written in its `Motion:` line before any code: which one
-moment carries the page (the first screen arriving, the signature move coming alive, one
-scroll-driven passage), and what stays still. One orchestrated moment beats a fade on every
-section. Ask of each animation what it explains; "it looks good" on something seen often means
-remove it.
+Say what the subject does in real life: it opens, turns, travels, grows, stacks, is counted. The
+one main movement shows that. Write it into the `Motion:` line as "The ___ does ___ because ___".
+If the reason would fit any other company, choose again. Then allow at most one quiet supporting
+effect; everything else stays still.
 
-## Use the lightest tool that does the job
+| Subject | Main | Supporting |
+|---|---|---|
+| Product, hardware | pinned scene | layered depth |
+| Food, café, restaurant | layered depth with the dish | picture reveal |
+| Architecture, hotel, venue | window that opens | picture reveal |
+| Route, course, event | line that draws itself | reading text |
+| Fashion, portfolio, photography | sideways rail | headline reveal |
+| Software | pinned scene with the real screen | none |
+| Craft, workshop | pinned scene, the steps of the work | picture reveal |
+| Museum, history, magazine | sideways rail as a timeline | reading text |
+| Charity, campaign | reading text | none |
+| School, consulting | card stack | headline reveal |
+| Doctor, authority, bank, checkout, tool | none, only feedback in CSS | none |
 
-1. **CSS first.** Transitions and keyframes on `transform`, `opacity`, `clip-path` and `filter`.
-   An entrance with `@starting-style` needs no script.
-2. **Scroll-driven CSS.** `animation-timeline: view()` or `scroll()` ties a keyframe animation to
-   scrolling without JavaScript. Browser support is still growing: wrap it in
-   `@supports (animation-timeline: view())`, so other browsers show the finished state.
-3. **View Transitions.** `document.startViewTransition()` and `view-transition-name` morph one
-   state into the next (a card opening into its page, a filter rearranging a grid). Feature-detect
-   it and change state directly when it is missing.
-4. **GSAP** (free, including ScrollTrigger and SplitText) when a sequence needs a timeline,
-   pinning, scrubbing or text split into lines and letters. One library for the whole page.
-5. **Lottie** for a short illustrated animation that a designer made; never for an icon that
-   CSS can move.
-6. **Canvas, WebGL or Three.js** for one scene or shader, only on technical subjects (software,
-   games, hardware, a lab), and only when it shows the subject itself.
+Distrust what every generated page does: a fade-up on every section, a logo marquee, numbers that
+count up, a blob behind the cursor, letters flying in one by one.
 
-Load libraries from the CDN the page allows, pinned to an exact version, or from the project's
-package manager. Never two animation libraries on one page.
+## Which tool
 
-## Motion that works
+- **GSAP is the default** as soon as the page has a sequence, a pinned or scrubbed passage, split
+  type or a drawn line. The tested recipes, the exact files and the traps are in `gsap.md`; read
+  it before writing any of it. It is free for commercial work, plugins included, under its own
+  license.
+- **CSS alone** when there are only one or two simple effects: hover, press, an entrance with
+  `@starting-style`, a slight scroll effect with `animation-timeline: view()` inside `@supports`.
+  Loading a library for one fade is waste.
+- **View Transitions** when one state turns into the next (a card opens into its page).
+- **Canvas, WebGL or Three.js** for one scene that shows the subject or is its material
+  (`world.md`, Effects). The canvas scrolls with the page, so text lying on it does not slide; it
+  draws only when something changes, holds at most about 3 million pixels, and has finished
+  pictures from the same drawing code behind it for no script and reduced motion. Measure frames
+  in a visible browser window while scrolling; headless stills say nothing about speed.
 
-- **Type in motion:** split headlines into lines or words and let them arrive in a short
-  stagger (40 to 80ms apart, 400 to 700ms each, ease-out). The finished headline is real text,
-  readable at once without the motion.
-- **Scroll passages:** pin a section only while something in it changes; release it before the
-  reader feels trapped. Keep scrolling speed the user's own: no scroll hijacking.
-- **Depth:** small parallax (a few percent) between two layers, never on text.
-- **Easing:** strong ease-out for arriving, ease-in-out for moving across, linear only for
-  constant motion; springs for things that follow the pointer.
+Never two animation libraries on one page. When the project already has one, use that one.
+
+Look at how others solved the same movement before you write it: the
+[GSAP showcase](https://gsap.com/showcase/), [GSAP demos](https://demos.gsap.com/) and
+[Codrops](https://tympanus.net/codrops/), and read the plugin's page in the
+[GSAP docs](https://gsap.com/docs/v3/) when a detail is unclear. Take the idea, not the code: their
+demos often skip phones and reduced motion.
+
+## Choreography
+
+- Give each moving thing a role: one lead, one or two that support it, the rest stands still.
+- One entrance per container. Not the box, then its heading, then each line.
+- Unequal delays feel alive, equal ones feel generated: the lead first, a short pause, then the
+  support close together.
+- The timing comes from the subject: heavy things start slowly and stop hard, fabric overshoots,
+  a watch ticks in steps.
+- Strong ease-out for arriving, ease-in-out for moving across, linear for anything tied to
+  scrolling.
+- Scrolling speed stays the user's own. Pin only while something changes, and only once per page;
+  `position: sticky` counts too. The exception is a page whose content is itself a sequence, such
+  as dances or months: then every held passage shows something new.
 
 ## Limits
 
-- **Visible without motion:** content never waits at opacity 0 for an observer or a script. The
-  first still frame is complete.
-- **Reduced motion:** under `prefers-reduced-motion: reduce`, replace movement with an instant
-  change or a short opacity fade, stop scroll-driven effects, pause loops and scenes. In GSAP,
-  `gsap.matchMedia()` sets both variants.
-- **Performance:** animate only `transform` and `opacity` where possible, cap a WebGL scene to the
-  visible area and pause it off-screen, and keep the page responsive while it plays.
-- **Interruptible:** a click or scroll during an animation takes over at once; nothing blocks
-  input until it finishes.
+- **Visible without motion:** HTML and CSS alone show the finished page. If the script is blocked,
+  every text and picture is still there.
+- **Reduced motion:** the still composition, not a slower version.
+- **Text stays still**, except one large display word, one or two headline reveals, and one
+  statement whose words change color. Text that is read in paragraphs never moves.
+- **Performance:** animate `transform`, `opacity` and `clip-path`. Never fade in the largest
+  picture or the headline of the first screen after a wait.
+- **Interruptible:** a click or scroll during an animation takes over at once.
+- Anything that moves by itself for more than five seconds gets a pause button.

@@ -25,15 +25,20 @@ never blander.
 - Author the content the page needs at full quality: names, entries, captions, labels.
 - Places, products and crafts get photographs: the user's own, else freely licensed stand-ins of
   the same kind of thing, found, checked and credited as `photos.md` describes.
-- Everything else the world needs (marks, small scenes, diagrams, the signature move's pictures)
-  is drawn as inline SVG instead of icon tiles or blobs: one subject per drawing, in the world's
-  technique (a print world as line and hatching, a sign world as flat cut shapes), in one stroke
-  width and the page's palette.
+- A persuade or experience page has at least one picture or working object that could fill the
+  screen, set in layers as `depth.md` describes. Drawings alone make a page flat unless the world
+  itself is drawn (a game, a comic, a map) or they have volume: light from one side, material,
+  overlap, and a size that fills the screen.
+- Marks, diagrams and small scenes are drawn as inline SVG instead of icon tiles or blobs: one
+  subject per drawing, in the world's technique (a print world as line and hatching, a sign world
+  as flat cut shapes), in one stroke width and the page's palette.
 - Gradients, glass, emoji and generic icon tiles where an asset belongs are a gap, not a style.
 - Every control (navigation, buttons, inputs, links) is restyled in the direction's vocabulary;
   a stock component inside a committed page is a lapse.
 
 ## Pace the page
+
+The rules for sections, scale and order are in `depth.md`.
 
 - Vary density, scale and quiet within one grammar: a dense section earns a calm one, and the page
   ends with a real close (the action again, the address, the next step).

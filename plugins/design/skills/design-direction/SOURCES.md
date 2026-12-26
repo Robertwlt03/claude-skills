@@ -22,6 +22,12 @@ December 2026.
 | Instagram posts on type (Shahed, Vicky Sharma, Hochburg Design) | – | The showcased faces; their licenses were looked up at each foundry or marketplace, and the paid or personal-only ones are mapped to free faces with the same character |
 | [Google Fonts](https://fonts.google.com) and [Fontshare](https://www.fontshare.com) | OFL, ITF Free Font License | Every listed family checked to exist through their APIs in November 2026 |
 | [GSAP licensing](https://gsap.com/licensing/) | – | GSAP free for everyone, including its plugins |
+| [Emil Kowalski's skills](https://github.com/emilkowalski/skills), choreograph | MIT | Roles for moving things: one lead, some support, the rest still |
+| [GSAP documentation](https://gsap.com/docs/v3/), its [common mistakes](https://gsap.com/resources/mistakes/) and the [official skills](https://github.com/greensock/gsap-skills) | GSAP's own license; the skills MIT | How the recipes and traps in `gsap.md` work; every recipe is written and tried here. No GSAP file is part of this repository |
+| [GSAP showcase](https://gsap.com/showcase/): Sony Walkman, OTTO, Sonder Tattoo | – | What makes a page deep: a strong picture, overlap and scale |
+| Videos by Lukas Margerie, FORMBURG, Jason Murray, UI Collective and DesignCode | – | Three planes, generating the background before the subject, a few dominant ingredients, proposals side by side with the same content |
+| [Wikimedia Commons](https://commons.wikimedia.org) and [Openverse](https://api.openverse.org/v1/) APIs, Apple's Vision framework | – | Finding licensed photographs without a key, cutting out a subject on the machine |
+| [European Commission on Article 50 of the AI Act](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) | – | When a generated picture needs a visible label |
 | [Hallmark](https://github.com/Nutlope/hallmark) | MIT | A form without a backend never reports success; looking for generated details in Tailwind classes too |
 
 <p align="center">
