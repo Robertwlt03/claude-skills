@@ -16,6 +16,7 @@ ideas come from, for anyone who wants to read further. All sources were read in 
 | [BFSG](https://www.gesetze-im-internet.de/bfsg/) and the European Parliament's [legislative train on the Digital Omnibus](https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-package) | Official works | The accessibility information for shops, and the cookie proposal that is not law yet |
 | [DSK guidance for providers of digital services](https://www.datenschutzkonferenz-online.de/orientierungshilfen.html) (OH Digitale Dienste, version 1.2, November 2024) | Official guidance, ideas only | Nothing before consent, reject as easy as accept, purposes named, withdrawal as easy as consent |
 | Guidelines on transparency under the GDPR (WP260 rev.01, endorsed by the EDPB) | Official guidance, ideas only | Plain language, concrete purposes, no vague "may" |
+| [§ 356a BGB](https://www.gesetze-im-internet.de/bgb/__356a.html) | Official work | The withdrawal button for online contracts since June 2026 |
 
 ## Skills and templates
 

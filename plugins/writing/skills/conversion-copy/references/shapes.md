@@ -11,7 +11,7 @@ it in the first screen and spends the rest removing doubts.
 
 | Part | Job |
 |---|---|
-| Headline | The main benefit for this audience, up to about 10 words. If readers come from an ad or a mail, it echoes that promise. |
+| Headline | The main benefit for this audience, up to about 10 words; if it does not say what the product is, the subline does so first. If readers come from an ad or a mail, it echoes that promise. |
 | Subline | Who it is for and how it works, in one or two sentences, up to about 25 words. |
 | Call to action | The one action, with what the reader gets; a line under it removes the main risk if the brief allows ("No card needed", "Cancel any month"). |
 | Proof | The strongest real evidence: a number, a named customer, a quote with permission, a rating with its source. |

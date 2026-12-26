@@ -6,6 +6,17 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Every skill in `writing` has a description less than half as long that opens with when to use it.
+  Claude Code shortens the list of skills when it gets too long, the rarely used ones first, and
+  used to cut exactly that part. `writing` is 0.5.1.
+- `legal-pages-de` can check existing pages and names the accessibility duties of a shop, the
+  withdrawal button since June 2026 and the draft on data protection officers.
+- `topic-scan` searches for the strongest case against its own answer.
+
 ## [1.0.0] - 2026-12-04
 
 ### Added

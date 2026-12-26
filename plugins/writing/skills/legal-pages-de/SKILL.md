@@ -1,6 +1,6 @@
 ---
 name: legal-pages-de
-description: Drafts the legal pages of a German website from the facts the user gives and the services the site really uses, namely the Impressum under § 5 DDG and § 18 MStV, the privacy policy under the GDPR with one part per service, and the note on cookies and consent under § 25 TDDDG. It reads the site's code to find every service it loads, never invents a fact, marks every gap with a typed placeholder, cites the current law instead of the replaced TMG and TTDSG, says plainly that the result is no legal advice, and ends with the open gaps and what a lawyer should check. Use it whenever a German website needs an Impressum, a privacy policy, a cookie banner or a consent note, or such a page should be checked or brought up to date, such as "write the Impressum for my site", "privacy policy for my shop", "do I need a cookie banner" or "schreib mir ein Impressum", even when the user does not name the skill. Not for terms and conditions, contracts, a full data protection audit, or sites outside German law.
+description: Use when a German website needs an Impressum, a privacy policy or a cookie and consent note, or when these must be checked, such as "write our Impressum", "add a privacy policy for our German site" or "do we need a cookie banner?". Reads the site's code to find every service it loads, uses only given facts, and marks each gap. A draft for a lawyer, not legal advice. Not for terms of sale, contracts or other countries' law.
 ---
 
 # Legal pages for a German website
@@ -57,6 +57,9 @@ the facts the user gives, the services its code really loads, and the law in for
    - check that every service in the privacy policy is in the facts or the code, and every
      service in the code has its part.
 7. **Report** in the user's language, in the shape below.
+
+**Only checking existing pages:** run steps 1, 2 and 6 against them, change nothing, and report a
+table `Page | What is wrong or missing | Rule | Suggested wording`, then the points for the lawyer.
 
 A question without pages to write ("do I need a banner?", "is a P.O. box enough?") gets a short
 answer instead: the answer first, the rule and the law behind it, what would change it, and one
