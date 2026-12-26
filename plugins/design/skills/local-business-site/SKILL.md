@@ -1,6 +1,6 @@
 ---
 name: local-business-site
-description: Builds a small, fast website for a local business (a shop, practice, craftsman, restaurant, café or club) from the facts the user gives. What visitors look for comes first (the offer, opening hours with holidays, the address with directions, phone and booking), every missing fact is a visible typed placeholder instead of an invented one, and local search is covered with schema.org LocalBusiness or a fitting subtype as JSON-LD that matches the visible text, a title and description, and one name, address and phone everywhere. It works on a phone, meets WCAG 2.2 AA, loads no fonts, maps or tracking from other hosts by default, links the legal pages without writing them, and a script checks it. Use it whenever a local business needs a website or one-page site, or its site should show hours, address and phone properly, such as "build a website for my bakery" or "a page for our dental practice", even when the user does not name the skill. Not for online shops, web apps, the Impressum or privacy policy.
+description: Use when a local business needs its complete website, such as "a website for my hair salon with hours and directions" or "our practice needs to be found online". Puts offer, opening hours, address and phone first, marks missing facts instead of inventing them, adds the data local search needs, and keeps it fast and accessible. Not for a landing page or a sign-up page, even for a shop or club, and not for online shops, web apps or restyling.
 ---
 
 # Website for a local business
@@ -20,7 +20,8 @@ that is missing instead of inventing it, and tells search engines the same facts
   and the hours before any story about the business.
 - **Markup says what the page says.** The JSON-LD holds only facts written in the visible text,
   in the same words and numbers; a missing fact is left out of it, never a placeholder there.
-  Name, address and phone read the same in header, body, footer, title and markup.
+  Name, address and phone read the same in header, body and footer; the title carries the name
+  only, and the markup holds the phone in international format.
 - **Light and private by default.** HTML and CSS, no framework, no build step; nothing loaded from
   another host (fonts, maps, analytics, widgets) unless the user asks, and then the report says it
   needs consent and a part in the privacy policy.

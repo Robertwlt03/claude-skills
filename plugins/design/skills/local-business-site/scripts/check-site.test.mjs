@@ -73,3 +73,12 @@ test("phone and time formats", () => {
   assert.ok(timeShown("07:00", "ab 7.00 Uhr"));
   assert.ok(!timeShown("07:00", "17:00"));
 });
+
+test("a page with neither address nor phone passes only while both are open placeholders", () => {
+  const { telephone, address, ...rest } = business;
+  const open = "<h1>Brot &amp; Korn</h1><p>[TODO ADDRESS: Adresse] [TODO PHONE: Telefonnummer]</p>"
+    + "<p>Montag 7:00–18:00 Uhr, Samstag rund um die Uhr, Sonntag geschlossen</p>";
+  const missing = "no JSON-LD node with the business's address or telephone";
+  assert.ok(!check(page(rest, open)).problems.includes(missing));
+  assert.ok(check(page(rest, open.replace("[TODO PHONE", "[X"))).problems.includes(missing));
+});

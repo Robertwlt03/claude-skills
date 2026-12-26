@@ -83,7 +83,7 @@ third. Minimum sizes at 1080 px:
 ## Color and contrast
 
 - Every pair of text color and background reaches 4.5:1, small print included; check each pair
-  with `node scripts/contrast.mjs "#text/#background" …` before rendering. Large type does not
+  with `node "<this skill's folder>/scripts/contrast.mjs" "#text/#background" …` before rendering. Large type does not
   get the lower WCAG threshold here, because the slide shrinks on a phone.
 - Text on a photo needs a solid or strongly shaded panel behind it; measure against the panel.
 - One accent color, used for the same job on every slide (the key word, the step number). Meaning
@@ -110,7 +110,7 @@ third. Minimum sizes at 1080 px:
 
 ## Rendering and the check
 
-1. Render: `node scripts/render.mjs slides.html 1080 1350 out/`. It writes `slide-01.png` …
+1. Render: `node "<this skill's folder>/scripts/render.mjs" slides.html 1080 1350 out/`. It writes `slide-01.png` …
    and `carousel.pdf`, and fails loudly if the browser is missing.
 2. Look at every PNG (read the image files). Check each slide for: text cut off or running out of
    the margin, overlapping elements, a fallback font where the brand font should be, a wrong or

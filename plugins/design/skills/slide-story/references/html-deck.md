@@ -18,8 +18,8 @@ its opening comment, and keep its structure, which the check script reads.
 - `<html lang>` in the deck's language, `<title>` the deck's main claim.
 - One `<section class="slide" aria-roledescription="slide">` per slide: the title as `<h1>` on
   the title slide and `<h2>` on all others, the evidence in `<div class="body">` or
-  `<figure class="body">`, an optional `<p class="meta">` with the source (the script adds the
-  slide number), and the notes in `<aside class="notes">`.
+  `<figure class="body">`, an optional `<p class="meta"><span class="source">…</span></p>` (the
+  script adds the slide number), and the notes in `<aside class="notes">`.
 - Layouts from the template's few classes: `split` (evidence left, one line of text right),
   `stat` (one large number), a `figure` with an inline SVG chart or a picture, a short `table`.
   The same title position and type scale on every slide; no new font sizes per slide.

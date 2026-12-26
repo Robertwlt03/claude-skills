@@ -1,6 +1,6 @@
 ---
 name: artifact-page
-description: Builds or reworks a Claude Artifact, an HTML page published on claude.ai, so it works for every viewer. Every artifact gets a toggle for Auto, light and dark that each viewer's browser remembers; pages meant to be read also get read-aloud in a Claude voice, for the whole page or one section. It gives the page its own look from color and type tokens for both themes, makes it work at phone width, and checks it once. Use it for every artifact the user asks for, small tools, calculators and games included, and also when no Artifact tool is available and the page is saved as an HTML file instead; and whenever an existing artifact changes, such as "make this an artifact", "build me a small calculator as an artifact", "summarize this as a page I can share" or "add dark mode to my artifact", even when they do not name the skill. Not for documents edited through a docs connector, slide decks, or pages that belong in a codebase.
+description: Use for every Claude Artifact, new or changed, small tools, calculators and games included, such as "make this an artifact", "build me a small calculator as an artifact" or "add dark mode to my artifact", also when it ends up as an HTML file. Gives it its own look, a toggle for auto, light and dark, read-aloud on pages meant to be read, and a check at phone width. Not for slide decks, connector documents or pages in a codebase.
 ---
 
 # Artifact page
@@ -43,8 +43,8 @@ theme toggle, read-aloud, and one honest check.
 5. **Build the page** from the tokens. Layout with grid or flex and `gap`, a side gutter of
    `max(16px, env(safe-area-inset-left, 0px))` and its right twin, nothing wider than the screen
    at 400px except tables and code in their own `overflow-x: auto` box, visible keyboard focus,
-   and `prefers-reduced-motion` respected. Everything meant to be read is visible without
-   scrolling or waiting: nothing starts at `opacity: 0` for an observer to reveal.
+   and `prefers-reduced-motion` respected. All text is there from the first
+   paint: nothing starts at `opacity: 0` and waits for a scroll observer.
 6. **Check once, then publish.** Run each inline script through a syntax check
    (`node --check` on the extracted script) and look at the rendered page once, where the session
    offers a way: the Artifact tool's preview or check where it has one, otherwise a browser at
@@ -55,8 +55,8 @@ theme toggle, read-aloud, and one honest check.
 ## Updating an existing artifact
 
 Keep its content, structure and look. Add the theme toggle and, on a reading page, read-aloud
-where they are missing, even when the user asked only for something else such as dark mode: both
-belong on every artifact. Fix what breaks the rules above, and change nothing else unless asked.
+where they are missing, even when the user asked only for something else such as dark mode: the toggle
+belongs on every artifact, read-aloud on every reading page. Fix what breaks the rules above, and change nothing else unless asked.
 Publish to the same artifact, so the link stays the same. Leaving out `capabilities` keeps the
 declared ones; when step 4 adds `tts`, name the existing ones again.
 

@@ -1,6 +1,6 @@
 ---
 name: diagram
-description: Draws diagrams that show how something really works (a flow, an architecture, the sequence of a request, a state machine, a timeline, or what changes between two options) as hand-written inline SVG for HTML pages and artifacts, or as Mermaid for READMEs and other Markdown, readable in light and dark mode. It decides whether a picture beats a sentence and which one claim it makes, picks the kind and the medium from where it will be read, labels every arrow, lays shapes on a grid with room for their text, takes color from the page's ink or the renderer's themes instead of fixed colors, adds a caption and an accessible name, and checks the result in both themes. Use it whenever a diagram, flowchart, architecture sketch, sequence or state diagram, timeline or before-and-after picture is wanted, such as "draw how the login works", "add an architecture diagram to the README" or "show the states of an order", even when the user does not name the skill. Not for charts of data, or for illustrations, icons and logos.
+description: Use when a flow, architecture, request sequence, state machine or timeline should be drawn, such as "draw how the login works" or "show the steps as a diagram", for a page, an artifact or a README. Reads how the thing really works, makes one claim per picture, and draws it as SVG or Mermaid, readable in light and dark. Not for charts from numbers or for illustrations.
 ---
 
 # Diagram
@@ -24,7 +24,7 @@ the sentence instead. Draw as the person who has to live with the system, not as
 - **Both themes from the start.** Ink comes from the page (`currentColor` or its tokens) or from
   the renderer's own light and dark themes; at most one literal accent, which reads on white and
   on near-black alike. Never a fixed dark text color or a white box fill.
-- **Readable for everyone.** A caption, an accessible name, text of 12px or more at the size it is
+- **Readable for everyone.** A caption, an accessible name, text of 11px or more at the size it is
   shown, and meaning that never rests on color alone.
 - **What exists wins.** A diagram style, palette or tool the project already uses comes first;
   the defaults here only fill the gaps.
@@ -43,8 +43,9 @@ the sentence instead. Draw as the person who has to live with the system, not as
 4. **Draw it.** Inline SVG to `references/svg.md` (viewBox, grid, text room, arrowheads,
    `currentColor`, the accent); Mermaid to `references/mermaid.md` (syntax that renders, no fixed
    theme, accessible title and description).
-5. **Check it**: well-formed SVG or Mermaid that renders, in light and in dark, at the width it
-   will be read; no text clipped by its box or crossing a line; then go through
+5. **Check it**: render the figure, open the picture and look at it, in light and in dark, at the
+   narrowest width it will be read. For inline SVG first run the overlap check in
+   `references/svg.md`. No text clipped by its box or crossing a line; then go through
    `references/mistakes.md` and fix every match.
 
 ## Report

@@ -14,7 +14,7 @@
     {
       "name": "design",
       "source": "./plugins/design",
-      "description": "Skills for pages and interfaces that look made for their subject, starting with pages published as Claude Artifacts."
+      "description": "Skills for things people look at: pages, artifacts, dashboards, charts, diagrams, brand colors, slides, carousels, videos and image prompts."
     },
     {
       "name": "writing",

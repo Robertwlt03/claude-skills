@@ -6,7 +6,8 @@ a section that has nothing specific to say does not need a design.
 ## The first screen
 
 - The headline says what this is and for whom, in the audience's words: "Pottery evenings for
-  beginners in Leipzig", not "Where creativity meets clay".
+  beginners in Leipzig", not "Where creativity meets clay". On a page that sells, it may lead with
+  the benefit when the line under it says what this is.
 - One hard fact sits on the first screen: a price, an opening time, a date, a count, a place.
 - The main action names what happens: "Book a lane", "Reserve a table for Friday", never
   "Get started", "Learn more" or "Discover".

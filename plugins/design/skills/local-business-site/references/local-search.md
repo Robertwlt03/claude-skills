@@ -53,7 +53,7 @@ that are on the page. Leave out any property whose fact is missing.
   in Augsburg-Pfersee". No list of keywords, no "Home".
 - `<meta name="description">`: one or two sentences with what visitors look for, from facts:
   what it offers, the district, and how to reach it ("Brot aus Natursauerteig, Brezn und
-  Zimtschnecken am Lindenweg 12. Mo–Fr 6:30–18 Uhr, Sa bis 13 Uhr. Brot vorbestellen:
+  Zimtschnecken am Lindenweg 12. Mo–Fr 6:30–18:00 Uhr, Sa bis 13:00 Uhr. Brot vorbestellen:
   0821 4489 2210."). About 150 characters; never a placeholder.
 - One `h1` with the name or the name and what it is.
 

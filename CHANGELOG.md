@@ -6,6 +6,21 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Every skill in `design` has a description less than half as long that opens with when to use it.
+  Claude Code shortens the list of skills when it gets too long, the rarely used ones first, and
+  used to cut exactly that part. `design` is 0.10.1.
+- `design-direction` serves fonts from the site itself, never lets an unconnected form report
+  success, and its check finds Tailwind classes and German stock words. `diagram` looks at the
+  picture and measures overlaps.
+
+### Fixed
+
+- `local-business-site`: the check no longer fails when address and phone are both still open.
+
 ## [1.0.0] - 2026-12-04
 
 ### Added

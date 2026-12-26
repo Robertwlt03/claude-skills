@@ -4,7 +4,7 @@
 
 | Mark | How |
 |---|---|
-| Bar or column | At most 24px thick, with air between bars; 4px rounded corners at the value end, square at the baseline; every bar grows from the same baseline |
+| Bar or column | At most 24px thick, with air between bars; 4px rounded corners at the value end, square at the baseline; every bar grows from zero; if the axis has to start elsewhere, use points or a line instead |
 | Line | 2px, round joins and caps |
 | Marker and end dot | At least 8px across, filled with the series color, with a 2px ring in the surface color |
 | Area | The series color at about 10% opacity, with its line on top |

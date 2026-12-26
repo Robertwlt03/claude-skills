@@ -1,6 +1,6 @@
 ---
 name: brand-kit
-description: Writes a brand's basics down once, so every later page, document and chart can use them. It turns one brand color (or the colors a project already uses) into tokens for light and dark (the brand ramp, tints, neutrals, success, warning, danger and info) and checks every text and control pair against the WCAG contrast ratio with a script, then picks typefaces with fallbacks, states how the logo is used, and puts the voice into a few rules. It delivers a token file in the W3C Design Tokens format, CSS custom properties built from it, and a short guide, BRAND.md. Use it whenever a brand, a company or a project needs its colors, fonts, logo rules or tone written down, such as "make a brand kit from our color", "set up our brand colors with a dark mode", "write down our brand so all pages look the same" or "Markenfarben und Schriften festlegen", even when the user does not name the skill. Not for designing the look of one page or app, not for drawing a logo, and not for auditing a finished page.
+description: Use when a project needs its colors, typefaces and style rules set or written down, such as "turn our green into a palette" or "write down our brand once". Makes light and dark tokens from one brand color, checks every text pair for contrast with a script, picks typefaces with fallbacks and records it in token files and a BRAND.md later work can use. Not for drawing a logo, for a whole page or for a brand that is already documented.
 ---
 
 # Brand kit
@@ -32,13 +32,13 @@ the CSS, `brand/brand-tokens.mjs`.
    in styles, a Tailwind config or a token file. For an existing project, follow "Taking colors
    from a project" in `references/color.md`.
 2. **Start the token file** from the brand color:
-   `node scripts/brand-tokens.mjs init "#rrggbb" > brand/brand.tokens.json`, with the script's
-   path inside this skill's folder. Read
+   `mkdir -p brand`, then
+   `node "${CLAUDE_SKILL_DIR}/scripts/brand-tokens.mjs" init "#rrggbb" > brand/brand.tokens.json`. Read
    `references/token-file.md` for its shape. A color the project already uses for a role (its
    text color, say) becomes its own token under `color`, and the role points at it.
 3. **Choose the typefaces**: a display face and a body face at most, each with fallbacks, plus
    a monospace stack, following `references/guide.md`. Put them in the `font` group.
-4. **Check and build**: `node scripts/brand-tokens.mjs build brand/brand.tokens.json`. It prints
+4. **Check and build**: `node "${CLAUDE_SKILL_DIR}/scripts/brand-tokens.mjs" build brand/brand.tokens.json`. It prints
    every pair in both themes and writes `brand/brand.css` only when all pass, with a copy of
    the script beside it, so the kit can be rebuilt without this skill. Fix a failing pair
    as `references/color.md` says, by moving the role to another step, and build again.

@@ -1,7 +1,7 @@
 {
   "name": "design",
-  "version": "0.10.0",
-  "description": "Skills for pages and interfaces that look made for their subject, starting with pages published as Claude Artifacts.",
+  "version": "0.10.1",
+  "description": "Skills for things people look at: pages, artifacts, dashboards, charts, diagrams, brand colors, slides, carousels, videos and image prompts.",
   "author": {
     "name": "Robert Walter",
     "url": "https://github.com/Robertwlt03"

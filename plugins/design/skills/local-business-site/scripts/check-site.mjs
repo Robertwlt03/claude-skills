@@ -82,7 +82,8 @@ export function check(html, styles = "") {
     problems.push(`JSON-LD does not parse: ${error.message}`);
   }
   const business = nodes.find((node) => node.address || node.telephone);
-  if (!business) problems.push("no JSON-LD node with the business's address or telephone");
+  const bothOpen = text.includes("[TODO ADDRESS") && text.includes("[TODO PHONE");
+  if (!business && !bothOpen) problems.push("no JSON-LD node with the business's address or telephone");
   if ([...html.matchAll(JSON_LD)].some(([, json]) => json.includes("[TODO"))) {
     problems.push("JSON-LD holds a placeholder: leave the property out instead");
   }
