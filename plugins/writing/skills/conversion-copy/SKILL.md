@@ -1,6 +1,6 @@
 ---
 name: conversion-copy
-description: Writes texts that should make a reader act (landing pages, product and pricing pages, sign-up and newsletter blocks, calls to action, ad and email lines), for one audience, one channel and one action at a time. Benefits come first and features prove them, every claim comes from the brief or becomes a visible placeholder instead of an invented number, quote or customer, hype and stock phrases are replaced by facts, urgency, prices and "free" are only as true as the brief, buttons say what happens, length limits are counted, and claims with legal weight are flagged for review. Use it whenever copy should convert or a draft should sell better, such as "write the landing page", "punch up this product page", "text for the pricing page", "newsletter sign-up box" or "better button text", even when the user does not name the skill. Not for market research, not for answers, documentation or other plain prose, and not for fiction.
+description: Use when a text should make its reader act, such as "write the copy for our landing page" or "write an ad for our course", including pricing pages, sign-up blocks, buttons, ads and newsletter lines. Writes for one audience, one channel and one action, puts the benefit first, and marks missing proof as a placeholder instead of inventing it. Not for documentation, reports, legal texts or the design of the page.
 ---
 
 # Conversion copy

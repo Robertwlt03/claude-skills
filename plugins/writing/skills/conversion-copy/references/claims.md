@@ -26,6 +26,11 @@ what evidence would allow it: an export of reviews, a written guarantee, a test 
 For a claim from the list under "Flag for review", also say that it needs a legal check before it
 is used, even with that evidence.
 
+A declined claim likes to come back. Check every headline and button for four forms of it: a
+condition left out ("free delivery from 50 euros" becomes "free delivery"), a conclusion the source
+does not state ("open on Saturdays" becomes "always there for you"), a weaker version of the same
+claim ("many customers love it"), and a qualification nobody gave ("certified", "specialist").
+
 ## Pressure and prices
 
 - **Deadlines and scarcity** only when real: the date the offer ends or the actual number left.

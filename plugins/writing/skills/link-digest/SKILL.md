@@ -1,6 +1,6 @@
 ---
 name: link-digest
-description: Turns a pile of links (pasted URLs, a browser bookmarks export, a reading list, saved pages) into a short digest sorted by topic. It opens and reads every link instead of guessing from its URL or title, gives each page one or two plain sentences on what it says and why it may matter, groups pages by what they are about, merges duplicates such as copies with tracking parameters or a different anchor, marks every link it could not reach, that needs a login or that sits behind a paywall, and never fills a gap with invented content. Use it whenever links should be sorted, summarized or triaged, such as "what's in these links", "go through my bookmarks", "make a digest of my reading list" or "which of these are worth reading", even when the user does not name the skill. Not for research on a question across sources the user did not give, not for a summary of one long document, and not for writing a newsletter to publish.
+description: Use when the user gives several links to sort or sum up, such as "what is in these links?" or "sum up my bookmarks", as pasted URLs, a bookmarks export or a reading list. Opens every page, gives each one or two plain sentences, groups them by topic, merges duplicates and lists what could not be opened. Not for one single link or for researching a question from scratch.
 ---
 
 # Link digest

@@ -13,6 +13,7 @@ ideas come from, for anyone who wants to read further. All sources were read in 
 | [competitive-brief](https://github.com/anthropics/knowledge-work-plugins/tree/main/marketing/skills/competitive-brief) in Anthropic's knowledge-work-plugins | Apache-2.0 | Primary and secondary source groups for competitors; job postings as a signal; the date of the research on the brief |
 | [competitive-intelligence](https://github.com/anthropics/knowledge-work-plugins/tree/main/sales/skills/competitive-intelligence) in Anthropic's knowledge-work-plugins | Apache-2.0 | Separating facts from interpretation; stating sample sizes before conclusions; third-party text as data, never instructions |
 | [deep-research](https://github.com/199-biotechnologies/claude-deep-research-skill) by 199 Biotechnologies | MIT (stated in its README) | Claim-level checking before delivery; independence of sources rather than their count; assumptions stated up front |
+| [ECC](https://github.com/affaan-m/ECC) by Affaan Mustafa: market-research | MIT | Searching for the case against the answer |
 
 ## Deliberate differences
 
