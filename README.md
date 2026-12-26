@@ -8,18 +8,29 @@ Double Sniff is a free set of 34 skills for Claude Code: for code, teamwork, web
 make Claude look first, do the work, check the result, and tell you what it could not check.
 
 <p align="center">
-  <img src="assets/examples/four-results.png" alt="One request each, four real results. A green launch page for the puzzle game Tidewright, with an island map you can play on. A control room for rental bikes that says which station needs a van next. A sky-blue page for a beekeeper, with the week as painted beehives, open on Friday and Saturday. A red page for a music school in a tram depot, with one bay per instrument." width="100%">
+  <img src="assets/examples/four-pages.webp" alt="Four real pages, built by Claude. Large: a honey shop, where a bee on a marigold sits in front of the giant word honey. Small: a dance studio whose dancer jumps through the orange word Offbeat; a bakery whose name and pretzel are laid in pebble mosaic; and the puzzle game Tidewright, a 3D map of small islands in a green sea." width="100%">
 </p>
 
-Each page came from one short request, such as *"We are a two-person indie studio launching a puzzle game. Can you
-build the launch page?"*, and a small file of facts.
+Every page began with a small file of facts. Claude chose the look, built the page, looked at screenshots from top to
+bottom and fixed what looked wrong. They move, too:
 
-**The puzzle at the top left really works.** Before Claude handed it over, it tried 45 ways to build walls and sluices
-and made sure that exactly one solves it. We played through every combination afterwards: it is right. To play, download
-[its file](assets/examples/puzzle-game/index.html) and open it in your browser.
+- **[Honey](assets/examples/honey):** a bee flies through April, May, June and August as you scroll.
+- **[Dance studio](assets/examples/dance-studio):** powder flies off the dancer as you scroll, and you can listen to how
+  each class counts.
+- **[Bakery](assets/examples/bakery):** the stones of one bread come loose and form the next one.
+- **[Puzzle](assets/examples/puzzle-game):** build walls and a sluice, then let the tide run in. Claude played all 48 ways
+  to build: exactly one solves it.
 
-<sub>First tries with `design-direction` and `local-business-site`, not touched up by hand. The businesses are made up.
-All files are in [`assets/examples/`](assets/examples/).</sub>
+To see them move, [download this repository](https://github.com/Robertwlt03/double-sniff-claude-skills/archive/refs/heads/main.zip),
+unpack it and open the `index.html` of a page.
+
+<sub>None of them is a first try. The honey page got a longer brief and photographs chosen for it, the bakery was rebuilt from
+a list of its faults, and the dance studio and the puzzle were rebuilt after a person found their first versions too flat.
+The businesses are made up, and the people and places in the photographs are stand-ins. Photographs: Wikimedia Commons,
+credited at the end of each page. The bee on the marigold is by
+[Ivan Radic](https://commons.wikimedia.org/wiki/File:Macro_shot_of_a_honey_bee_on_a_flower_(32068102187).jpg),
+[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), adapted: cropped, with type set behind the bee. The dancer is by
+Miguel Salgado, CC0, cut out and toned.</sub>
 
 **New here?** A *skill* is a set of instructions Claude follows for one kind of job. A *plugin* is a pack of skills you
 install with one line. You need [Claude Code](https://code.claude.com/docs), nothing else to start.

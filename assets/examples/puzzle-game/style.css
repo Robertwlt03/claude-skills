@@ -1,0 +1,111 @@
+/* Tidewright. Everything you see is one model: carved islands in a painted sea.
+   Yellow is dry land and the main action, red is only what the player builds. */
+:root {
+  --deep: #07473F; --sea: #0E6A5C; --sand: #F0BE4A; --paper: #FFF6E3; --ink: #2B1420; --red: #D8402B; --bed: #EDB39C;
+  --display: "Bowlby One", "Arial Black", Impact, sans-serif;
+  --edge: clamp(1.25rem, 3.5vw, 4rem);
+  --quick: .16s cubic-bezier(.2, .8, .3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--deep); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--paper); font: 500 1.125rem/1.5 "Nunito Sans", "Avenir Next", "Segoe UI", sans-serif; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h2, h3 { font: 400 clamp(2.4rem, 6.4vw, 6.5rem)/.98 var(--display); text-wrap: balance; }
+img, canvas { display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 4px solid var(--paper); outline-offset: 3px; box-shadow: 0 0 0 3px var(--ink); }
+.symbols { position: absolute; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: .6rem 1.5rem; border: 0; border-radius: .9rem; background: var(--sand); box-shadow: inset 0 -.35rem #B9772F; color: var(--ink); font: 400 1.125rem/1.1 var(--display); text-decoration: none; cursor: pointer; transition: filter var(--quick), transform var(--quick), box-shadow var(--quick); touch-action: manipulation; }
+.button:hover { filter: brightness(1.08); }
+.button:active { transform: translateY(.2rem); box-shadow: inset 0 -.15rem #B9772F; }
+.button--sea { background: var(--paper); box-shadow: inset 0 -.35rem #C9B593; color: var(--deep); }
+.button--sea:active { box-shadow: inset 0 -.15rem #C9B593; }
+.plain { min-height: 2.75rem; padding: 0 .5rem; border: 0; background: none; color: inherit; font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+
+/* First screen: the model fills it, .board is the part the map has to fit into */
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 36rem; overflow: hidden; }
+.hero canvas, .hero__still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero canvas { opacity: 0; transition: opacity .5s; }
+.hero.live canvas { opacity: 1; }
+.hero.live .hero__still { visibility: hidden; transition: visibility 0s .5s; }
+.board { position: absolute; inset: 1.5rem 20vw 1rem 15vw; }
+.pitch { position: absolute; left: var(--edge); bottom: max(1.75rem, 4vh); width: min(20rem, 21vw); }
+.pitch h1, .status, .stock { text-shadow: 0 0 .5rem var(--deep), 0 0 .15rem var(--deep); }
+.pitch h1 { font: 800 clamp(1.125rem, 1.5vw, 1.6rem)/1.3 "Nunito Sans", sans-serif; text-wrap: balance; margin-bottom: 1.1rem; }
+.play { position: absolute; right: var(--edge); bottom: max(1.75rem, 4vh); width: min(19rem, 20vw); display: grid; gap: .75rem; }
+.status { font-weight: 800; text-wrap: pretty; min-height: 4.5em; display: flex; align-items: end; }
+.stock { display: flex; flex-wrap: wrap; gap: .1rem 1.25rem; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.stock span { display: flex; align-items: center; gap: .6rem; }
+.stock b { font-weight: inherit; white-space: nowrap; }
+.stock svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.actions { display: grid; justify-items: start; }
+.actions .button { width: 100%; }
+
+/* Markers stand above the place where something can be built */
+.spot { position: absolute; width: 2.9rem; height: 2.9rem; margin: -4.1rem 0 0 -1.45rem; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: 0 .2rem .8rem #1d0f1766; cursor: pointer; transition: background-color var(--quick), transform var(--quick), opacity var(--quick); touch-action: manipulation; }
+.spot::after { content: ""; position: absolute; left: 50%; top: calc(100% - .35rem); width: .9rem; height: .9rem; margin-left: -.45rem; background: inherit; transform: rotate(45deg); border-radius: 0 0 .2rem; }
+.spot svg { display: block; position: relative; z-index: 1; width: 62%; height: 62%; margin: auto; fill: currentColor; }
+.spot:hover { background: var(--sand); transform: translateY(-.2rem); }
+.spot[aria-pressed="true"] { background: var(--red); color: var(--paper); }
+.flood .spot[aria-pressed="false"] { opacity: .45; }
+.flood .spot[aria-pressed="false"]:is(:hover, :focus-visible) { opacity: 1; }
+
+/* How a level plays: three close looks, each slides over the one before */
+.step { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 30rem; overflow: hidden; background: var(--sea); }
+.step img, .game img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.step div { position: absolute; left: var(--edge); bottom: var(--edge); max-width: min(38rem, calc(100% - 2 * var(--edge))); padding: 1.5rem 1.75rem 1.6rem; border-radius: 1.4rem; background: var(--paper); color: var(--ink); }
+.step p { text-wrap: pretty; }
+.step h3 { font-size: clamp(2rem, 4.4vw, 4.25rem); margin-bottom: .6rem; }
+.step:nth-of-type(2) div { left: auto; right: var(--edge); }
+
+.game { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; background: #04131F; }
+/* the words stand on the dark sea */
+.game::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #04131Fcc 20%, transparent 62%); }
+.game__text { z-index: 2; position: relative; padding: var(--edge); max-width: 46rem; }
+.game ul { margin-top: 1.5rem; list-style: none; font-size: clamp(1.125rem, 1.5vw, 1.4rem); font-weight: 800; }
+.game li { padding: .35rem 0; }
+
+.makers { position: relative; background: var(--bed); color: var(--ink); padding: clamp(4rem, 9vw, 8rem) var(--edge); display: grid; justify-items: start; gap: 1.5rem; }
+.makers > * { max-width: 44vw; }
+.makers h2 { max-width: 7.6em; }
+.makers img { position: absolute; right: 0; top: 0; width: 46vw; height: 100%; max-width: none; object-fit: cover; }
+.makers p { font-size: 1.25rem; }
+footer { padding: 2rem var(--edge); font-size: 1rem; }
+footer p { max-width: 60ch; }
+
+@media (max-width: 60rem), (max-aspect-ratio: 11/10) {
+  .hero { height: auto; min-height: 0; padding: calc(116vw + .5rem) var(--edge) 2rem; display: grid; gap: 1.75rem; background: var(--deep); }
+  .hero canvas, .hero__still img { height: calc(116vw + 6rem); bottom: auto; -webkit-mask: linear-gradient(#000 calc(100% - 7rem), transparent); mask: linear-gradient(#000 calc(100% - 7rem), transparent); }
+  .board { inset: 1rem .5rem auto; height: 114vw; }
+  .play, .pitch { position: relative; inset: auto; width: auto; max-width: 34rem; }
+  .play { order: 1; } .pitch { order: 2; }
+  .status { min-height: 4.5em; align-items: start; }
+  .actions { grid-template-columns: 1fr auto; align-items: center; gap: .75rem; }
+  .pitch h1 { font-size: 1.375rem; }
+  .spot { width: 2.75rem; height: 2.75rem; margin: -3.4rem 0 0 -1.375rem; }
+  .actions .button { padding-inline: .75rem; font-size: 1rem; }
+  .makers > * { max-width: none; }
+  .makers { padding-top: calc(70vw + 3rem); }
+  .makers img { width: 100%; height: 70vw; }
+  .game { min-height: 150vw; }
+  .game img { height: 105vw; object-position: 74% 50%; }
+  .game::before { background: linear-gradient(transparent 55vw, #04131F 100vw); }
+  .step { height: 82vh; height: 82svh; }
+  .step:nth-of-type(2) div { left: var(--edge); }
+}
+@media (orientation: landscape) and (max-height: 32rem) {
+  .hero { display: block; height: 100vh; height: 100svh; min-height: 20rem; padding: 0; }
+  .hero canvas, .hero__still img { height: 100%; -webkit-mask: none; mask: none; }
+  .board { inset: .25rem 25vw .25rem; height: auto; }
+  .play, .pitch { position: absolute; bottom: 1rem; width: 23vw; font-size: .9375rem; }
+  .play { left: auto; right: 1rem; gap: .4rem; } .pitch { left: 1rem; }
+  .pitch h1 { font-size: 1rem; margin-bottom: .6rem; }
+  .button { min-height: 2.9rem; padding-inline: .75rem; font-size: .9375rem; }
+  .actions { display: block; } .stock { font-size: .875rem; }
+  .spot { width: 2.75rem; height: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button, .spot, .hero canvas { transition: none; }
+  .step { position: relative; }
+}

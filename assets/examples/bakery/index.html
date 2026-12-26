@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krume Bakery: wood-fired bread in Freiburg-Wiehre</title>
+<meta name="description" content="Sourdough loaves, spelt loaves and pretzels from a wood-fired oven in Freiburg-Wiehre. Open Tuesday to Sunday. Order by 18:00 the day before, pick up in the shop.">
+<meta name="theme-color" content="#0c1f1b">
+<link rel="icon" href="thumb-pretzel.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federant&family=Hanken+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
+<script defer src="mosaic.js"></script>
+<script defer src="page.js"></script>
+</head>
+<body>
+<a class="skip" href="#breads">Skip to the breads</a>
+<header class="kerb">
+  <a class="kerb__name" href="#top">Krume Bakery</a>
+  <nav aria-label="On this page">
+    <a href="#breads">Breads</a>
+    <a href="#hours">Hours</a>
+    <a href="#order">Order</a>
+    <a href="#find">Find us</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="scene hero" data-scene="hero" aria-labelledby="t-hero">
+    <picture class="still"><source media="(max-aspect-ratio: 1/1)" srcset="tall-hero.avif"><img src="wide-hero.avif" alt="A pebble mosaic in dark paving: the word Krume in white stones and a large pretzel in brown ones" fetchpriority="high"></picture>
+    <div class="world">
+      <div class="slab">
+        <h1 id="t-hero">Wood-fired bread <span>in Freiburg-Wiehre</span></h1>
+        <p>Sourdough, spelt and pretzels, six days a week.</p>
+        <p id="now" class="now">Open Tuesday to Saturday 6:30 to 13:00, Sunday 7:30 to 11:00.</p>
+        <p class="ways"><a class="pebble" href="#order">Order for pickup</a> <a class="quiet" href="tel:+497615550142">0761 555 0142</a></p>
+      </div>
+      <p class="slab tag"><b>Pretzels</b> <span>1.40 euros, every day</span></p>
+    </div>
+  </section>
+
+  <section class="scene scatter" data-scene="scatter" aria-labelledby="t-scatter">
+    <picture class="still"><source media="(max-aspect-ratio: 1/1)" srcset="tall-scatter.avif"><img src="wide-scatter.avif" alt="The same stones, lying loose on the paving" loading="lazy"></picture>
+    <div class="world">
+      <div class="slab">
+        <h2 id="t-scatter">In Freiburg, the pavement tells you what a shop sells</h2>
+        <p>The old shops have a pebble mosaic set into the ground at the door. On this page, our breads are laid the same way, stone by stone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene loaf" id="breads" data-scene="loaf" aria-labelledby="t-loaf">
+    <picture class="still"><source media="(max-aspect-ratio: 1/1)" srcset="tall-loaf.avif"><img src="wide-loaf.avif" alt="Mosaic of a round loaf with flour rings and a cross cut into the crust" loading="lazy"></picture>
+    <div class="world">
+      <div class="slab">
+        <h2 id="t-loaf">Wood-oven loaf</h2>
+        <p class="price">6.80 <small>euros</small></p>
+        <p>Sourdough from the wood-fired oven, every day we are open.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene spelt" data-scene="spelt" aria-labelledby="t-spelt">
+    <picture class="still"><source media="(max-aspect-ratio: 1/1)" srcset="tall-spelt.avif"><img src="wide-spelt.avif" alt="Mosaic of a long loaf with six cuts, an ear of spelt below it" loading="lazy"></picture>
+    <div class="world">
+      <div class="slab">
+        <h2 id="t-spelt">Spelt loaf</h2>
+        <p class="price">5.90 <small>euros</small></p>
+        <p>Every day we are open. The spelt grows in the Markgräflerland.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene braid" data-scene="braid" aria-labelledby="t-braid">
+    <picture class="still"><source media="(max-aspect-ratio: 1/1)" srcset="tall-braid.avif"><img src="wide-braid.avif" alt="Mosaic of a braided loaf across the whole width, with slivered nuts on the crust" loading="lazy"></picture>
+    <div class="world">
+      <div class="slab">
+        <h2 id="t-braid">Nut braid, Saturday only</h2>
+        <p class="price">7.50 <small>euros</small></p>
+        <p id="saturday">Order it by 18:00 on Friday.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene dough" data-scene="dough" aria-labelledby="t-dough">
+    <picture class="still"><source media="(max-aspect-ratio: 1/1)" srcset="tall-dough.avif"><img src="wide-dough.avif" alt="Mosaic of three balls of dough, numbered 1 to 3, each larger and with more bubbles" loading="lazy"></picture>
+    <div class="world">
+      <div class="slab">
+        <h2 id="t-dough">The dough takes three days</h2>
+        <p>That is how long our sourdough ferments before it goes into the oven.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene oven" data-scene="oven" aria-labelledby="t-oven">
+    <picture class="still"><source media="(max-aspect-ratio: 1/1)" srcset="tall-oven.avif"><img src="wide-oven.avif" alt="Mosaic of a brick oven with a fire, the year 1961 below it" loading="lazy"></picture>
+    <div class="world">
+      <div class="slab">
+        <h2 id="t-oven">The oven has burned wood since 1961</h2>
+        <p>Our family bakes in it in the third generation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene hours" id="hours" data-scene="hours" aria-labelledby="t-hours">
+    <picture class="still"><source media="(max-aspect-ratio: 1/1)" srcset="tall-hours.avif"><img src="wide-hours.avif" alt="Rows of white stones, one stone for each half hour the shop is open" loading="lazy"></picture>
+    <div class="world">
+      <div class="slab hours__head">
+        <h2 id="t-hours">Opening hours</h2>
+        <p>One stone is half an hour.</p>
+      </div>
+      <p class="slab hours__scale" aria-hidden="true"><span style="--at:7">7:00</span><span style="--at:8">8:00</span><span style="--at:9">9:00</span><span style="--at:10">10:00</span><span style="--at:11">11:00</span><span style="--at:12">12:00</span><span style="--at:13">13:00</span></p>
+      <ul class="slab hours__days">
+        <li data-day="1"><b>Monday</b> <span>closed</span></li>
+        <li data-day="2"><b>Tuesday</b> <span>6:30 to 13:00</span></li>
+        <li data-day="3"><b>Wednesday</b> <span>6:30 to 13:00</span></li>
+        <li data-day="4"><b>Thursday</b> <span>6:30 to 13:00</span></li>
+        <li data-day="5"><b>Friday</b> <span>6:30 to 13:00</span></li>
+        <li data-day="6"><b>Saturday</b> <span>6:30 to 13:00</span></li>
+        <li data-day="0"><b>Sunday</b> <span>7:30 to 11:00</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="t-order">
+    <div class="order__head">
+      <h2 id="t-order">Order by 18:00 the day before</h2>
+      <p>Call <a href="tel:+497615550142">0761 555 0142</a> or write to <a href="mailto:hello@krume.example">hello@krume.example</a>. This form writes the mail for you. There is no online shop and no delivery: your order waits in the shop.</p>
+      <noscript><p><strong>The form needs JavaScript.</strong> Please call or write instead.</p></noscript>
+    </div>
+    <form id="form" novalidate>
+      <fieldset class="breads" aria-describedby="e-breads">
+        <legend>What would you like?</legend>
+        <div class="bread" data-price="6.8"><img src="thumb-loaf.webp" width="200" height="200" alt="" loading="lazy"><label for="q-loaf">Wood-oven loaf <small>6.80 euros</small></label><span class="count"><input id="q-loaf" name="Wood-oven loaf" type="number" inputmode="numeric" min="0" max="20" value="0"></span></div>
+        <div class="bread" data-price="5.9"><img src="thumb-spelt.webp" width="200" height="200" alt="" loading="lazy"><label for="q-spelt">Spelt loaf <small>5.90 euros</small></label><span class="count"><input id="q-spelt" name="Spelt loaf" type="number" inputmode="numeric" min="0" max="20" value="0"></span></div>
+        <div class="bread" data-price="1.4"><img src="thumb-pretzel.webp" width="200" height="200" alt="" loading="lazy"><label for="q-pretzel">Pretzel <small>1.40 euros</small></label><span class="count"><input id="q-pretzel" name="Pretzel" type="number" inputmode="numeric" min="0" max="20" value="0"></span></div>
+        <div class="bread" data-price="7.5" data-saturday><img src="thumb-braid.webp" width="200" height="200" alt="" loading="lazy"><label for="q-braid">Nut braid <small>7.50 euros, Saturday only</small></label><span class="count"><input id="q-braid" name="Nut braid" type="number" inputmode="numeric" min="0" max="20" value="0"></span></div>
+        <p class="error" id="e-breads" hidden></p>
+      </fieldset>
+      <div class="rest">
+        <fieldset class="days" id="days" hidden>
+          <legend>When will you pick it up?</legend>
+          <div class="days__row"></div>
+          <p class="days__note" id="deadline" aria-live="polite"></p>
+        </fieldset>
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" aria-describedby="e-name"><p class="error" id="e-name" hidden></p></div>
+        <div class="field"><label for="phone">Your phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="e-phone"><p class="error" id="e-phone" hidden></p></div>
+        <p class="total" aria-live="polite">Total <output id="total">0.00 euros</output></p>
+        <button class="pebble" type="submit" disabled>Send the order</button>
+      </div>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden>
+      <div>
+        <h3>This is an example page. Nothing was sent.</h3>
+        <p>In a real shop, this mail would now be on its way to hello@krume.example:</p>
+        <pre id="mail"></pre>
+        <button class="pebble" type="button" id="again">Write another order</button>
+      </div>
+      <ul class="bag" id="bag" aria-hidden="true"></ul>
+    </div>
+  </section>
+
+  <section class="scene leaf" id="find" data-scene="leaf" aria-labelledby="t-find">
+    <picture class="still"><source media="(max-aspect-ratio: 1/1)" srcset="tall-leaf.avif"><img src="wide-leaf.avif" alt="Mosaic of the number 12 in white stones and a green linden leaf" loading="lazy"></picture>
+    <div class="world">
+      <div class="slab">
+        <h2 id="t-find">Lindenstrasse 12</h2>
+        <address>Krume Bakery, Freiburg-Wiehre<br><a href="tel:+497615550142">0761 555 0142</a><br><a href="mailto:hello@krume.example">hello@krume.example</a></address>
+        <p class="ways"><a class="pebble" href="#order">Order for pickup</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Example page. Krume Bakery is an invented business.</p>
+  <p>Lindenstrasse 12, Freiburg-Wiehre</p>
+</footer>
+</body>
+</html>

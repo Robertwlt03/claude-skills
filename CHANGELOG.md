@@ -10,8 +10,8 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
-- Four pages built with the `design` skills, one of them with a puzzle you can play, in
-  `assets/examples/`, with the facts each one started from.
+- Four pages built with the `design` skills in `assets/examples/`, with the facts each one started
+  from: a honey shop, a dance studio, a bakery, and a puzzle you can play.
 - A contributing guide, a security policy and a code of conduct of its own.
 - New plugin `teamwork` (0.1.0) with ten skills for working with others: `split-changes`,
   `ticket-batch`, `ship-pr`, `review-pr`, `answer-review`, `test-page`, `doc-screenshots`,

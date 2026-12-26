@@ -8,742 +8,80 @@
 <meta property="og:title" content="Tidewright, a puzzle game about redirecting the tide">
 <meta property="og:description" content="Place sluices and seawalls on hand-made island maps, then let the tide run. Out March 2027 on Steam.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0b5b4a" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a3d33" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5b4a'/%3E%3Cpath d='M7 9h18M16 9v15' stroke='%23f0c52e' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
-<style>
-/*
-  Direction: a harbour wall at low tide. Weed green below the water, coralline pink on the
-    bared seabed, barnacle chalk above it, yellow lichen where it stays dry.
-  First screen: the name in the open sea, the wishlist button, and an island map you can play.
-  Signature move: the tide really runs. It is computed over the map and finds every gap you left.
-  Color: full. Each band of the wall owns one region of the page.
-  Type: drawn wordmark in the same stroke as the dikes; DIN signage for headings; quiet sans for text.
-  Motion: the page opens at high water and the tide goes out. Nothing else moves by itself.
-  Rule: gate red belongs only to things the player builds. Lichen yellow is dry land and the main action.
-*/
-:root {
-  --sea: #0b5b4a;      --on-sea: #eef3ec;    --on-sea-muted: #c3ddd2;
-  --shelf-1: #126956;  --shelf-2: #1b7963;   --shallow: #2c8d72;
-  --flat: #eab4b0;     --on-flat: #3a1427;   --flat-deep: #d99a99;
-  --chalk: #eef1ea;    --on-chalk: #17342c;  --on-chalk-muted: #48625a;  --rule: #b9c7bd;
-  --lichen: #f0c52e;   --on-lichen: #33141f; --lichen-deep: #b98a16;     --lichen-press: #ddb01c;
-  --weed: #6c9433;     --plum: #6b2747;      --gate: #d6382a;            --stone: #f6f5ee;
-  --display: Bahnschrift, "DIN Alternate", "D-DIN", "Barlow", "Roboto", "Noto Sans", sans-serif;
-  --body: "Avenir Next", "Segoe UI", Roboto, "Noto Sans", system-ui, sans-serif;
-  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px;
-  --t0: .9375rem; --t1: 1.0625rem; --t2: 1.375rem; --t3: 1.75rem; --t4: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
-  --r-control: 14px;
-  --quick: 150ms cubic-bezier(.23, 1, .32, 1);
-  --gutter: clamp(20px, 5vw, 72px);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --sea: #0a3d33;      --on-sea: #e3ebe4;    --on-sea-muted: #a5c5b8;
-    --shelf-1: #0f483c;  --shelf-2: #155547;   --shallow: #1f6b57;
-    --flat: #7c4a55;     --on-flat: #fbe9e6;   --flat-deep: #693b47;
-    --chalk: #1c2f2a;    --on-chalk: #e3ebe4;  --on-chalk-muted: #a4bab0;  --rule: #3e564e;
-    --lichen: #d9b132;   --on-lichen: #2c101a; --lichen-deep: #8a6716;     --lichen-press: #c39c22;
-    --weed: #55772b;     --plum: #45162c;      --gate: #e2503f;            --stone: #ebe9e0;
+<meta name="theme-color" content="#07473F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307473F'/%3E%3Cpath d='M7 9h18M16 9v15' stroke='%23F0BE4A' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito+Sans:opsz,wght@6..12,500;6..12,800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js" },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js": "sha384-kpr3QEh3zBB1JNRR3Gw6ivsRaHFnU6x5SBj7N0Pu3WQQp2BBy+C6pUvpRFEmHj41",
+    "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.core.js": "sha384-VLRUfTdVxHZhG/FAIK9aHlL1CRYMWaGD5M8ifi/oH8xU4OLsSkV+BmRK97htvynD"
   }
 }
-*, *::before, *::after { box-sizing: border-box; }
-html { color-scheme: light dark; background: var(--sea); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { margin: 0; font: 400 var(--t1)/1.55 var(--body); color: var(--on-sea); }
-h1, h2, h3, p, ol, dl, dd, figure { margin: 0; padding: 0; }
-h2 { font: 700 var(--t4)/1.1 var(--display); text-wrap: balance; }
-h3 { font: 700 var(--t2)/1.2 var(--display); }
-p { text-wrap: pretty; }
-canvas, svg { display: block; }
-::selection { background: var(--lichen); color: var(--on-lichen); }
-:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-.band { position: relative; padding: var(--s6) var(--gutter) var(--s7); }
-.inner { max-width: 1280px; margin: 0 auto; }
-.coast { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: clamp(28px, 5vw, 64px); }
-.sea { --ring: var(--lichen); background: var(--sea); }
-.flats { --ring: var(--on-flat); background: var(--flat); color: var(--on-flat); }
-.barnacle { --ring: var(--on-chalk); background: var(--chalk); color: var(--on-chalk); }
-.dry { --ring: var(--on-lichen); background: var(--lichen); color: var(--on-lichen); }
-
-/* Controls */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 24px;
-  border: 0; border-radius: var(--r-control); font: 700 1.1875rem/1.2 var(--display); text-decoration: none;
-  cursor: pointer; transition: background-color var(--quick), transform var(--quick); touch-action: manipulation;
-}
-.btn:active { transform: translateY(2px); }
-.btn-land { background: var(--lichen); color: var(--on-lichen); }
-.btn-land:hover { background: var(--lichen-press); }
-.btn-tide { background: var(--on-sea); color: var(--sea); }
-.btn-tide:hover { background: var(--on-sea-muted); }
-.btn-weed { background: var(--on-lichen); color: #fbeeb8; }
-.btn-weed:hover { background: #55253a; }
-.btn-plain { background: none; color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; padding-inline: 12px; font-size: var(--t1); }
-.btn-plain:hover { text-decoration-thickness: 4px; }
-
-/* First screen */
-.hero {
-  min-height: min(100svh, 900px); padding: var(--s4) max(var(--gutter), (100% - 1280px) / 2) calc(var(--s6) + 40px);
-  display: grid; grid-template-columns: minmax(340px, 1fr) minmax(0, 1.55fr); gap: 0 var(--s4); align-items: center;
-}
-.pitch { position: relative; z-index: 1; }
-.wordmark { width: 100%; max-width: 500px; height: auto; overflow: visible; }
-.wordmark path { fill: none; stroke: var(--lichen); stroke-width: 28; stroke-linecap: round; stroke-linejoin: round; }
-.wordmark .dot { fill: var(--lichen); stroke: none; }
-.what { display: block; margin-top: var(--s3); font: 700 var(--t3)/1.2 var(--display); text-wrap: balance; max-width: 22ch; }
-.pitch p { margin-top: var(--s2); max-width: 42ch; color: var(--on-sea-muted); }
-.pitch .btn { margin-top: var(--s4); }
-
-.play { min-width: 0; margin-right: calc(var(--gutter) * -.55); }
-.board { position: relative; width: min(100%, calc((100svh - 190px) * 1.109)); min-width: min(100%, 520px); max-width: 860px; margin-inline: auto; aspect-ratio: 1020 / 920; }
-.board canvas { width: 100%; height: 100%; }
-.spot {
-  position: absolute; display: grid; place-items: center; width: max(44px, 8.4%); aspect-ratio: 1; transform: translate(-50%, -50%); padding: 0;
-  border: 0; border-radius: 50%; background: var(--stone); color: #3a1427; cursor: pointer; touch-action: manipulation;
-  transition: background-color var(--quick), opacity var(--quick);
-}
-.spot::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px dashed var(--plum); }
-.spot svg { width: 62%; fill: currentColor; }
-.spot:hover { background: var(--lichen); }
-.spot[aria-pressed="true"] { background: transparent; }
-.spot[aria-pressed="true"]::before, .spot[aria-pressed="true"] svg { opacity: 0; }
-.spot[aria-pressed="true"]:hover::before { opacity: 1; border-style: solid; }
-.spot:focus-visible { outline: 4px solid var(--on-sea); outline-offset: 2px; box-shadow: 0 0 0 9px var(--plum); }
-.tide-out .spot[aria-pressed="false"] { opacity: 1; }
-.tide-in .spot[aria-pressed="false"] { opacity: .5; }
-.tide-in .spot[aria-pressed="false"]:is(:hover, :focus-visible) { opacity: 1; }
-
-.controls { display: grid; grid-template-columns: 1fr auto; gap: var(--s1) var(--s3); align-items: center; max-width: 640px; margin: var(--s1) auto 0; }
-.status { min-height: 3.1em; display: flex; align-items: center; text-wrap: pretty; font-weight: 500; }
-.stock { grid-column: 1; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: var(--t0); color: var(--on-sea-muted); font-variant-numeric: tabular-nums; }
-.stock span { display: inline-flex; align-items: center; gap: 8px; }
-.stock svg { width: 22px; fill: currentColor; }
-.actions { grid-row: 1 / span 2; grid-column: 2; display: flex; flex-direction: column; align-items: center; }
-.actions .btn-tide { min-width: 210px; }
-.actions .btn-plain { min-height: 44px; }
-
-/* How a level plays */
-.steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--s5); }
-.steps canvas { width: 100%; aspect-ratio: 560 / 440; }
-.steps div { padding: var(--s2) var(--s3) 0; }
-.steps p { margin-top: 6px; max-width: 34ch; }
-.reef { background: var(--sea); border-radius: 40px; color: var(--on-sea); padding-bottom: var(--s4); }
-
-/* What is in the game */
-.facts { margin-top: var(--s5); border-top: 2px solid var(--on-chalk); }
-.facts div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 4px var(--s4); align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--rule); }
-.facts dt { color: var(--on-chalk-muted); }
-.facts dd { font: 700 var(--t2)/1.3 var(--display); }
-.facts dd span { font: 400 var(--t1)/1.5 var(--body); color: var(--on-chalk-muted); margin-left: 6px; }
-
-.makers { margin-top: var(--s7); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--s4) var(--s5); align-items: center; }
-.makers p { margin-top: var(--s2); max-width: 36ch; }
-.pair { background: var(--sea); color: var(--on-sea); border-radius: 40px; padding: var(--s2) var(--s2) var(--s3); }
-.pair canvas { width: 100%; aspect-ratio: 760 / 300; }
-.pair figcaption { display: grid; grid-template-columns: 1fr 1fr; text-align: center; }
-.pair b { display: block; font: 700 var(--t2)/1.2 var(--display); }
-
-/* Close */
-.close { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s4) var(--s5); align-items: center; }
-.close h2 { max-width: 17ch; }
-.close p { margin-top: var(--s2); max-width: 46ch; }
-.close .btn { min-height: 64px; padding-inline: 36px; font-size: var(--t2); }
-footer { margin-top: var(--s6); font-size: var(--t0); }
-
-@media (max-width: 900px) {
-  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: var(--s3); padding-top: var(--s4); }
-  .play { margin-inline: calc(var(--gutter) * -.8); }
-  .board { width: 100%; max-width: 640px; }
-  .controls { padding-inline: calc(var(--gutter) * .8); }
-  .makers { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 720px) {
-  .what { font-size: 1.5rem; }
-  .status { min-height: 4.65em; }
-  .pitch .btn { width: 100%; margin-top: var(--s3); }
-  .controls { grid-template-columns: minmax(0, 1fr); }
-  .actions { grid-row: auto; grid-column: 1; flex-direction: row; justify-content: space-between; }
-  .actions .btn-tide { flex: 1; min-width: 0; }
-  .steps { grid-template-columns: minmax(0, 1fr); }
-  .steps li + li { margin-top: var(--s2); }
-  .facts div { grid-template-columns: minmax(0, 1fr); }
-  .facts dd span { display: block; margin-left: 0; }
-  .close { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 480px) {
-  .spot { border: 5px solid transparent; background-clip: padding-box; }   /* smaller marker, same 44px target */
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .btn, .spot { transition: none; }
-  .btn:active { transform: none; }
-}
-</style>
+</script>
+<script defer src="tide.js"></script>
+<script defer src="model.js"></script>
+<script defer src="page.js"></script>
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" class="symbols" aria-hidden="true">
   <symbol id="i-wall" viewBox="0 0 40 40"><path d="M3 13h15v7H3zM21 13h16v7H21zM3 23h8v7H3zM14 23h13v7H14zM30 23h7v7h-7z"/></symbol>
   <symbol id="i-sluice" viewBox="0 0 40 40"><path d="M4 7h7v26H4zM29 7h7v26h-7zM13.500 11h13v8h-13zM13.500 27q3.200-4 6.500 0t6.500 0v4q-3.200 4-6.500 0t-6.500 0z"/></symbol>
 </svg>
 
 <main>
-<section class="sea hero">
+<section class="hero" aria-label="Tidewright">
+  <picture class="hero__still"><source media="(max-aspect-ratio: 11/10)" srcset="images/hero-tall.webp"><img src="images/hero.webp" width="1920" height="1200" alt="" fetchpriority="high"></picture>
+  <canvas aria-hidden="true"></canvas>
+  <div class="board"></div>
   <div class="pitch">
-    <h1>
-      <svg class="wordmark" viewBox="-2 -2 984 226" aria-hidden="true">
-        <path d="M14 20H98M56 20V146"/>
-        <path d="M134 68V146"/><path class="dot" d="M118 21c1-12 12-18 21-14 11 4 15 14 9 24-6 9-17 9-24 4-4-3-7-8-6-14z"/>
-        <path d="M259 14V146M259 105a41 41 0 1 1-82 0a41 41 0 1 1 82 0"/>
-        <path d="M305 107H383A40 41 0 1 0 371 135"/>
-        <path d="M421 68L446 144L473 78L500 144L525 68"/>
-        <path d="M568 68V146M568 108Q570 66 606 66"/>
-        <path d="M644 68V146"/><path class="dot" d="M629 24c-2-11 6-20 17-19 12 1 18 10 14 21-3 10-13 13-21 10-5-2-9-6-10-12z"/>
-        <path d="M772 68V166Q772 207 731 207Q708 207 698 196M772 105a41 41 0 1 1-82 0a41 41 0 1 1 82 0"/>
-        <path d="M820 14V146M820 108Q820 65 857 65T894 108V146"/>
-        <path d="M938 28V112Q938 146 968 144M918 66H966"/>
-      </svg>
-      <span class="sr">Tidewright:</span>
-      <span class="what">A puzzle game about redirecting the tide through tiny islands</span>
-    </h1>
-    <p>Place sluices and seawalls on a hand-made island map, then let the tide run. 60 levels, out March 2027 on Steam for PC and Steam Deck.</p>
-    <!-- Replace both Steam links with the store page address: https://store.steampowered.com/app/… -->
-    <a class="btn btn-land" href="https://store.steampowered.com/search/?term=Tidewright">Wishlist on Steam</a>
+    <h1><span class="unseen">Tidewright: </span>A puzzle game about redirecting the tide through tiny islands</h1>
+    <a class="button" href="https://store.steampowered.com/search/?term=Tidewright">Wishlist on Steam</a>
   </div>
-
-  <div class="play" role="group" aria-label="Try a small tide puzzle">
-    <div class="board tide-out" id="board"><canvas aria-hidden="true"></canvas></div>
-    <div class="controls">
-      <p class="status" id="status" role="status">Float both boats and keep the vegetable garden dry. Tap a marked spot to build there.</p>
-      <div class="stock">
-        <span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-wall"/></svg><span id="n-wall">2 seawalls left</span></span>
-        <span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-sluice"/></svg><span id="n-sluice">1 sluice left</span></span>
-        <span>A map for this page, not one of the 60 levels</span>
-      </div>
-      <div class="actions">
-        <button class="btn btn-tide" id="run" type="button">Let the tide run</button>
-        <button class="btn btn-plain" id="clear" type="button">Clear the map</button>
-      </div>
-    </div>
-    <noscript><p>The playable map needs JavaScript. Everything else on this page works without it.</p></noscript>
-  </div>
-</section>
-
-<section class="band flats" id="how">
-  <svg class="coast" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--flat)" d="M0 64V38C90 14 170 10 262 26s150 30 236 18S640 2 742 6s128 40 226 40 140-32 238-30 152 32 234 18V64z"/></svg>
-  <div class="inner">
-    <h2>How a level plays</h2>
-    <ol class="steps reef">
-      <li><canvas data-map="small" aria-hidden="true"></canvas><div><h3>Read the map</h3><p>At low tide the seabed lies bare, so you can see every channel the water might take.</p></div></li>
-      <li><canvas data-map="small" data-build="wall sluice" aria-hidden="true"></canvas><div><h3>Place sluices and seawalls</h3><p>Here a seawall shuts the channel to the garden and a sluice opens the dike to the boat.</p></div></li>
-      <li><canvas data-map="small" data-build="wall sluice" data-tide="in" aria-hidden="true"></canvas><div><h3>Let the tide run</h3><p>The water goes wherever it can. The boat floats, the garden stays dry.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="band barnacle" id="game">
-  <svg class="coast" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--chalk)" d="M0 64V20c110-16 196-6 288 12s168 22 262 4 132-34 236-26 150 38 252 34 128-34 224-34 118 20 178 24V64z"/></svg>
-  <div class="inner">
-    <h2>What is in the game</h2>
-    <dl class="facts">
-      <div><dt>Levels</dt><dd>60, each a hand-made island map</dd></div>
-      <div><dt>Length</dt><dd>About 8 hours</dd></div>
-      <div><dt>Every day</dt><dd>A daily tide challenge</dd></div>
-      <div><dt>Plays on</dt><dd>PC and Steam Deck, through Steam</dd></div>
-      <div><dt>Release</dt><dd>March 2027<span id="until"></span></dd></div>
-      <div><dt>Microtransactions</dt><dd>None</dd></div>
-    </dl>
-
-    <div class="makers">
-      <div>
-        <h2>Made by two people in Rotterdam</h2>
-        <p>Mira Okafor writes the code and Jules Brandt makes the art. That is the whole studio.</p>
-      </div>
-      <figure class="pair">
-        <canvas data-map="pair" aria-hidden="true"></canvas>
-        <figcaption><span><b>Mira Okafor</b>Code</span><span><b>Jules Brandt</b>Art</span></figcaption>
-      </figure>
+  <div class="play" role="group" aria-label="Try a small tide puzzle" hidden>
+    <p class="status" role="status">Float both boats and keep the vegetable garden dry. Tap a marker to build there.</p>
+    <p class="stock"><span><svg aria-hidden="true"><use href="#i-wall"/></svg><b id="n-wall">2 seawalls left</b></span> <span><svg aria-hidden="true"><use href="#i-sluice"/></svg><b id="n-sluice">1 sluice left</b></span></p>
+    <div class="actions">
+      <button class="button button--sea" id="run" type="button">Let the tide run</button>
+      <button class="plain" id="clear" type="button">Clear the map</button>
     </div>
   </div>
 </section>
 
-<section class="band dry" id="wishlist">
-  <svg class="coast" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--lichen)" d="M0 64V44C120 50 176 18 280 12s160 34 262 38 156-34 250-40 146 22 240 32 152-22 232-30 126 10 176 20V64z"/></svg>
-  <div class="inner">
-    <div class="close">
-      <div>
-        <h2>Tidewright comes to Steam in March 2027</h2>
-        <p>Put it on your wishlist now and you will find it there on release day.</p>
-      </div>
-      <a class="btn btn-weed" href="https://store.steampowered.com/search/?term=Tidewright">Wishlist on Steam</a>
-    </div>
-    <footer>Tidewright is made by Mira Okafor and Jules Brandt in Rotterdam.</footer>
+<section class="how" aria-labelledby="how-title">
+  <h2 class="unseen" id="how-title">How a level plays</h2>
+  <article class="step"><img src="images/read.webp" width="1920" height="1200" loading="lazy" alt="Low tide: a boat lies on the sand between the islands, next to a vegetable garden."><div><h3>Read the map</h3><p>At low tide the seabed lies bare, so you can see every channel the water might take.</p></div></article>
+  <article class="step"><img src="images/build.webp" width="1920" height="1200" loading="lazy" alt="A brick seawall shuts a channel, and a red sluice stands open in a dike."><div><h3>Build in its way</h3><p>A seawall shuts a channel. A sluice opens a dike.</p></div></article>
+  <article class="step"><img src="images/run.webp" width="1920" height="1200" loading="lazy" alt="High tide: the boat floats, and the garden behind the seawall is still dry."><div><h3>Let the tide run</h3><p>The water goes wherever it can. The boats float, the garden stays dry.</p></div></article>
+</section>
+
+<section class="game" aria-labelledby="game-title">
+  <img src="images/night.webp" width="1920" height="1200" loading="lazy" alt="The islands at night. The lamp of the lighthouse and the windows of the houses are lit.">
+  <div class="game__text">
+    <h2 id="game-title">60 islands to&nbsp;solve</h2>
+    <ul>
+      <li>Every level is a hand-made island map</li>
+      <li>About 8 hours to play</li>
+      <li>A new tide challenge every day</li>
+      <li>For PC and Steam Deck</li>
+      <li>No microtransactions</li>
+    </ul>
   </div>
+</section>
+
+<section class="makers" aria-labelledby="makers-title">
+  <img src="images/boats.webp" width="1200" height="1200" loading="lazy" alt="Two sailing boats float at high tide, one on each side of a dike.">
+  <h2 id="makers-title">Made by two people in Rotterdam</h2>
+  <p><b>Mira Okafor</b> writes the code. <b>Jules Brandt</b> makes the art.</p>
+  <a class="button" href="https://store.steampowered.com/search/?term=Tidewright">Wishlist on Steam</a>
+  <p>Out in March 2027<span id="until"></span></p>
 </section>
 </main>
-
-<script>
-(() => {
-  'use strict';
-  const STEP = 3;            // map units per water cell
-  const PAD = 60;            // open sea around every map
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-
-  /* Maps. nodes: [x, y, radius, prop]. ring: islands around the seabed, in order.
-     dikes: closed links between islands. gaps: open channels where a seawall fits.
-     cuts: dikes that can take a sluice. */
-  const MAPS = {
-    main: {
-      w: 900, h: 800,
-      nodes: {
-        west: [95, 390, 70, 'trees'], nw: [230, 110, 78, 'houses'], north: [500, 72, 62, 'tree'],
-        ne: [780, 180, 80, 'light'], east: [838, 430, 66, 'tree'], se: [700, 692, 72, 'houses'],
-        south: [420, 730, 62, 'trees'], sw: [170, 640, 78, 'house'],
-        a: [350, 400, 44, 'tree'], b: [470, 270, 42, ''], c: [600, 400, 44, 'house'], d: [470, 530, 42, 'tree']
-      },
-      ring: ['west', 'nw', 'north', 'ne', 'east', 'se', 'south', 'sw'],
-      dikes: [['nw', 'north'], ['north', 'ne'], ['ne', 'east'], ['east', 'se'], ['se', 'south'], ['south', 'sw'],
-              ['a', 'b'], ['b', 'c'], ['c', 'd'], ['d', 'a']],
-      spots: [
-        { id: 'g-west', type: 'wall', link: ['west', 'sw'], name: 'west channel' },
-        { id: 'g-mid', type: 'wall', link: ['west', 'a'], name: 'middle channel' },
-        { id: 'g-north', type: 'wall', link: ['north', 'b'], name: 'north channel' },
-        { id: 'g-east', type: 'wall', link: ['c', 'east'], name: 'east channel' },
-        { id: 'g-south', type: 'wall', link: ['d', 'south'], name: 'south channel' },
-        { id: 'k-west', type: 'sluice', link: ['a', 'b'], name: 'upper pond dike' },
-        { id: 'k-east', type: 'sluice', link: ['c', 'd'], name: 'lower pond dike' }
-      ],
-      things: [
-        { id: 'bay', type: 'boat', x: 668, y: 262 }, { id: 'pond', type: 'boat', x: 474, y: 412 },
-        { id: 'garden', type: 'garden', x: 655, y: 556 }
-      ]
-    },
-    small: {
-      w: 440, h: 320,
-      nodes: {
-        a: [48, 170, 46, 'tree'], b: [125, 45, 48, 'house'], c: [280, 36, 40, 'tree'], d: [400, 110, 48, 'light'],
-        e: [392, 262, 44, 'tree'], f: [262, 290, 38, ''], m: [238, 168, 38, 'house']
-      },
-      ring: ['a', 'b', 'c', 'd', 'e', 'f'],
-      dikes: [['a', 'b'], ['b', 'c'], ['c', 'd'], ['d', 'e'], ['e', 'f'], ['b', 'm'], ['m', 'd']],
-      spots: [
-        { id: 'wall', type: 'wall', link: ['m', 'f'] }, { id: 'sluice', type: 'sluice', link: ['b', 'm'] }
-      ],
-      things: [{ id: 'boat', type: 'boat', x: 262, y: 106 }, { id: 'garden', type: 'garden', x: 318, y: 212 }]
-    },
-    pair: {
-      w: 640, h: 180,
-      nodes: { mira: [150, 92, 84, 'houses'], jules: [490, 92, 84, 'light'] },
-      ring: [], dikes: [['mira', 'jules']], spots: [], things: []
-    }
-  };
-
-  const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
-  const noise = (x, y) => {
-    const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j;
-    const f = u * u * (3 - 2 * u), g = v * v * (3 - 2 * v);
-    return (hash(i, j) * (1 - f) + hash(i + 1, j) * f) * (1 - g) + (hash(i, j + 1) * (1 - f) + hash(i + 1, j + 1) * f) * g;
-  };
-
-  function blob(x, y, r, seed) {
-    const p = new Path2D(), n = 14, pts = [];
-    for (let i = 0; i < n; i++) {
-      const a = i / n * Math.PI * 2;
-      const k = r * (1 + .09 * Math.sin(2 * a + seed) + .07 * Math.sin(3 * a + seed * 2.3) + .03 * Math.sin(5 * a + seed * 4.1));
-      pts.push([x + Math.cos(a) * k, y + Math.sin(a) * k * .94]);
-    }
-    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    p.moveTo(...mid(pts[n - 1], pts[0]));
-    pts.forEach((q, i) => p.quadraticCurveTo(...q, ...mid(q, pts[(i + 1) % n])));
-    p.closePath();
-    return p;
-  }
-
-  const sheet = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.max(1, w), height: Math.max(1, h) });
-
-  class TideMap {
-    constructor(canvas, data) {
-      Object.assign(this, data);
-      this.canvas = canvas;
-      this.built = new Set();
-      this.level = 0;
-      this.W = this.w + PAD * 2; this.H = this.h + PAD * 2;
-      this.cols = Math.ceil(this.W / STEP); this.rows = Math.ceil(this.H / STEP);
-      this.cx = 0; this.cy = 0;
-      for (const id of this.ring) { this.cx += this.nodes[id][0] / this.ring.length; this.cy += this.nodes[id][1] / this.ring.length; }
-      this.islands = Object.values(this.nodes).map(([x, y, r, prop], i) => ({ x, y, r, prop, path: blob(x, y, r, i * 1.7 + r), moss: blob(x - r * .05, y - r * .08, r * .68, i * 2.9 + 1) }));
-      this.seabed = new Path2D();
-      this.ring.forEach((id, i) => {
-        const [x, y] = this.nodes[id], next = this.ring[(i + 1) % this.ring.length];
-        if (!i) this.seabed.moveTo(x, y);
-        this.seabed.quadraticCurveTo(...this.bend(id, next), ...this.nodes[next].slice(0, 2));
-      });
-      for (const s of this.spots) {
-        const at = this.along(s.link, this.midway(s.link));
-        Object.assign(s, at);
-      }
-      this.survey();
-    }
-    isRing(a, b) {
-      const n = this.ring.length, i = this.ring.indexOf(a), j = this.ring.indexOf(b);
-      return i >= 0 && j >= 0 && ((i + 1) % n === j || (j + 1) % n === i);
-    }
-    bend(a, b) {                                   // links bow a little, outward on the ring
-      const [x1, y1] = this.nodes[a], [x2, y2] = this.nodes[b];
-      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-      if (!this.ring.length) return [mx, my + 26];
-      const dx = mx - this.cx, dy = my - this.cy, l = Math.hypot(dx, dy) || 1, k = this.isRing(a, b) ? 26 : 12;
-      return [mx + dx / l * k, my + dy / l * k];
-    }
-    link([a, b]) {
-      const p = new Path2D();
-      p.moveTo(...this.nodes[a].slice(0, 2));
-      p.quadraticCurveTo(...this.bend(a, b), ...this.nodes[b].slice(0, 2));
-      return p;
-    }
-    midway([a, b]) {                               // middle of the part between the two shores
-      const p = this.nodes[a], q = this.nodes[b], l = Math.hypot(p[0] - q[0], p[1] - q[1]);
-      return (p[2] / l + 1 - q[2] / l) / 2;
-    }
-    along([a, b], t) {
-      const p = this.nodes[a], q = this.nodes[b], c = this.bend(a, b), u = 1 - t;
-      return {
-        x: u * u * p[0] + 2 * u * t * c[0] + t * t * q[0], y: u * u * p[1] + 2 * u * t * c[1] + t * t * q[1],
-        angle: Math.atan2(2 * u * (c[1] - p[1]) + 2 * t * (q[1] - c[1]), 2 * u * (c[0] - p[0]) + 2 * t * (q[0] - c[0]))
-      };
-    }
-    cut(g, s, wide, long) {                        // the opening a sluice makes in its dike
-      g.save(); g.translate(s.x, s.y); g.rotate(s.angle); g.fillRect(-wide / 2, -long / 2, wide, long); g.restore();
-    }
-
-    /* Work out when the water reaches every cell, given what stands on the map now. */
-    survey() {
-      const { cols, rows } = this, size = cols * rows;
-      const g = sheet(cols, rows).getContext('2d', { willReadFrequently: true });
-      const place = () => g.setTransform(1 / STEP, 0, 0, 1 / STEP, PAD / STEP, PAD / STEP);
-      const read = () => { const d = g.getImageData(0, 0, cols, rows).data, m = new Uint8Array(size); for (let i = 0; i < size; i++) m[i] = d[i * 4 + 3] > 110; return m; };
-      place(); g.fill(this.seabed);
-      const bed = read();
-      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cols, rows); place();
-      g.lineWidth = 26;
-      this.dikes.forEach(l => g.stroke(this.link(l)));
-      g.globalCompositeOperation = 'destination-out';
-      this.spots.forEach(s => { if (s.type === 'sluice' && this.built.has(s.id)) this.cut(g, s, 34, 60); });
-      g.globalCompositeOperation = 'source-over';
-      this.spots.forEach(s => { if (s.type === 'wall' && this.built.has(s.id)) g.stroke(this.link(s.link)); });
-      this.islands.forEach(i => g.fill(i.path));
-      const land = read();
-
-      const when = new Float32Array(size).fill(Infinity), queue = [];
-      const push = (i, t) => { when[i] = t; (queue[t] ||= []).push(i); };
-      for (let i = 0; i < size; i++) if (!land[i] && !bed[i]) push(i, 0);
-      let last = 0;
-      for (let t = 0; t < queue.length; t++) {
-        const cells = queue[t];
-        if (!cells) continue;
-        for (const i of cells) {
-          if (when[i] !== t) continue;
-          last = t;
-          const x = i % cols, y = (i - x) / cols, drag = 6 + 9 * noise(x / 13, y / 13);
-          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-            const nx = x + dx, ny = y + dy, j = ny * cols + nx;
-            if ((!dx && !dy) || nx < 0 || ny < 0 || nx >= cols || ny >= rows || land[j] || !bed[j]) continue;
-            const nt = t + Math.round(drag * (dx && dy ? 1.414 : 1));
-            if (nt < when[j]) push(j, nt);
-          }
-        }
-        queue[t] = null;
-      }
-      this.reach = when.slice();                  // exact, for judging the result
-      // Run the water a little way under the shoreline so no gap shows along the drawn edge.
-      let field = when;
-      for (let pass = 0; pass < 3; pass++) {
-        const next = field.slice();
-        for (let i = cols; i < size - cols; i++) if (field[i] === Infinity) next[i] = Math.min(field[i - 1], field[i + 1], field[i - cols], field[i + cols]);
-        field = next;
-      }
-      const soft = field.slice();
-      for (let i = cols + 1; i < size - cols - 1; i++) {
-        if (!bed[i] || field[i] === Infinity) continue;
-        let sum = 0, n = 0;
-        for (const j of [i - cols - 1, i - cols, i - cols + 1, i - 1, i, i + 1, i + cols - 1, i + cols, i + cols + 1]) if (field[j] < Infinity) { sum += field[j]; n++; }
-        soft[i] = sum / n;
-      }
-      this.when = soft;
-      this.last = last + 40;
-      this.lines = [];
-      for (let t = 200; t < last; t += 200) this.lines.push([t, this.contour(t)]);
-      this.stale = true;
-    }
-    wet(x, y, level = this.level) {
-      return this.reach[Math.round((y + PAD) / STEP) * this.cols + Math.round((x + PAD) / STEP)] <= level;
-    }
-    contour(t) {                                   // the waterline at time t
-      const { cols, rows, when } = this, p = new Path2D();
-      const X = i => i * STEP - PAD, k = (a, b) => (t - a) / (b - a);
-      for (let y = 0; y < rows - 1; y++) for (let x = 0; x < cols - 1; x++) {
-        const i = y * cols + x, a = when[i], b = when[i + 1], c = when[i + cols + 1], d = when[i + cols];
-        const code = (a < t) | (b < t) << 1 | (c < t) << 2 | (d < t) << 3;
-        if (code === 0 || code === 15 || a + b + c + d === Infinity) continue;
-        const e = [];
-        if ((a < t) !== (b < t)) e.push([X(x + k(a, b)), X(y)]);
-        if ((b < t) !== (c < t)) e.push([X(x + 1), X(y + k(b, c))]);
-        if ((d < t) !== (c < t)) e.push([X(x + k(d, c)), X(y + 1)]);
-        if ((a < t) !== (d < t)) e.push([X(x), X(y + k(a, d))]);
-        for (let n = 0; n + 1 < e.length; n += 2) { p.moveTo(...e[n]); p.lineTo(...e[n + 1]); }
-      }
-      return p;
-    }
-
-    colors() {
-      const c = this.c = {};
-      for (const n of ['sea', 'shelf-1', 'shelf-2', 'shallow', 'flat', 'flat-deep', 'lichen', 'lichen-deep', 'weed', 'plum', 'gate', 'stone', 'on-sea']) c[n] = css('--' + n);
-      const probe = sheet(1, 1).getContext('2d', { willReadFrequently: true });
-      probe.fillStyle = c.shallow; probe.fillRect(0, 0, 1, 1);
-      this.water = probe.getImageData(0, 0, 1, 1).data;
-      this.stale = true;
-    }
-    fit() {
-      const box = this.canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-      const w = Math.round(box.width * dpr), h = Math.round(box.height * dpr);
-      if (!w || (this.canvas.width === w && this.canvas.height === h && this.under)) return;
-      this.canvas.width = w; this.canvas.height = h;
-      this.stale = true;
-    }
-    view(g) { const k = this.canvas.width / this.W; g.setTransform(k, 0, 0, k, PAD * k, PAD * k); g.lineCap = g.lineJoin = 'round'; }
-
-    prepare() {                                    // seabed below the water, land above it
-      const { width, height } = this.canvas, c = this.c;
-      const under = this.under = sheet(width, height), over = this.over = sheet(width, height);
-      let g = under.getContext('2d');
-      this.view(g);
-      for (const [color, wide] of [['shelf-1', 76], ['shelf-2', 38]]) {
-        g.strokeStyle = g.fillStyle = c[color];
-        g.lineWidth = wide; g.stroke(this.seabed); g.fill(this.seabed);
-        this.islands.forEach(i => { g.stroke(i.path); g.fill(i.path); });
-        g.lineWidth = wide + 26; this.dikes.forEach(l => g.stroke(this.link(l)));
-      }
-      g.fillStyle = c.flat; g.fill(this.seabed);
-      g.save(); g.clip(this.seabed); g.strokeStyle = c['flat-deep']; g.lineWidth = 3;   // ripple marks in the sand
-      if (this.ring.length) for (let y = 12; y < this.h; y += 26) for (let x = (y * 7) % 60; x < this.w; x += 74) {
-        if (noise(x / 60, y / 60) < .46) continue;
-        g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 9, y - 7, x + 18, y); g.quadraticCurveTo(x + 27, y + 7, x + 36, y); g.stroke();
-      }
-      g.restore();
-
-      g = over.getContext('2d');
-      this.view(g);
-      const strip = (path, color, wide, dy = 0, dash = []) => { g.save(); g.translate(0, dy); g.setLineDash(dash); g.lineCap = dash.length ? 'butt' : 'round'; g.strokeStyle = color; g.lineWidth = wide; g.stroke(path); g.restore(); };
-      this.dikes.forEach(l => strip(this.link(l), c['lichen-deep'], 24, 8));
-      this.dikes.forEach(l => strip(this.link(l), c.lichen, 24));
-      g.globalCompositeOperation = 'destination-out';
-      this.spots.forEach(s => { if (s.type === 'sluice' && this.built.has(s.id)) this.cut(g, s, 36, 70); });
-      g.globalCompositeOperation = 'source-over';
-      this.spots.forEach(s => {
-        if (!this.built.has(s.id)) return;
-        if (s.type === 'wall') {
-          const p = this.link(s.link);
-          strip(p, c.plum, 30, 9); strip(p, c.plum, 30); strip(p, c.gate, 24, 0, [17, 5]); strip(p, c.stone, 24, 0, [5, 39]);
-        } else for (const side of [-1, 1]) {
-          const x = s.x + Math.cos(s.angle) * 23 * side, y = s.y + Math.sin(s.angle) * 23 * side;
-          g.fillStyle = c.plum; g.fillRect(x - 10, y - 20, 20, 46);
-          g.fillStyle = c.gate; g.fillRect(x - 10, y - 26, 20, 42);
-          g.fillStyle = c.stone; g.fillRect(x - 10, y - 26, 20, 9);
-        }
-      });
-      this.islands.forEach(i => { g.save(); g.translate(0, 11); g.fillStyle = c['lichen-deep']; g.fill(i.path); g.restore(); });
-      this.islands.forEach(i => { g.fillStyle = c.lichen; g.fill(i.path); });
-      this.islands.forEach(i => { if (i.prop) { g.fillStyle = c.weed; g.fill(i.moss); } this.furnish(g, i); });
-      this.film = sheet(this.cols, this.rows);
-      this.pixels = this.film.getContext('2d').createImageData(this.cols, this.rows);
-      this.stale = false;
-    }
-    furnish(g, { x, y, r, prop }) {
-      const c = this.c;
-      const house = (x, y, s) => {
-        g.fillStyle = c.stone; g.fillRect(x - 13 * s, y - 14 * s, 26 * s, 20 * s);
-        g.fillStyle = c.plum; g.beginPath(); g.moveTo(x - 18 * s, y - 13 * s); g.lineTo(x, y - 31 * s); g.lineTo(x + 18 * s, y - 13 * s); g.closePath(); g.fill();
-        g.fillRect(x - 4 * s, y - 6 * s, 8 * s, 12 * s);
-      };
-      const tree = (x, y, s) => {
-        g.fillStyle = c.plum; g.fillRect(x - 2.5 * s, y - 10 * s, 5 * s, 16 * s);
-        g.fillStyle = c.sea; g.beginPath(); g.ellipse(x, y - 20 * s, 12 * s, 16 * s, 0, 0, 7); g.fill();
-      };
-      const k = r / 70;
-      if (prop === 'house') house(x, y + 5, Math.max(.9, k));
-      if (prop === 'houses') { house(x - 24 * k, y - 2, k * .95); tree(x + 34 * k, y - 6, k * .9); house(x + 12 * k, y + 22 * k, k * 1.1); }
-      if (prop === 'tree') tree(x, y + 8, Math.max(.8, k));
-      if (prop === 'trees') { tree(x - 22 * k, y + 4, k); tree(x + 20 * k, y - 2, k * .85); tree(x + 2, y + 24 * k, k * 1.1); }
-      if (prop === 'light') {
-        const s = k * 1.15;
-        g.save(); g.translate(x, y + 16 * k); g.scale(s, s);
-        g.beginPath(); g.moveTo(-14, 6); g.lineTo(-9, -52); g.lineTo(9, -52); g.lineTo(14, 6); g.closePath();
-        g.fillStyle = c.stone; g.fill(); g.save(); g.clip(); g.fillStyle = c.plum; g.fillRect(-20, -38, 40, 13); g.fillRect(-20, -12, 40, 13); g.restore();
-        g.fillStyle = c.plum; g.fillRect(-13, -55, 26, 5); g.fillStyle = c.lichen; g.fillRect(-7, -67, 14, 12);
-        g.fillStyle = c.plum; g.beginPath(); g.moveTo(-10, -66); g.lineTo(0, -78); g.lineTo(10, -66); g.closePath(); g.fill();
-        g.restore();
-      }
-    }
-    thing(g, t) {
-      const c = this.c, small = this.w < 600 ? .8 : 1, at = this.reach[Math.round((t.y + PAD) / STEP) * this.cols + Math.round((t.x + PAD) / STEP)];
-      const f = Math.max(0, Math.min(1, (this.level - at) / 160)) || 0;
-      g.save(); g.translate(t.x, t.y); g.scale(small, small);
-      if (t.type === 'boat') {
-        g.rotate((1 - f) * .3);
-        if (f) { g.globalAlpha = f; g.strokeStyle = c['on-sea']; g.lineWidth = 4; g.beginPath(); g.moveTo(-46, 22); g.quadraticCurveTo(0, 34, 46, 22); g.stroke(); g.globalAlpha = 1; }
-        g.fillStyle = c.plum; g.beginPath(); g.moveTo(-36, 0); g.lineTo(36, 0); g.quadraticCurveTo(30, 22, 16, 22); g.lineTo(-18, 22); g.quadraticCurveTo(-32, 20, -36, 0); g.fill();
-        g.fillRect(-3, -52, 5, 54);
-        g.fillStyle = c.stone; g.beginPath(); g.moveTo(6, -50); g.quadraticCurveTo(36, -30, 32, -6); g.lineTo(6, -6); g.closePath(); g.fill();
-        g.beginPath(); g.moveTo(-7, -42); g.lineTo(-7, -6); g.lineTo(-28, -6); g.closePath(); g.fill();
-      } else {
-        g.globalAlpha = 1 - f * .72;
-        g.fillStyle = c.plum; g.beginPath(); g.roundRect(-54, -36, 108, 72, 14); g.fill();
-        for (let row = 0; row < 3; row++) for (let n = 0; n < 5; n++) {
-          const x = -38 + n * 19, y = -14 + row * 21;
-          g.fillStyle = f > .5 ? c.shallow : c.weed; g.beginPath(); g.ellipse(x - 4, y - 5, 4, 8, -.6, 0, 7); g.ellipse(x + 4, y - 5, 4, 8, .6, 0, 7); g.fill();
-          g.fillStyle = c.lichen; g.beginPath(); g.arc(x, y, 3.5, 0, 7); g.fill();
-        }
-      }
-      g.restore();
-    }
-
-    draw() {
-      if (!this.canvas.width) return;
-      if (!this.c) this.colors();
-      if (this.stale || !this.under) this.prepare();
-      const g = this.canvas.getContext('2d'), { level, when } = this, c = this.c;
-      g.setTransform(1, 0, 0, 1, 0, 0);
-      g.clearRect(0, 0, this.canvas.width, this.canvas.height);
-      g.drawImage(this.under, 0, 0);
-      if (level > 0) {
-        const d = this.pixels.data, [r, gr, b] = this.water;
-        for (let i = 0, n = when.length; i < n; i++) {
-          const w = when[i], o = i * 4;
-          d[o] = r; d[o + 1] = gr; d[o + 2] = b;
-          d[o + 3] = w === 0 ? 255 : w < level ? Math.min(255, (level - w) * 14) : 0;
-        }
-        this.film.getContext('2d').putImageData(this.pixels, 0, 0);
-        this.view(g);
-        g.save(); g.clip(this.seabed);
-        g.imageSmoothingQuality = 'high';
-        g.drawImage(this.film, -PAD - STEP / 2, -PAD - STEP / 2, this.cols * STEP, this.rows * STEP);
-        g.strokeStyle = c['on-sea']; g.globalAlpha = .34; g.lineWidth = 2;
-        for (const [t, path] of this.lines) if (t < level) g.stroke(path);
-        if (level < this.last) { g.globalAlpha = .95; g.lineWidth = 6; g.stroke(this.contour(level)); }
-        g.restore();
-      }
-      this.view(g);
-      this.things.filter(t => t.type === 'garden').forEach(t => this.thing(g, t));
-      g.setTransform(1, 0, 0, 1, 0, 0);
-      g.drawImage(this.over, 0, 0);
-      this.view(g);
-      this.things.filter(t => t.type === 'boat').forEach(t => this.thing(g, t));
-    }
-    move(to, ms, done) {
-      cancelAnimationFrame(this.frame);
-      const from = this.level, start = performance.now();
-      if (calm.matches || !ms) { this.level = to; this.draw(); done && done(); return; }
-      const tick = now => {
-        const p = Math.max(0, Math.min(1, (now - start) / ms));
-        this.level = from + (to - from) * (to > from ? p : 1 - Math.pow(1 - p, 3));
-        this.draw();
-        if (p < 1) this.frame = requestAnimationFrame(tick); else done && done();
-      };
-      this.frame = requestAnimationFrame(tick);
-    }
-  }
-
-  /* The still pictures further down the page */
-  const all = [];
-  document.querySelectorAll('canvas[data-map]').forEach(canvas => {
-    const map = new TideMap(canvas, structuredClone(MAPS[canvas.dataset.map]));
-    if (canvas.dataset.build) { canvas.dataset.build.split(' ').forEach(id => map.built.add(id)); map.survey(); }
-    if (canvas.dataset.tide) map.level = map.last;
-    all.push(map);
-  });
-
-  /* The playable map */
-  const $ = id => document.getElementById(id);
-  const board = $('board'), run = $('run'), status = $('status');
-  const map = new TideMap(board.querySelector('canvas'), MAPS.main);
-  all.push(map);
-  const STOCK = { wall: 2, sluice: 1 };
-  const GOAL = status.textContent;
-  let state = 'out';                               // out, running, in
-  const say = text => { status.textContent = text; };
-  const left = type => STOCK[type] - map.spots.filter(s => s.type === type && map.built.has(s.id)).length;
-
-  function refresh() {
-    const w = left('wall'), s = left('sluice');
-    $('n-wall').textContent = `${w} ${w === 1 ? 'seawall' : 'seawalls'} left`;
-    $('n-sluice').textContent = `${s} ${s === 1 ? 'sluice' : 'sluices'} left`;
-    map.spots.forEach(p => p.button.setAttribute('aria-pressed', map.built.has(p.id)));
-    run.textContent = { out: 'Let the tide run', running: 'Skip to high tide', in: 'Send the tide out' }[state];
-    board.className = `board ${state === 'out' ? 'tide-out' : 'tide-in'}`;
-  }
-  function verdict() {
-    const at = Object.fromEntries(map.things.map(t => [t.id, map.wet(t.x, t.y, map.last)]));
-    if (at.garden) {
-      const open = map.spots.filter(s => ['g-south', 'g-east'].includes(s.id) && !map.built.has(s.id));
-      const first = open.sort((a, b) => map.reach[cell(a)] - map.reach[cell(b)])[0];
-      return first ? `The garden is under water. The tide came in through the ${first.name}.` : 'The garden is under water. The tide came in through the sluice.';
-    }
-    if (!at.bay) return 'The garden is dry, but the boat in the bay is still on the sand.';
-    if (!at.pond) return 'The garden is dry, but the boat in the middle pond is still on the sand.';
-    return 'Both boats float and the garden stayed dry. You solved it.';
-  }
-  const cell = s => Math.round((s.y + PAD) / STEP) * map.cols + Math.round((s.x + PAD) / STEP);
-  function high() { state = 'in'; say(verdict()); refresh(); }
-  function flood() {
-    state = 'running'; say('The tide is coming in.'); refresh();
-    map.move(map.last, map.last * 1.5, high);
-  }
-  function ebb(ms) { state = 'out'; refresh(); map.move(0, ms); }
-
-  map.spots.forEach(s => {
-    const b = s.button = document.createElement('button');
-    b.type = 'button'; b.className = 'spot';
-    b.setAttribute('aria-label', `${s.type === 'wall' ? 'Seawall' : 'Sluice'}, ${s.name}`);
-    b.style.left = (s.x + PAD) / map.W * 100 + '%';
-    b.style.top = (s.y + PAD) / map.H * 100 + '%';
-    b.innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-${s.type}"/></svg>`;
-    b.addEventListener('click', () => {
-      const has = map.built.has(s.id);
-      if (!has && !left(s.type)) {
-        say(s.type === 'wall' ? 'Both seawalls are in use. Tap one to take it back.' : 'Your sluice is in use. Tap it to take it back.');
-        return;
-      }
-      has ? map.built.delete(s.id) : map.built.add(s.id);
-      const share = map.level / map.last;
-      map.survey();
-      map.level = share * map.last;
-      if (state !== 'out' || map.level) ebb(500); else { map.draw(); refresh(); }
-      say(has ? `${s.type === 'wall' ? 'Seawall' : 'Sluice'} taken back.` : s.type === 'wall' ? `Seawall built across the ${s.name}.` : `Sluice opened in the ${s.name}.`);
-    });
-    board.append(b);
-  });
-
-  run.addEventListener('click', () => {
-    if (state === 'out') flood();
-    else if (state === 'running') map.move(map.last, 0, high);
-    else { say(GOAL); ebb(900); }
-  });
-  $('clear').addEventListener('click', () => { map.built.clear(); map.survey(); say(GOAL); map.level = Math.min(map.level, map.last); ebb(500); });
-
-  /* Months until release, from the visitor's own date */
-  const now = new Date(), months = (2027 - now.getFullYear()) * 12 + 2 - now.getMonth();
-  if (months >= 0 && months < 13) $('until').textContent = months === 0 ? 'this month' : months === 1 ? 'next month' : `${months} months from now`;
-
-  const sizes = new ResizeObserver(() => all.forEach(m => { m.fit(); if (m.stale) m.draw(); }));
-  all.forEach(m => { m.fit(); m.draw(); sizes.observe(m.canvas); });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => all.forEach(m => { m.colors(); m.draw(); }));
-
-  refresh();
-  if (!calm.matches && scrollY < 200) { map.level = map.last; map.draw(); map.move(0, 2400); }
-})();
-</script>
+<footer>
+  <p>Example page. Tidewright and its makers are invented, so the Steam link only opens a search. The map on this page is not one of the 60 levels.</p>
+</footer>
 </body>
 </html>

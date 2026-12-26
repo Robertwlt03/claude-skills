@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Fields Honey: raw honey from 38 travelling hives</title>
+<meta name="description" content="Raw honey from Nora Lindqvist's 38 hives near Ledbury, Herefordshire. Four places, four honeys, sent in the UK every Thursday.">
+<meta name="theme-color" content="#3a0f45">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233a0f45'/%3E%3Cg fill='%23ffb60a'%3E%3Ccircle cx='11' cy='11' r='4'/%3E%3Ccircle cx='21' cy='11' r='4'/%3E%3Ccircle cx='11' cy='21' r='4'/%3E%3Ccircle cx='21' cy='21' r='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=Familjen+Grotesk:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
+<script defer src="order.js"></script>
+<script defer src="motion.js"></script>
+</head>
+<body>
+<a class="skip" href="#order">Skip to the order form</a>
+
+<nav class="nav" aria-label="Page">
+  <a class="nav__wide" href="#year">The year</a>
+  <a class="nav__wide" href="#raw">How it is made</a>
+  <a href="#order">Order<span class="nav__count" data-count hidden></span></a>
+</nav>
+
+<main>
+<header class="hero">
+  <a class="brand" href="#top" id="top">Four Fields Honey</a>
+  <div class="hero__stage">
+    <picture class="hero__back">
+      <source media="(max-width: 799px), (max-aspect-ratio: 11/10)" srcset="img/hero-s.avif" width="1200" height="1102">
+      <img src="img/hero.avif" width="2200" height="1375" fetchpriority="high" alt="A honey bee, seen from very close, drinking from an orange marigold">
+    </picture>
+    <p class="hero__word">honey</p>
+    <picture class="hero__bee">
+      <source media="(max-width: 799px), (max-aspect-ratio: 11/10)" srcset="img/hero-bee-s.avif" width="1200" height="1102">
+      <img src="img/hero-bee.avif" width="2200" height="1375" alt="">
+    </picture>
+  </div>
+  <div class="hero__text">
+    <h1>Raw honey from 38 hives that follow the blossom</h1>
+    <p>Beekeeper Nora Lindqvist moves them to four places a year. Each one becomes its own honey, sent anywhere in the UK.</p>
+    <a class="button" href="#order" data-add="box">Order all four, £34</a>
+  </div>
+</header>
+
+<section class="hives" aria-labelledby="hives-title">
+  <h2 id="hives-title"><span class="hives__number">38</span> <span class="hives__line">hives, four places every year</span></h2>
+  <img class="hives__stack" src="img/hive.avif" width="900" height="1092" loading="lazy" alt="A white wooden beehive of four stacked boxes, taller than the picture">
+  <p>Nora has kept bees near Ledbury, Herefordshire, since 2011. The hives travel with the season: to an apple orchard in April, rapeseed in May, a lime avenue in June and the heather moor in August.</p>
+</section>
+
+<section class="year" id="year" aria-label="The year in four places">
+  <nav class="ruler" aria-label="Months">
+    <ol>
+      <li><a href="#april">April</a></li><li><a href="#may">May</a></li><li><a href="#june">June</a></li><li><span>July</span></li><li><a href="#august">August</a></li>
+    </ol>
+    <i class="ruler__dot" aria-hidden="true"></i>
+  </nav>
+  <div class="year__track">
+    <article class="field field--april" id="april">
+      <img class="field__photo" src="img/april.avif" width="2200" height="1238" loading="lazy" alt="Pink blossom on a branch, close up, with a green garden out of focus behind it">
+      <h2 class="field__word">april</h2>
+      <img class="field__bee" src="img/bee.avif" width="900" height="679" loading="lazy" alt="">
+      <div class="label"><h3>Orchard</h3><p>The hives start here, in the apple orchard.<br>340 g jar, £9</p><button class="button" type="button" data-add="orchard">Add a jar</button></div>
+    </article>
+    <article class="field field--may" id="may">
+      <img class="field__photo" src="img/may.avif" width="1900" height="1323" loading="lazy" alt="The yellow inside of a flower, so close that the petals fill the picture">
+      <h2 class="field__word">may</h2>
+      <img class="field__bee" src="img/bee.avif" width="900" height="679" loading="lazy" alt="">
+      <div class="label"><h3>May Field</h3><p>Second stop, the rapeseed.<br>340 g jar, £9</p><button class="button" type="button" data-add="may">Add a jar</button></div>
+    </article>
+    <article class="field field--june" id="june">
+      <img class="field__photo" src="img/june.avif" width="1900" height="1226" loading="lazy" alt="Sun coming through the leaves of a tall tree, seen from its shade">
+      <h2 class="field__word">june</h2>
+      <img class="field__bee" src="img/bee.avif" width="900" height="679" loading="lazy" alt="">
+      <div class="label"><h3>Lime Avenue</h3><p>Third stop, an avenue of lime trees.<br>340 g jar, £9</p><button class="button" type="button" data-add="lime">Add a jar</button></div>
+    </article>
+    <article class="field field--august" id="august">
+      <img class="field__photo" src="img/august.avif" width="2200" height="1375" loading="lazy" alt="A violet flower spike with fine white hairs against dark green">
+      <h2 class="field__word">august</h2>
+      <img class="field__bee" src="img/bee.avif" width="900" height="679" loading="lazy" alt="">
+      <div class="label"><h3>Heather</h3><p>Last stop, the heather moor.<br>340 g jar, £11</p><button class="button" type="button" data-add="heather">Add a jar</button></div>
+    </article>
+  </div>
+  <img class="year__bee" src="img/bee.avif" width="900" height="679" alt="">
+</section>
+
+<section class="raw" id="raw" aria-labelledby="raw-title">
+  <img src="img/comb-bee.avif" width="2200" height="1375" loading="lazy" alt="A bee standing on the rims of open honeycomb cells">
+  <div>
+    <h2 id="raw-title">Never heated above 35 degrees</h2>
+    <p>The honey stays raw. It is spun out of the comb and poured into the jars by hand.</p>
+  </div>
+</section>
+
+<section class="order" id="order" aria-labelledby="order-title">
+  <img class="order__jar" src="img/jar.avif" width="1300" height="1887" loading="lazy" alt="A glass jar with a last finger of honey at the bottom and a wooden honey dipper above it">
+  <div class="order__main">
+    <h2 id="order-title">When a honey is gone, it is gone until next year</h2>
+    <figure class="lids">
+      <svg viewBox="0 0 61 10" role="img" aria-label="610 dots, one for each jar of the last harvest">
+        <defs><pattern id="lid" width="1" height="1" patternUnits="userSpaceOnUse"><circle cx=".5" cy=".5" r=".36"/></pattern></defs>
+        <rect width="61" height="10" fill="url(#lid)"/><g data-yours></g>
+      </svg>
+      <figcaption>The last harvest was about 610 jars, one dot each. <span data-yours-text></span></figcaption>
+    </figure>
+
+    <form novalidate data-form>
+      <fieldset>
+        <legend>Choose your jars</legend>
+        <ul class="rows">
+          <li style="--dot:var(--april)"><label for="q-orchard"><b>Orchard</b> <span>April, apple orchard</span></label><span class="price">£9</span><span class="step"><input id="q-orchard" name="orchard" type="number" inputmode="numeric" min="0" max="12" value="0" aria-describedby="jars-error"></span></li>
+          <li style="--dot:var(--may)"><label for="q-may"><b>May Field</b> <span>May, rapeseed</span></label><span class="price">£9</span><span class="step"><input id="q-may" name="may" type="number" inputmode="numeric" min="0" max="12" value="0" aria-describedby="jars-error"></span></li>
+          <li style="--dot:var(--june)"><label for="q-lime"><b>Lime Avenue</b> <span>June, lime trees</span></label><span class="price">£9</span><span class="step"><input id="q-lime" name="lime" type="number" inputmode="numeric" min="0" max="12" value="0" aria-describedby="jars-error"></span></li>
+          <li style="--dot:var(--august)"><label for="q-heather"><b>Heather</b> <span>August, moor</span></label><span class="price">£11</span><span class="step"><input id="q-heather" name="heather" type="number" inputmode="numeric" min="0" max="12" value="0" aria-describedby="jars-error"></span></li>
+          <li class="rows__box"><label for="q-box"><b>Box with all four</b> <span>One jar of each</span></label><span class="price">£34</span><span class="step"><input id="q-box" name="box" type="number" inputmode="numeric" min="0" max="12" value="0" aria-describedby="jars-error"></span></li>
+        </ul>
+        <p class="error" id="jars-error" data-error="jars" hidden></p>
+      </fieldset>
+      <div class="sum" aria-live="polite">
+        <p data-delivery>Delivery costs £4.50 and is free from £40.</p>
+        <button class="swap" type="button" data-swap hidden>Take these four as a box and save £4</button>
+      </div>
+
+      <fieldset class="address">
+        <legend>Where should it go?</legend>
+        <p><label for="name">Name</label><input id="name" name="name" autocomplete="name" aria-describedby="name-error"><span class="error" id="name-error" data-error="name" hidden></span></p>
+        <p><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error"><span class="error" id="email-error" data-error="email" hidden></span></p>
+        <p><label for="street">Street and town</label><input id="street" name="street" autocomplete="street-address" aria-describedby="street-error"><span class="error" id="street-error" data-error="street" hidden></span></p>
+        <p><label for="postcode">Postcode, UK only</label><input id="postcode" name="postcode" autocomplete="postal-code" aria-describedby="postcode-error"><span class="error" id="postcode-error" data-error="postcode" hidden></span></p>
+      </fieldset>
+      <button class="button button--big" type="submit" data-submit disabled>Place the order</button>
+      <noscript><p>The form needs JavaScript. You can also write to <a href="mailto:hello@fourfields.example">hello@fourfields.example</a>.</p></noscript>
+    </form>
+
+    <div class="done" data-done hidden>
+      <h3 tabindex="-1">Order placed, but only as a test</h3>
+      <p><strong>This is an example page. Nothing was sent, and nobody will charge you or post you honey.</strong></p>
+      <ul data-done-list></ul>
+      <button class="button" type="button" data-again>Change the order</button>
+    </div>
+  </div>
+</section>
+
+<section class="home" aria-labelledby="home-title">
+  <img class="home__photo" src="img/home.avif" width="2000" height="1333" loading="lazy" alt="Hundreds of bees around a piece of fresh, pale comb">
+  <h2 id="home-title">thursday</h2>
+  <img class="home__bee" src="img/bee.avif" width="900" height="679" loading="lazy" alt="">
+  <div class="home__text">
+    <p data-thursday>Orders leave on Thursdays.</p>
+    <a class="button" href="#order">Order honey</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div>
+    <p class="brand">Four Fields Honey</p>
+    <p>Nora Lindqvist, near Ledbury, Herefordshire<br><a href="mailto:hello@fourfields.example">hello@fourfields.example</a></p>
+    <p>Example page. Four Fields Honey is an invented business, and the photographs are stand-ins.</p>
+  </div>
+  <details>
+    <summary>Photographs and licences</summary>
+    <p>All via Wikimedia Commons. The pictures show other people's bees and flowers.</p>
+    <ul>
+      <li>Bee on a marigold. Adapted: cropped, bee cut out; a second, closer crop shifted towards yellow for May. <a href="https://commons.wikimedia.org/wiki/File:Macro_shot_of_a_honey_bee_on_a_flower_(32068102187).jpg">Photograph by Ivan Radic</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+      <li>Blossom and flying bee. Adapted: bee cut out and mirrored, removed from the background, blossom recoloured from orange to pink. <a href="https://commons.wikimedia.org/wiki/File:Colored_flowers_flying_harvesting_bee.jpg">Photograph by Raduvintila</a>, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
+      <li>Violet flower spike. Adapted: cropped, the bee removed. <a href="https://commons.wikimedia.org/wiki/File:Bee_Flying_Lavendar.jpg">Photograph by Guy Churchward</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+      <li>Beehive and tree leaves. Adapted: hive cut out, leaves cropped and brightened. <a href="https://commons.wikimedia.org/wiki/File:Lornado_Honey_Extraction_(29564719260).jpg">Photograph by US Embassy Canada</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+      <li>Bee on honeycomb. Adapted: cropped. <a href="https://commons.wikimedia.org/wiki/File:ComputerHotline_-_Apis_mellifera_(by)_(1).jpg">Photograph by Thomas Bresson</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+      <li>Bees around fresh comb. <a href="https://commons.wikimedia.org/wiki/File:Honey_Bees_on_Comb_1.jpg">Photograph by Alabama Extension</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
+      <li>Honey jar with dipper. Adapted: cropped. <a href="https://commons.wikimedia.org/wiki/File:Honey_dripper_load.jpg">Photograph by Matankic</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
+    </ul>
+  </details>
+</footer>
+</body>
+</html>
