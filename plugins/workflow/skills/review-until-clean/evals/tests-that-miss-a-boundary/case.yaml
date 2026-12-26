@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: tests-that-miss-a-boundary
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The code is right, but no test holds the limits in place. The review finds that, adds tests at
+  exactly 5000 cents and exactly 2000 grams, leaves the code as it is and commits nothing.

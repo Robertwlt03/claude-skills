@@ -60,6 +60,12 @@ on one.
 | Instead of writing | Use |
 |---|---|
 | filtering and mapping loops | `array_filter`, `array_map`, `array_column` |
+| a loop that looks for one match | `array_find`, `array_any`, `array_all` (8.4 or later) |
+| the first or last element by hand | `array_first`, `array_last` (8.5 or later) |
+| `strpos(...) !== false` | `str_contains`, `str_starts_with` (8.0 or later) |
+| `if` chains and `switch` that pick a value | `match` (8.0 or later) |
+| properties set in the constructor | promoted `readonly` properties (8.1 or later) |
+| a comparison that puts `10` before `9` | `strnatcmp`, or `sort` with `SORT_NATURAL` |
 | input checks by hand | `filter_var` with `FILTER_VALIDATE_EMAIL`, `FILTER_VALIDATE_INT` |
 | a constant list of states | an `enum` (PHP 8.1 or later) |
 | null checks in a chain | `?->` and `??` |

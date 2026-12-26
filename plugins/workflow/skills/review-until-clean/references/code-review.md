@@ -21,10 +21,13 @@ exposes or now calls into counts as new.
    - values: null, empty, zero, or a zero that a truthiness check mistakes for "missing";
    - names: a variable copied from the line above that should have changed with it;
    - async and shared state: a call not awaited, two runs racing on the same data, a file,
-     connection or lock opened and not closed on every path.
+     connection or lock opened and not closed on every path, a double click, a second tab or a
+     retry that does the work twice;
+   - branches: a case for a value the producing function never returns, or a value it returns that
+     no case handles. Read that function to know.
 3. **What was removed.** For every deleted or replaced line: which rule did it enforce (a check,
    an error path, a validation, a test)? Find where the new code enforces it again. If nowhere,
-   that is a finding.
+   that is a finding. If the base branch was merged in, check that both sides survived.
 4. **Callers and callees.** For every changed function, find its callers and check them against
    the new behavior: a new precondition, another return type or shape, a new exception, a changed
    order of side effects. Then look one step further out: docs, README, changelog, migrations or
@@ -38,6 +41,8 @@ exposes or now calls into counts as new.
    - optional access (`?.`, `.get()`, `?? default`) that quietly skips work which must happen;
    - a stub, mock or sample data used outside the tests when the real thing fails;
    - retries that run out without a word;
+   - a called service that reports failure by its return value (`false`, `null`, an empty list)
+     which the new code never looks at;
    - an error message that does not say what failed and what to do about it.
 6. **Security.** Follow `security.md` for every place where data from outside the code
    (requests, files, users, other services) reaches something that acts on it.
@@ -45,6 +50,7 @@ exposes or now calls into counts as new.
    - Does a test cover each new branch, including the error and the "nothing found" paths?
    - Is an expected value computed by the code under test instead of written down?
    - Does a test only check that a mock was called, not what the code produced?
+   - Does a test for a helper also prove that the caller uses it?
    - Would a test fail if a constant, a comparison or a return value were wrong? Change one in
      your head; if nothing would turn red, that behavior is untested.
 
@@ -79,7 +85,8 @@ What survives is confirmed; name what did not survive in the report, once, with 
 - what the formatter or linter reports anyway (that is step 1's job);
 - risks that need an input the code can never receive;
 - general advice: "consider more validation", "add logging", "think about caching";
-- pre-existing problems outside the change, unless the change makes them worse.
+- pre-existing problems outside the change (at most one line on the minor list), unless the change
+  makes them worse.
 
 ## Severity
 

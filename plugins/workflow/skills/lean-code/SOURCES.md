@@ -8,6 +8,7 @@ ideas come from, for anyone who wants to read further. All sources were read in 
 | [ponytail](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert, its writing mode (version 4.9.0) | MIT | The ladder from "needed at all?" to the smallest code, understanding before shortening, the root cause in the shared function, the list of what never to cut, the one small check, the comment that marks a deliberate shortcut, code first and three lines after |
 | [Karpathy guidelines](https://github.com/forrestchang/andrej-karpathy-skills) (andrej-karpathy-skills) | MIT | Changing only the lines the task needs, keeping the existing style, mentioning unrelated dead code instead of deleting it, removing what one's own change left unused, saying how success is checked before writing |
 | Robert's own coding rules (his global `CLAUDE.md`) | – | Reusing what exists, standard library and native features first, the shortest working diff, no speculative abstractions, no duplicated code |
+| [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent: systematic-debugging; [skills](https://github.com/mattpocock/skills) by Matt Pocock: diagnosing-bugs | MIT | For bugs whose cause is not visible: a command that fails first, a few testable causes, stopping after failed fixes |
 
 ## Deliberate differences
 

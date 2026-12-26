@@ -1,6 +1,6 @@
 ---
 name: build-plan
-description: Plans work before it is built and writes PLAN.md as small tasks, each with a self-contained brief a fresh session can carry out by reading only that brief and the files it names. It reads the project first, asks at most one round of up to three questions whose answers change what gets built, writes the rest down as assumptions, records each decision with its reason, orders the tasks, marks which can run side by side, gives each a check, and builds nothing itself. Use it whenever the user asks for a plan or wants something broken down or prepared for building in separate sessions, such as "plan the CSV export before we build it", "what's the plan for moving our app to a server?", "break this feature into tasks" or "write a PLAN.md for this", and before any task too large to build in one go, even when the user does not name the skill. Not for building the tasks, not for a quick fix that needs no plan, and not for reviewing finished code.
+description: Use when the user asks for a plan or wants work broken down before it is built, such as "plan the CSV export" or "break this feature into tasks", and before any task too large for one session. Reads the project, asks at most three questions, and writes PLAN.md as small tasks, each with a brief and a check a fresh session can work from. Not for a quick fix, for building the tasks or for reviewing finished code.
 ---
 
 # Build plan
@@ -44,11 +44,16 @@ done) is in the plan; nothing is left as "TBD".
 5. **Cut it into tasks.** A task is the smallest piece with its own check: one deliverable that
    can be tested or looked at on its own, small enough for one fresh session (as a guide, a few
    files and under an hour of work). Fold setup and configuration into the task that needs them.
+   Prefer a task that delivers one thin path a user can try, through every layer it needs, over one
+   task per layer, and put the riskiest assumption first. A change that touches every caller goes
+   in three stages: add the new form, move the callers over, remove the old form.
    Order the tasks by what they depend on. Two tasks may run side by side only when they touch
    different files and neither needs the other's result. Where the project has tests, a task's
    test comes first, in the same task.
 6. **Write PLAN.md** following `references/plan-template.md`, in the project's root unless the
    user or the project names another place, in the language of the project's documentation.
+   A PLAN.md with open tasks is updated when it is the same work; otherwise leave it alone, use
+   another file name and say so.
 7. **Check the plan** before you hand it over, and fix what fails:
    - Every part of the goal and "done" has a task; no task serves something nobody asked for.
    - Names and interfaces agree across tasks: what one task produces is what the next one uses.
@@ -74,7 +79,7 @@ Then one line on what the plan leaves out on purpose.
 first task that already wrote half the code.
 
 ✅ One message with two questions (export format: CSV or Excel, recommended CSV; dates in local
-time or UTC, recommended local time), then a PLAN.md of four tasks: the `--since` filter in
-`cli.py` with its test, the CSV writer in `export.py` with its test, the two wired together, and
-the README section. Tasks 1 and 2 can run side by side. Each brief names its files, the exact
+time or UTC, recommended local time), then a PLAN.md of three tasks: `export --csv` for all
+orders, from the command to the file, with its test; the `--since` filter on top of it; the README
+section. The first one can be tried on its own. Each brief names its files, the exact
 option names and the command that proves it, and the report says how to start task 1.

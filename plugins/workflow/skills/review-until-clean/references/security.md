@@ -20,6 +20,8 @@ it. A finding needs both ends: who controls the input, and what they get.
 - **Parsing.** Loading data formats that can create objects or run code (`pickle`, `unserialize`,
   YAML's unsafe loaders, XML with external entities) from anything outside.
 
+- **Logs.** A value from outside can hold a line break or be endless: encode it and limit its length.
+
 ## Who may do what
 
 - **Someone else's record.** For every id taken from a request: if user A sends user B's id, what
@@ -27,6 +29,9 @@ it. A finding needs both ends: who controls the input, and what they get.
 - **The sibling check.** When the change adds a handler, route or command next to existing ones,
   compare their guards: a login, role or ownership check the siblings have and the new one lacks
   is a finding.
+- **Guards and allowlists.** Read the code that consumes the input and list every name and value it
+  accepts. For login, tokens and uploads compare with the framework's own solution and the OWASP
+  cheat sheet.
 
 ## What must not leak
 
