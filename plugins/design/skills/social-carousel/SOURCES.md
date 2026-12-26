@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../../../../assets/sketches/head-sources.svg" alt="Double Sniff: the sources behind this skill." width="100%">
+</p>
+
 # Sources
 
 This skill is written in its own words; its template, scripts and limits are its own. Claude does

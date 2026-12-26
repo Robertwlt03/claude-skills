@@ -9,6 +9,10 @@ writes, to put its own result to the test, and to say plainly what it could not 
 
 ## Start in one minute
 
+<p align="center">
+  <img src="assets/sketches/start.svg" alt="Three steps: 1, add Double Sniff to Claude Code. 2, install one plugin. 3, ask in your own words, such as: check my change." width="100%">
+</p>
+
 In Claude Code, add Double Sniff and install the first plugin:
 
 ```text
@@ -20,6 +24,12 @@ In Claude Code, add Double Sniff and install the first plugin:
 ```
 
 Then change some code and ask: **"Check my change before I push it."**
+
+## Why two sniffs
+
+<p align="center">
+  <img src="assets/sketches/two-sniffs.svg" alt="Why two sniffs: Claude reads your code and rules before it writes, does only what you asked, then checks its own result. What it finds goes back into the work. At the end it tells you what is done, what needs you and what it could not check." width="100%">
+</p>
 
 ## What you get back
 
@@ -43,6 +53,10 @@ about the one point that was not its call:
 ## Pick your skills
 
 Install only the plugins you need. Claude picks the right skill by itself when your request fits.
+
+<p align="center">
+  <img src="assets/sketches/plugins.svg" alt="Which plugin do you need? Code: workflow. Tickets and pull requests with others: teamwork. Pages, charts, slides and videos: design. Texts: writing. Games: games." width="100%">
+</p>
 
 ### Code
 
@@ -135,16 +149,12 @@ For people who build games.
 
 ## Does it help?
 
-Measured on our own small tasks, with and without `lean-code`:
+<p align="center">
+  <img src="assets/sketches/measured.svg" alt="lean-code measured on our own small tasks. Hard tasks solved, Sonnet 5.6: 8 of 16 without the skill, 10 of 16 with it. How well the code reads, rated blind by another Claude: 7.5 of 10 without, 8.4 with it. Clear tasks, Opus 5.6: 12 of 12 either way." width="100%">
+</p>
 
-| | Without | With |
-|---|---|---|
-| Clear tasks solved (Opus 5.6) | 12 of 12 | 12 of 12 |
-| Hard tasks solved (Sonnet 5.6) | 8 of 16 | 10 of 16 |
-| How well the code reads, rated blind by another Claude, out of 10 | 7.5 | 8.4 |
-| Cost of a clear task | $0.21 | $0.22 |
-
-The code reads better, and clear tasks were solved either way. These are too few runs to prove more than that.
+Hard tasks ran on Sonnet 5.6, clear ones on Opus 5.6; another Claude rated the code without knowing which was which.
+A clear task cost $0.22 with the skill and $0.21 without. These are too few runs to prove more than that.
 A review with `review-until-clean` adds about 7 cents to a clear task.
 
 ## Use

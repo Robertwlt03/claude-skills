@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Robertwlt03/double-sniff-claude-skills/main/assets/header.svg" alt="Double Sniff. Claude skills that check their own work." width="100%">
+  <img src="https://raw.githubusercontent.com/Robertwlt03/double-sniff-claude-skills/main/assets/sketches/head-pull-request.svg" alt="Double Sniff pull request: what changes, why, and how you checked it." width="100%">
 </p>
 
 ## What changes

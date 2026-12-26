@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header.svg" alt="Double Sniff. Claude skills that check their own work." width="100%">
+  <img src="assets/sketches/head-rules.svg" alt="Double Sniff house rules: what every skill here keeps to." width="100%">
 </p>
 
 ## Toolchain
@@ -36,7 +36,13 @@
 - Marketplace: `.claude-plugin/marketplace.json`; plugin manifests: `plugins/<plugin>/.claude-plugin/`
 - Skills: `plugins/<plugin>/skills/<skill>/SKILL.md`, longer material in its `references/`, its
   sources in `SOURCES.md` (for people; Claude never loads it)
-- README graphics: `assets/`, drawn by hand; never regenerate them with a tool
+- Graphics: the logo and header in `assets/`, the pen drawings on paper in `assets/sketches/`; never
+  replace them with generated banners
+- A new drawing keeps the style: dotted paper `#FFFDF4`, ink `#16130F`, lime `#D8F24A` for the main
+  point, coral `#FF6B57` for one accent, lettering in Patrick Hand (SIL OFL) as outlines, one claim
+  per picture, and everything it says in the `alt` text too
+- Files Claude loads (`SKILL.md`, `references/`) stay free of pictures: they cost tokens and help
+  nobody there
 
 ## Before every commit
 

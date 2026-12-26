@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header.svg" alt="Double Sniff. Claude skills that check their own work." width="100%">
+  <img src="assets/sketches/head-changelog.svg" alt="Double Sniff changelog: every release, newest first." width="100%">
 </p>
 
 All notable changes to this project are listed here. The format follows
@@ -21,7 +21,8 @@ All notable changes to this project are listed here. The format follows
 
 ### Changed
 
-- The collection is called Double Sniff, with its own logo and a shorter README. The marketplace is
+- The collection is called Double Sniff, with its own logo, a shorter README and pen drawings on
+  paper that explain how to start, how the skills work and which plugin to pick. The marketplace is
   now `double-sniff`: remove the old one with `/plugin marketplace remove robertwlt03`, add
   `Robertwlt03/double-sniff-claude-skills`, and install your plugins again.
 - Every skill in `workflow`, `writing` and `design` has a description less than half as long that
