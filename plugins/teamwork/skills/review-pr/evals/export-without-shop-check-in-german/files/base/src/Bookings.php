@@ -1,0 +1,21 @@
+<?php
+declare(strict_types=1);
+
+final class Bookings
+{
+    /** @param array<int, array{shop: string, name: string, time: string}> $rows */
+    public function __construct(private readonly array $rows)
+    {
+    }
+
+    /** @return array{shop: string, name: string, time: string}|null */
+    public function show(int $id, string $shopId): ?array
+    {
+        $row = $this->rows[$id] ?? null;
+        if ($row === null || $row['shop'] !== $shopId) {
+            return null;
+        }
+
+        return $row;
+    }
+}

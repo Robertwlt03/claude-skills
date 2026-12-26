@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: description-waits-for-go-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A short description in the layout, honest about what was not tested, waiting for go.

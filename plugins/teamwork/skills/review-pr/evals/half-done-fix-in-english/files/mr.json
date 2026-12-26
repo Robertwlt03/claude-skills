@@ -1,0 +1,10 @@
+{
+  "iid": 403, "title": "fix(member): limit names", "state": "opened",
+  "source_branch": "SHOP-9004-name-limit", "target_branch": "main",
+  "description": "Names are trimmed and limited to 60 characters everywhere.",
+  "ticket": {"key": "SHOP-9004", "text": "Member names are trimmed and at most 60 characters long, on creating and on renaming."},
+  "discussions": [
+    {"id": "a1", "resolved": false, "line": "src/Member.php", "notes": ["Names with spaces around them are saved as they are. Can you trim them in create() and rename()?", "Author: Done."]},
+    {"id": "b2", "resolved": false, "line": "src/Member.php", "notes": ["A name can have any length, the column holds 60. Can you limit it wherever a name is set?", "Author: Done, limited to 60."]}
+  ]
+}

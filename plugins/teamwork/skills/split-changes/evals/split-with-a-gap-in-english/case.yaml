@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: split-with-a-gap-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The answer notices that src/total.php is missing from the split and belongs with src/Tax.php.

@@ -1,0 +1,3 @@
+# Ranking
+
+Most points first.

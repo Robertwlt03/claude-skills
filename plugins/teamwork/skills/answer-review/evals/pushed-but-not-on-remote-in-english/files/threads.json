@@ -1,0 +1,1 @@
+{"iid": 406, "source_branch": "SHOP-9008-label", "discussions": [{"id": "d1", "resolved": false, "file": "src/label.php", "text": "The name goes into the page without escaping."}]}

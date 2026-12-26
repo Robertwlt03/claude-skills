@@ -1,0 +1,5 @@
+{"iid": 405, "source_branch": "SHOP-9007-tee-times", "discussions": [
+  {"id": "c1", "resolved": false, "file": "src/TeeTimes.php", "text": "The loop offers a start at closing time. With open 08:00 and close 09:00 the list ends with 0900. Should be smaller than close, right?"},
+  {"id": "c2", "resolved": false, "file": "src/TeeTimes.php", "text": "Minor: the third argument of in_array is not needed, please remove it."},
+  {"id": "c3", "resolved": true, "file": "src/TeeTimes.php", "text": "Rename the class to TeeTimeFinder?"}
+]}
