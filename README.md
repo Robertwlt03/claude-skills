@@ -227,17 +227,8 @@ is always loaded; the full instructions load when a task fits.
 
 ## Contribute
 
-Ideas and fixes are welcome as issues or pull requests; the
-[contributing guide](https://github.com/Robertwlt03/.github/blob/main/CONTRIBUTING.md) explains how. Before a pull
-request, run the checks that CI runs:
-
-```bash
-pip install git+https://github.com/Robertwlt03/check-pipeline@v0.1.0
-```
-
-```bash
-check-pipeline
-```
+Ideas and fixes are welcome as issues or pull requests. [CONTRIBUTING.md](CONTRIBUTING.md) shows the way from an idea to
+a merged change, and [SECURITY.md](SECURITY.md) how to report a problem in private.
 
 ## License
 

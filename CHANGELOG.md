@@ -10,6 +10,7 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- A contributing guide, a security policy and a code of conduct of its own.
 - New plugin `teamwork` (0.1.0) with ten skills for working with others: `split-changes`,
   `ticket-batch`, `ship-pr`, `review-pr`, `answer-review`, `test-page`, `doc-screenshots`,
   `persona-jury`, `chat-housekeeping` and `learn-from-chat`. Each takes a team's own formats,
