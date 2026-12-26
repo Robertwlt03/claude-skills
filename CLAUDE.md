@@ -41,6 +41,8 @@
 - A new drawing keeps the style: dotted paper `#FFFDF4`, ink `#16130F`, lime `#D8F24A` for the main
   point, coral `#FF6B57` for one accent, lettering in Patrick Hand (SIL OFL) as outlines, one claim
   per picture, and everything it says in the `alt` text too
+- The dog is always the logo's: same face, eyes open, tongue out. The glint in its eyes has the
+  color of what is behind it
 - Files Claude loads (`SKILL.md`, `references/`) stay free of pictures: they cost tokens and help
   nobody there
 
