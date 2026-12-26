@@ -1,6 +1,6 @@
 ---
 name: social-carousel
-description: Makes swipeable carousels for Instagram, LinkedIn and similar platforms from a topic or a text, rendered as images and checked by eye. It settles the audience, the one takeaway and the one next step, writes a first slide that makes people swipe, one idea per later slide and a last slide with a single clear action, draws the slides in HTML and CSS at the platform's current size with large type, 4.5 to 1 contrast, safe margins and one layout, in the user's brand when there is one, renders a PNG per slide and a PDF for LinkedIn with headless Chrome, looks at every image and fixes what it sees, and writes a caption and alt text per slide. Every number, name and quote comes from the user's material, and nothing is posted. Use it whenever a carousel, swipe post, slide post or LinkedIn document post is wanted such as "turn this blog post into an Instagram carousel", even when the user does not name the skill. Not for slide decks for talks, single images, video or ad campaigns as a whole.
+description: Use when a topic or text should become swipeable slides for Instagram, LinkedIn or similar, such as "make a carousel from this article" or "turn this into swipeable slides". Settles audience and takeaway, writes a first slide that makes people swipe, one idea per slide and one next step, and renders images at the platform's size with caption and alt texts. Not for single posts, videos, ads or posting anything.
 ---
 
 # Social carousel
@@ -39,11 +39,11 @@ person who will post it under their own name: nothing on it they could not back 
    last slide, then the caption and an alt text per slide, all to `references/story.md` and the
    limits in `references/platforms.md`. Mark every fact the material does not back.
 3. **Set up the look**: size from `references/platforms.md`; brand tokens or the defaults; check
-   every text and background pair with `node scripts/contrast.mjs` and change the failing ones.
+   every text and background pair with `node "${CLAUDE_SKILL_DIR}/scripts/contrast.mjs"` and change the failing ones.
 4. **Build `slides.html`** from the template in `references/layout.md`, keeping its structure
    (ids `s1` … `sN`, one slide per page in print).
 5. **Render** into the hand-over folder:
-   `node scripts/render.mjs slides.html <width> <height> <folder>`, which writes `slide-01.png` …
+   `node "${CLAUDE_SKILL_DIR}/scripts/render.mjs" slides.html <width> <height> <folder>`, which writes `slide-01.png` …
    and `carousel.pdf` there. If the browser cannot run, make the PNGs and the PDF another way,
    as `references/layout.md` says; a carousel without images is not done.
 6. **Check by eye**: read every PNG and go through the check in `references/layout.md`; then the
@@ -67,5 +67,5 @@ from nowhere, "Follow, like, share and visit our site!" at the end, and no image
 ✅ Seven slides at 1080 × 1350: "Your new hire's first week, in 5 checks" as the hook, one check
 per slide in 44 px body on the brand's cream with its navy ink (12.6:1), the figure the post did
 not back left out and named in the report, "Save this for the next start date" as the only
-action, every PNG read and one clipped headline fixed, and a caption with five alt texts in
+action, every PNG read and one clipped headline fixed, and a caption with seven alt texts in
 `post.md`.

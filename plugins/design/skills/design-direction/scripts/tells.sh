@@ -26,4 +26,8 @@ check "transition: all" 'transition: *all'
 check "gradient text" 'background-clip: *text'
 check "generated words" 'elevate|seamless|unlock|empower|effortless|next-level|game-changer'
 check "generated phrases" 'crafted with care|your journey|where .{1,30} meets'
+check "Tailwind: capitals, monospace, gradient text, transition-all" \
+  '(^|[" :])(uppercase|font-mono|bg-clip-text|transition-all)([" ]|$)'
+check "Tailwind: hard offset shadow" 'shadow-\[[^]]*_0(px)?(_|\])'
+check "generated words, German" 'nahtlos|m[^ ]{1,2}helos|ganzheitlich|n[^ ]{1,2}chste level'
 [ "$hits" = 1 ] || echo "no hits"

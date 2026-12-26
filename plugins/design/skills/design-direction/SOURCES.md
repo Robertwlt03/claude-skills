@@ -18,3 +18,4 @@ December 2026.
 | Instagram posts on type (Shahed, Vicky Sharma, Hochburg Design) | – | The showcased faces; their licenses were looked up at each foundry or marketplace, and the paid or personal-only ones are mapped to free faces with the same character |
 | [Google Fonts](https://fonts.google.com) and [Fontshare](https://www.fontshare.com) | OFL, ITF Free Font License | Every listed family checked to exist through their APIs in November 2026 |
 | [GSAP licensing](https://gsap.com/licensing/) | – | GSAP free for everyone, including its plugins |
+| [Hallmark](https://github.com/Nutlope/hallmark) | MIT | A form without a backend never reports success; looking for generated details in Tailwind classes too |

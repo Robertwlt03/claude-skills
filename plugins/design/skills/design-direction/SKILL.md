@@ -1,6 +1,6 @@
 ---
 name: design-direction
-description: Use before building any new web page, landing page, website, app screen, dashboard or tool interface, in any language and however small, and when a look is to be replaced or something looks generic, templated or AI-made, such as "build a landing page for our gym", "kannst du mir eine landingpage bauen", "we need a page for our club where people can sign up", "design the dashboard our team uses" or "this looks like every AI site", even when the user does not name the skill. It sets the visual direction first, so the result looks made for its subject instead of generated. It decides what the surface is for, names the look its category always ships, drafts three directions from the audience's own world and commits to the strongest, writes it down as tokens and one signature move, builds it with full commitment and its own drawn assets, and has the result judged by a fresh reviewer before it reports. Not for polishing an interface that already has its look, and not for slide decks.
+description: Use before building any new landing page, sign-up page, web page, app screen or dashboard, however small, for a bakery, school or club too, and when something looks generic or AI-made, such as "build a landing page for our gym" or "this looks like every AI site". Drafts three directions from the audience's own world, commits to one, builds it with its own tokens and drawings, and has it reviewed fresh. Not for a local business's complete website, polishing an existing look or slides.
 ---
 
 # Design direction
@@ -29,8 +29,8 @@ first component exists, builds it without softening it, and lets a fresh pair of
 
 1. **Read what is true.** Tokens, components, brand files, DESIGN.md, neighboring screens, the
    stack, and the facts the user gave. Then read this skill's `references/world.md`,
-   `defaults.md`, `tokens.md`, `fonts.md`, `copy.md` and `build.md` now, before any decision;
-   `motion.md` when the page moves and `photos.md` when it shows places or products.
+   `defaults.md` and `tokens.md` now, before any decision. The other references are read at the
+   step that names them.
 2. **Name the mode** from the surface: **read** (understand), **operate** (get a task done),
    **persuade** (decide and act), **experience** (the work itself is the point). Persuade and
    experience get full commitment; read and operate show ambition as precision and restraint.
@@ -78,7 +78,10 @@ first component exists, builds it without softening it, and lets a fresh pair of
      what it does and in working form, are on the first screen. No slogan headline.
    - Every fact comes from the user; anything else is marked as an example.
    - Every form shows an error next to its field in words, a sending state, and a done state
-     named like the action ("Reserve a place", then "Place reserved").
+     named like the action ("Reserve a place", then "Place reserved"). A form that is not connected
+     yet never reports success: the done state shows only after a real answer from the server. Until
+     then the action leads to a phone number or mail address the user gave, and the report names
+     the missing connection.
    - None of these unless the user asked: capitals above headings, meta text joined by ` · `,
      "WORD — fragment" labels, `#111` as black, `#d97757`, hard shadows without blur,
      monospace outside code, gradient text, the same card around every block.

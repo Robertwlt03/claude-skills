@@ -15,6 +15,7 @@ All sources were read in December 2026.
 | [WCAG 2.2](https://www.w3.org/TR/WCAG22/), contrast ratio | W3C | 3:1 for graphical marks, 4.5:1 for text, used to pick the accent colors |
 | softaworks/agent-toolkit, [mermaid-diagrams](https://github.com/softaworks/agent-toolkit) skill | MIT | Read for comparison: one concept per diagram, splitting large ones, escaping special characters |
 | Cocoon-AI, [architecture-diagram-generator](https://github.com/Cocoon-AI/architecture-diagram-generator) | MIT | Read for comparison: shared marker arrowheads, dashed boundaries for groups |
+| [diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | Looking at the rendered picture and measuring overlaps |
 
 ## Deliberate differences
 

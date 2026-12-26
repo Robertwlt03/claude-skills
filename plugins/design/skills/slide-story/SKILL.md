@@ -1,6 +1,6 @@
 ---
 name: slide-story
-description: Builds a presentation that tells one story, as a self-contained HTML deck by default or in the format the user names (PowerPoint, Google Slides, Marp and others). It starts from the audience and the one thing they should do or know afterwards, writes the storyline first as slide titles that are full statements and carry the argument when read alone in order, gives each slide one message proved by evidence (a number, a chart, a picture, a quote) instead of a wall of bullets, uses charts and pictures only where they prove the title, writes speaker notes, keeps one accessible layout, checks that the deck fits the time slot, invents no data, and looks at every rendered slide before it reports. Use it whenever slides, a deck, a talk, a pitch or a presentation is to be made or reworked, such as "make slides from these notes", "turn this into a 10-minute talk" or "this deck is a wall of bullets, fix it", even when the user does not name the skill. Not for documents, posters or single charts and diagrams.
+description: Use when the user needs a presentation, such as "make slides for the board meeting" or "a talk about our project", as an HTML deck by default or as PowerPoint, Google Slides or Marp when named. Writes the story first as full-sentence titles, gives each slide one message with evidence, adds speaker notes, and checks every rendered slide. Also reworks a deck that is a wall of bullets. Not for documents, single graphics or layout fixes alone.
 ---
 
 # Slide story

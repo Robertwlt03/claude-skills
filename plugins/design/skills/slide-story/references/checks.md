@@ -6,10 +6,10 @@ seen. Fix what either finds and run both again.
 ## The script
 
 ```bash
-node scripts/deck-check.mjs deck.html --minutes 10
+node "<this skill's folder>/scripts/deck-check.mjs" deck.html --minutes 10
 ```
 
-Run it from the skill's folder or give the script's full path. It prints the titles in order, the
+It prints the titles in order, the
 words on screen and in the notes per slide, the placeholders, and the estimated speaking time,
 then one `PROBLEM` line per finding: no language, a slide without title or notes, a title that
 reads like a topic, more on-screen words than the limit (`--words 60` for a pre-read), a picture

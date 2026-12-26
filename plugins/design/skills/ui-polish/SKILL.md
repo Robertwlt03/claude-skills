@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: Polishes an existing user interface until it feels finished, without redesigning it. It looks at the rendered result at phone and desktop width, in light and dark, with keyboard and reduced motion, then checks it in a fixed order of impact (accessibility, interaction and states, layout, type and color, forms and feedback, navigation, motion, copy, performance), confirms each problem, fixes it at the narrowest level (a token before a component, a component before one instance), proves the fix in the same views, and reports a table of before, after and why. Copy follows the interface's language, so a German UI gets German conventions. Use it when the user asks to polish, finish, tidy or check a page, screen, component or artifact, such as "make this feel finished", "polish the settings page", "check the UI before I ship" or "why does this look off", even when they do not name the skill. Not for building a new interface from scratch, a redesign, or reviewing code for correctness.
+description: Use when an existing page, screen or component should be finished, tidied or checked, such as "make this feel finished", "why does this look off?" or "check the UI before I ship". Looks at the rendered result on phone and desktop, in light and dark and by keyboard, fixes confirmed problems from accessibility to motion without a new look, and reports before and after. Not for a test that only reports, new interfaces, redesigns or code correctness.
 ---
 
 # UI polish
@@ -37,7 +37,8 @@ smuggles in a new look; when the concept itself is wrong, say so in the report a
 2. **Look.** Render the target at 320, about 768 and 1280 pixels wide and on a phone in
    landscape, in light and dark if it has both, and once at 200% zoom. Then tab through it with
    the keyboard, turn on reduced motion, and try the states it can reach: empty, loading, error,
-   success, disabled, offline or slow, permission refused, very long text. Note what you see,
+   success, disabled, offline or slow, permission refused, and realistic extremes: a long real name, a one-letter
+   name, a word without a break point, a missing optional field, no item, exactly one, many. Note what you see,
    and what the browser console reports.
 3. **Check in order of impact.** Follow `references/checklist.md`. Give every confirmed finding a
    priority: **P0** blocks a task or loses data, **P1** fails a user group or WCAG AA, **P2**
@@ -78,4 +79,5 @@ every section, and the low-contrast hint text still unreadable.
 ✅ The same page and palette. The hint text moves from 3.1:1 to 5.2:1 through one token, the
 clickable `div` becomes a `button` with a visible focus ring, the error says "Enter an email
 address with an @", the dropdown opens in 180ms ease-out instead of 400ms ease-in, and the report
-lists these four rows plus "Checked: 375 and 1280 px, light and dark, keyboard, reduced motion".
+lists these four rows plus "Checked: 320, 768 and 1280 px, phone landscape, 200% zoom,
+light and dark, keyboard, reduced motion".

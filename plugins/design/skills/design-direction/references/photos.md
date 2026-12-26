@@ -2,7 +2,9 @@
 
 A place, a product or a craft is more believable in photographs than in any drawing. Use the
 user's own photographs first. When there are none, find freely licensed stand-ins of the same
-kind of thing, and say plainly that they are stand-ins.
+kind of thing, and say plainly that they are stand-ins. On the site of a place people visit, a
+stand-in can be taken for the real place: use one there only when the user agrees, else leave a
+marked gap.
 
 ## When photographs fit
 

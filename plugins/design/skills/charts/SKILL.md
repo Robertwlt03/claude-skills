@@ -1,6 +1,6 @@
 ---
 name: charts
-description: Turns data into charts, figures and dashboards that are right by construction in any medium (an HTML or SVG page, an artifact, plotting code such as matplotlib or Plotly, an exported image). It picks the form from the data's job first (sometimes a single number, not a chart), assigns color by the job it does (identity, magnitude, polarity, status) and checks the palette with a script instead of by eye, keeps one axis, thin marks and a legend for two or more series, labels only what matters, adds hover and a table view, and designs dark mode as its own palette. Use it before writing any chart, graph, plot, stat tile, sparkline, heatmap or dashboard, and before choosing chart colors, such as "chart these sales", "build a KPI dashboard", "plot the results" or "which colors for these five series", even when the user does not name the skill. Not for diagrams of processes or architecture, and not for tables without a chart.
+description: Use before making any chart, graph, dashboard or figure from data, in HTML, SVG, an artifact, matplotlib, Plotly or an image, such as "plot these sales" or "make a chart from this CSV". Picks the form from what the data should show, checks the palette with a script, labels directly and works in light and dark. Not for flowcharts and architecture drawings or for analyzing data without a picture.
 ---
 
 # Charts
@@ -23,22 +23,23 @@ computed, never judged by eye.
 - **Text in text colors.** Values, labels, axis text and legend text use the page's ink colors;
   identity comes from a swatch or line beside them.
 - **Never color alone.** Two or more series get a legend; up to four also get direct labels; a
-  table view holds every value; status colors always come with an icon and a word.
+  table view holds every value (for an image, a table beside it or in the answer); status colors always come with an icon and a word.
 - **What exists wins.** A design system or brand the project already has supplies the colors and
   fonts; `references/palette.md` is only the default, and its structure shows what to supply.
 
 ## Steps
 
-1. **Pick the form** from the data's job: `references/form.md`.
+1. **Pick the form** from the data's job: `references/form.md`. In a new dashboard, decide the look of
+   the page first; this skill then sets the charts inside it.
 2. **Assign color by its job**: identity (categorical), magnitude (sequential, one hue light to
    dark), polarity (diverging, two hues and a neutral middle), or state (status): see
    `references/color.md`.
-3. **Check the palette**: `node scripts/check-palette.mjs "<hex,...>" --mode light`, again with
+3. **Check the palette**: `node "${CLAUDE_SKILL_DIR}/scripts/check-palette.mjs" "<hex,...>" --mode light`, again with
    `--mode dark` and that mode's surface, `--pairs all` for scatter, maps and small multiples,
    `--ordinal` for an ordered ramp. Or load the script as a module in the chart's page with
    `<body data-palette="…">` and read the console table.
 4. **Draw the marks** to `references/marks.md`: thin bars with rounded data ends, 2px lines,
-   markers of at least 8px, a 2px gap in the surface color between touching fills, recessive
+   markers of at least 8px, bars that start at zero, a 2px gap in the surface color between touching fills, recessive
    gridlines, selective labels.
 5. **Add interaction** where the chart is HTML or SVG: a crosshair and tooltip on lines and
    areas, a tooltip per mark on bars and cells, hit areas larger than the marks, filters in one
