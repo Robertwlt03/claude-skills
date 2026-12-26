@@ -6,6 +6,36 @@ All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `review-until-clean` tests the tests: it breaks the new code on purpose in 5 to 15 places, one
+  at a time, adds a test for every break nobody noticed, and reports how many were caught. It also
+  looks for ignored failure values of called services and for branches no value can reach. The
+  `workflow` plugin is 0.7.0.
+
+### Changed
+
+- Every skill in `workflow` has a description less than half as long that opens with when to use it.
+  Claude Code shortens the list of skills when it gets too long, the rarely used ones first, and
+  used to cut exactly that part. `workflow` is 0.7.0.
+- `lean-code` has a way through bugs whose cause is not visible: a command that fails first, two or
+  three testable causes, and a stop after two failed fixes. A bug fix always keeps its test, and
+  covers code that repeats the same wrong assumption without calling the faulty function.
+- `review-until-clean` picks its depth by risk: one round is the default, and the full review, whose
+  steps are loaded only then, is for large changes and for mistakes that are hard to undo, such as
+  payments, permissions and migrations.
+- `lean-code` asks for code a colleague understands in one read, in the current idioms of the
+  language version. A large or unclear task gets a short plan the user confirms before any code.
+- `review-until-clean` can report without changing anything, and leaves old warnings
+  outside the change alone. It also looks at logs, allowlists, merges and rounding.
+- `build-plan` cuts work into slices a user can try, and never overwrites an open plan.
+- `skill-benchmark` compares fairly: with the previous version too, and never with a prompt bent
+  towards the skill. `skill-audit` names the version it audited.
+- The README's table says in one sentence what each skill does. It also names the two lines for a
+  `CLAUDE.md` that make Claude load `lean-code` and `review-until-clean` on every code task.
+
 ## [1.0.0] - 2026-12-04
 
 ### Added

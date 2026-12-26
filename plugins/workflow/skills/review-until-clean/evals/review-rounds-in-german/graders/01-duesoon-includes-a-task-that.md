@@ -1,7 +1,8 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus:
+  source: file
+  path: tasks.py
 ---
 
-due_soon includes a task that is due today, and a test covers it.
+due_soon includes a task that is due today.

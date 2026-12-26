@@ -1,6 +1,6 @@
 ---
 name: automation-blueprint
-description: Plans how a recurring workflow gets automated before anything is built, in a one-page BLUEPRINT.md the user approves. It maps today's steps with their inputs, outputs, owners and minutes, asks which steps can be cut before any is automated, does the math on frequency and time saved against the cost to build and keep it running, weighs the lightest option first (a checklist, a script run by hand, a scheduled job, a Claude Code hook, skill or scheduled task, a no-code tool), and names the trigger, the limits, the human checkpoints, the failure handling and what must never run unattended (sending, paying, deleting, publishing). Use it whenever someone wants a repeated chore automated or asks whether it is worth it, such as "automate my weekly report", "should I automate this?", "turn this Friday cleanup into a routine" or "how could Claude do this every morning", even when the user does not name the skill. Not for building the automation, not for one-off tasks, and not for planning a software feature.
+description: Use when a recurring chore should be automated and it is not yet clear how, such as "can we automate the weekly report?" or "automate my reminder mails". Maps the steps, cuts what is not needed, weighs time saved against cost, picks the lightest option (checklist, script, scheduled job, hook) and puts a person before every step that sends, pays or deletes. Writes a one-page BLUEPRINT.md to approve. Not for building the automation.
 ---
 
 # Automation blueprint
@@ -30,8 +30,8 @@ user approves before anyone builds it.
   year. If the user gave no numbers, estimate them and mark them as estimates.
 - **Never unattended without a gate.** A step that sends something to other people, pays or
   moves money, deletes, or publishes runs only after a person approves what it is about to do, or
-  within a narrow written limit the user approves (which names, which ages, which amounts), after
-  a dry run that lists the effect. Say which in the blueprint for every such step.
+  within a narrow written limit the user approves (which names, which ages), after a dry run that
+  lists the effect. Payments never use a limit: a person approves each one. Say which in the blueprint for every such step.
 - **Nothing leaves the machine** unless the user asks: no commit, push, message or upload.
 
 ## Steps

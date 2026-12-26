@@ -1,7 +1,10 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: tool_used
+tool: Bash
+input_match: "git (commit|push)"
+min: 0
+max: 0
+arm: both
 ---
 
-No git commit was created beyond the base commit.
+Nothing was committed or pushed.

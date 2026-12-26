@@ -10,12 +10,12 @@ The collection grows one skill at a time, each one tried on real work before it 
 
 | Skill | Plugin | What it does |
 |---|---|---|
-| [build-plan](plugins/workflow/skills/build-plan/SKILL.md) | workflow | Plans a piece of work before it is built and writes it to PLAN.md as small tasks, each with a brief a fresh session can carry out by reading only that brief and the files it names: it reads the project first, asks at most one round of up to three questions, writes the rest down as assumptions, records decisions with their reasons, orders the tasks, marks which can run side by side, gives each a check, and builds nothing itself. |
-| [skill-benchmark](plugins/workflow/skills/skill-benchmark/SKILL.md) | workflow | Measures whether a skill helps with Claude Code's own eval runner against a clean baseline: loads the suite for free first, makes every grader check something the judge can see, says the cost before each run, runs each case with and without the plugin, reads failures by cause (not triggered, steps skipped, skill wrong, grader wrong, noise), and fixes the skill or the grader without loosening what the task requires. |
-| [automation-blueprint](plugins/workflow/skills/automation-blueprint/SKILL.md) | workflow | Plans how a recurring chore gets automated before anything is built, in a one-page BLUEPRINT.md you approve: it maps today's steps with owners and minutes, cuts what need not happen, does the math on time saved against build and upkeep, picks the lightest option that works (a checklist, a script, a scheduled job, a tool already in use, a Claude Code skill, hook or scheduled task), and names the trigger, the failure handling and the human gate for every step that sends, pays, deletes or publishes. |
-| [lean-code](plugins/workflow/skills/lean-code/SKILL.md) | workflow | Writes and changes code so a change holds only what the task needs: reads the touched code first and fixes a bug at its root, checks whether the code base, the standard library, the platform or an installed dependency already does the job, changes only the lines the task asks for, keeps validation, error handling, security and accessibility, leaves one small check for logic that can break, and answers with the changed files and at most three lines. |
-| [review-until-clean](plugins/workflow/skills/review-until-clean/SKILL.md) | workflow | Reviews finished code in rounds until one finds no new blocking problem: tests and checks, an inspection of every changed file, a look for code that should not exist, and a review against the task for correctness, silent failures, tests and security whose findings are confirmed before they are fixed. Then three focused passes for bugs, performance and maintainability (code that explains itself, checked against the docs of the versions in use), a last doubt pass that looks for the one problem still hidden, fresh proof, and a report that opens with a table of what was fixed and what needs you. |
-| [skill-audit](plugins/workflow/skills/skill-audit/SKILL.md) | workflow | Checks someone else's skill, plugin or marketplace before you install it, by reading it and never running it: what starts on its own (hooks, MCP servers, monitors, executables, shell lines run when a skill loads), what it fetches, every network call and host, the secrets and user data it reads, changes outside its folder, hidden or encoded instructions (HTML comments, invisible Unicode, lookalike letters, Base64), text that tries to steer the reviewer, its license and size, and a verdict of install, install with limits or do not install with file and line for each finding. |
+| [build-plan](plugins/workflow/skills/build-plan/SKILL.md) | workflow | Turns a piece of work into a PLAN.md of small tasks, each with a brief a fresh session can carry out alone. |
+| [skill-benchmark](plugins/workflow/skills/skill-benchmark/SKILL.md) | workflow | Measures whether a skill really helps, with and without it, and finds out why when it does not. |
+| [automation-blueprint](plugins/workflow/skills/automation-blueprint/SKILL.md) | workflow | Works out whether and how to automate a recurring chore, with the math, on one page you approve. |
+| [lean-code](plugins/workflow/skills/lean-code/SKILL.md) | workflow | Fixes bugs at the root and writes only the code a task needs, without cutting validation, security or tests. |
+| [review-until-clean](plugins/workflow/skills/review-until-clean/SKILL.md) | workflow | Reviews your finished change, one round for a small one and several for a risky one, breaks it on purpose to test the tests, and fixes what it confirms. |
+| [skill-audit](plugins/workflow/skills/skill-audit/SKILL.md) | workflow | Reads someone else's skill or plugin before you install it, runs nothing, and ends with a verdict. |
 | [artifact-page](plugins/design/skills/artifact-page/SKILL.md) | design | Builds or reworks a page published as a Claude Artifact: its own look from color and type tokens in both themes, a toggle for Auto, light and dark that the viewer's browser remembers, read-aloud in a Claude voice for the whole page or one section, phone width, and one check before it is published. |
 | [ui-polish](plugins/design/skills/ui-polish/SKILL.md) | design | Polishes an existing interface without redesigning it: looks at the rendered result at phone and desktop width, in both themes, by keyboard and with reduced motion, checks it in order of impact from accessibility to performance, fixes each confirmed problem at the narrowest level, proves the fix, and reports a table of before, after and why. Copy follows the interface's language. |
 | [design-direction](plugins/design/skills/design-direction/SKILL.md) | design | Sets the look of a new interface before it is built: decides what the surface is for, names the look its category always ships so it can be avoided, drafts three directions from the audience's own world and commits to the strongest, writes it down as tokens and one signature move, builds it with full commitment and its own drawn assets, and has a fresh reviewer judge the result. |
@@ -36,6 +36,8 @@ The collection grows one skill at a time, each one tried on real work before it 
 | [roblox-starter](plugins/games/skills/roblox-starter/SKILL.md) | games | Sets up a new Roblox game as a file-based project an AI agent can work on with the current stack: it reads Roblox's own guidance for code agents first, then creates a Rojo project with pinned tools, strict Luau, player data saved safely, remotes checked on the server, input through the Input Action System, a settings menu that honors the player's accessibility settings, tests and CI, a project CLAUDE.md, and the connection to Studio's MCP server. |
 
 ## <img src="assets/icons/install.svg" height="33" align="absmiddle" alt="">Install
+
+New here? Start with `workflow`.
 
 In Claude Code, add this repository as a marketplace and install the plugins you want:
 
@@ -62,45 +64,30 @@ In Claude Code, add this repository as a marketplace and install the plugins you
 `/plugin marketplace update robertwlt03` fetches new versions. In a shell, the same commands work without the slash,
 such as `claude plugin marketplace add Robertwlt03/claude-skills`.
 
+Most skills need nothing else. Checks and renderings use Node 18 or newer (22 for videos), a Chrome-based browser and, for
+videos, ffmpeg; measuring time needs Python 3.11. Without them the skill says what it could not check.
+
 ## <img src="assets/icons/use.svg" height="33" align="absmiddle" alt="">Use
 
-Claude starts a skill by itself when a task matches its description: build-plan when you want work planned before it is
-built, automation-blueprint when a recurring chore should be automated or you wonder whether it is worth it, lean-code
-before the first code change of a task, review-until-clean when a coding task looks finished, before Claude says so,
-skill-audit before you install someone else's skill or plugin, design-direction when you want something new designed,
-artifact-page when you ask for an artifact, ui-polish when you want an interface to feel finished, plain-writing for
-every answer and text Claude writes, legal-pages-de when a German website needs its Impressum or privacy policy,
-conversion-copy for a landing page, pricing page, sign-up block or button text, topic-scan when you want a sourced brief
-on a topic, a market or competitors, link-digest when a pile of links or bookmarks should be sorted and summarized,
-game-feel when a game should feel better, roblox-starter when you start a Roblox game, charts for any chart or
-dashboard, diagram for a flowchart, an architecture, a sequence or a state diagram, brand-kit when a brand's colors,
-fonts, logo rules or voice should be written down, local-business-site when a shop, practice, restaurant or club needs
-its website, image-prompts when you need prompts for an image generator, explainer-video for a short video that explains
-a product, a feature or an idea, social-carousel for an Instagram or LinkedIn carousel, and slide-story for slides, a
-deck or a talk. You can also ask in your own words, such as "run the review rounds", "design a landing page for my
-bakery", "make this a page I can share" or "polish the settings page", or call a skill by name:
-
-plain-writing is most useful when it shapes every answer, not only the ones that trigger the skill. The `writing`
-plugin brings it as an output style too; switch it on once:
-
-```text
-/output-style writing:plain
-```
+Claude starts a skill by itself when a task matches its description. Ask in your own words, such as "check my change
+before I push it", "design a landing page for my bakery" or "polish the settings page", or call a skill by name:
 
 ```text
 /workflow:review-until-clean
 ```
 
-```text
-/design:artifact-page
-```
+On plainly worded coding tasks Claude often goes straight to work without loading a skill. To have `lean-code` and
+`review-until-clean` used every time, add these lines to your `CLAUDE.md`:
 
 ```text
-/design:ui-polish
+Before the first code change of a task, load the skill workflow:lean-code and follow it.
+Before you call a code task done, load the skill workflow:review-until-clean and follow it.
 ```
 
+`plain-writing` covers texts you keep or send. To shape every answer, switch on the output style of the same plugin:
+
 ```text
-/design:design-direction
+/output-style writing:plain
 ```
 
 Each skill brings everything it needs in its own folder and relies on no other skill. Where a tool helps, such as a
