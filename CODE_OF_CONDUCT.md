@@ -28,3 +28,17 @@ is treated confidentially. Anyone who breaks the rules can be warned or excluded
 These rules are based on the
 [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/), which many
 open-source projects use. There you will find the full version.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sketches/footer-dark.svg">
+  <img src="assets/sketches/footer-light.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</picture>
+
+<p align="center"><sub>
+  <a href="README.md">Overview</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="CODE_OF_CONDUCT.md">Code of conduct</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="LICENSE">License</a>
+</sub></p>

@@ -50,3 +50,17 @@ ideas come from, for anyone who wants to read further. All sources were read in 
 - No questions before drafting by default: gaps become typed placeholders and the report lists
   them, so the user gets a draft at once and fills in what is missing.
 - No disclaimer on links and content in the Impressum, unlike most generators.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../../../assets/sketches/footer-dark.svg">
+  <img src="../../../../assets/sketches/footer-light.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</picture>
+
+<p align="center"><sub>
+  <a href="../../../../README.md">Overview</a> ·
+  <a href="../../../../CONTRIBUTING.md">Contributing</a> ·
+  <a href="../../../../SECURITY.md">Security</a> ·
+  <a href="../../../../CODE_OF_CONDUCT.md">Code of conduct</a> ·
+  <a href="../../../../CHANGELOG.md">Changelog</a> ·
+  <a href="../../../../LICENSE">License</a>
+</sub></p>

@@ -28,3 +28,17 @@ were read in December 2026.
   general practice written for this skill; no logo guideline of another brand is copied, and
   the skill never draws a logo.
 - No spacing, radius or shadow tokens: the kit stays at what a brand needs everywhere.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../../../assets/sketches/footer-dark.svg">
+  <img src="../../../../assets/sketches/footer-light.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</picture>
+
+<p align="center"><sub>
+  <a href="../../../../README.md">Overview</a> ·
+  <a href="../../../../CONTRIBUTING.md">Contributing</a> ·
+  <a href="../../../../SECURITY.md">Security</a> ·
+  <a href="../../../../CODE_OF_CONDUCT.md">Code of conduct</a> ·
+  <a href="../../../../CHANGELOG.md">Changelog</a> ·
+  <a href="../../../../LICENSE">License</a>
+</sub></p>

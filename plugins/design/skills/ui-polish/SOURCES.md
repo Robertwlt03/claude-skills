@@ -17,3 +17,17 @@ December 2026.
 | [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) by Vercel, its command and AGENTS rule sets | MIT | Focus, forms, paste, ellipsis, tabular numbers, `translate="no"`, touch and hover details; `color-scheme` and `theme-color`, `inputmode` and spellcheck, Enter and input-method composition, `overscroll-behavior`, `scroll-margin-top`, skeletons, titles per view |
 | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) | W3C | Contrast ratios and how to compute them, target size, focus not obscured, resize text, reflow, label in name |
 | accessibility-audit, an earlier skill by Robert Walter (retired) | MIT | Measuring contrast from computed colors and quoting both colors with the ratio |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../../../assets/sketches/footer-dark.svg">
+  <img src="../../../../assets/sketches/footer-light.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</picture>
+
+<p align="center"><sub>
+  <a href="../../../../README.md">Overview</a> ·
+  <a href="../../../../CONTRIBUTING.md">Contributing</a> ·
+  <a href="../../../../SECURITY.md">Security</a> ·
+  <a href="../../../../CODE_OF_CONDUCT.md">Code of conduct</a> ·
+  <a href="../../../../CHANGELOG.md">Changelog</a> ·
+  <a href="../../../../LICENSE">License</a>
+</sub></p>
