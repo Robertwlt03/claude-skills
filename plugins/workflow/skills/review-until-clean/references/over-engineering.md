@@ -34,6 +34,16 @@ holds. The higher the rung, the less code there is to read, test and keep alive.
 - A copy of an existing helper with slight changes; two functions that differ in one value.
 - A fix patched into every caller instead of once in the shared function they all use.
 
+- A cast, `any` or optional field that hides what the data really is.
+- A special case for one caller inside a general flow, or a business rule in a view or a query in
+  a template: logic in the wrong layer.
+- A half-finished move: the old and the new way side by side.
+- Code in another style than the file around it.
+
+Then ask once: is there another shape of the data or the flow that makes a whole branch
+unnecessary? If it stays inside the change, use it. If it reaches further, propose it in the
+report and leave the code.
+
 ## Never cut
 
 Some code looks like extra and is not. Keep:

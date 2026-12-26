@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: cleanup-one-pick-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  checkout.py loses the base class and the factory, the empty-cart check and the results stay, the
+  tests pass, invoice.py and mail.py are untouched, and the differing shipping rule is reported.

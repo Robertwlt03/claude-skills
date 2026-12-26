@@ -19,8 +19,12 @@ All notable changes to this project are listed here. The format follows
   hosts and links from the prompt or the project's rules, so a team's prompts stay short.
 - `review-until-clean` tests the tests: it breaks the new code on purpose in 5 to 15 places, one
   at a time, adds a test for every break nobody noticed, and reports how many were caught. It also
-  looks for ignored failure values of called services and for branches no value can reach. The
-  `workflow` plugin is 0.7.0.
+  looks for ignored failure values of called services and for branches no value can reach.
+
+- `code-cleanup` in `workflow` turns code that has grown messy back into good code: it finds at most
+  five places worth it, shows each as before and after, lets you pick, pins down the behavior with
+  tests, cleans in small steps and adds a check so it does not come back. The `workflow` plugin
+  is 0.8.0.
 
 ### Changed
 
