@@ -16,4 +16,5 @@ function = "scripts/check_skills.py:skill_problems"
 [files]
 # A skill's test cases: small projects with planted mistakes and prompts as users type them, in
 # any language, so the checks for this repository's own code leave them out.
-exclude = ["plugins/*/skills/*/evals/**"]
+# The example pages are kept exactly as Claude built them, one of them in German.
+exclude = ["plugins/*/skills/*/evals/**", "assets/examples/*/**"]

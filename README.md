@@ -7,21 +7,26 @@
 Double Sniff is a free set of 34 skills for Claude Code: for code, teamwork, web pages, slides, texts and games. They
 make Claude look first, do the work, check the result, and tell you what it could not check.
 
+<p align="center">
+  <img src="assets/examples/four-results.png" alt="One request each, four real results. A green launch page for the puzzle game Tidewright, with an island map you can play on. A control room for rental bikes that says which station needs a van next. A sky-blue page for a beekeeper, with the week as painted beehives, open on Friday and Saturday. A red page for a music school in a tram depot, with one bay per instrument." width="100%">
+</p>
+
+Each page came from one short request, such as *"We are a two-person indie studio launching a puzzle game. Can you
+build the launch page?"*, and a small file of facts.
+
+**The puzzle at the top left really works.** Before Claude handed it over, it tried 45 ways to build walls and sluices
+and made sure that exactly one solves it. We played through every combination afterwards: it is right. To play, download
+[its file](assets/examples/puzzle-game/index.html) and open it in your browser.
+
+<sub>First tries with `design-direction` and `local-business-site`, not touched up by hand. The businesses are made up.
+All files are in [`assets/examples/`](assets/examples/).</sub>
+
 **New here?** A *skill* is a set of instructions Claude follows for one kind of job. A *plugin* is a pack of skills you
 install with one line. You need [Claude Code](https://code.claude.com/docs), nothing else to start.
 
-## What you get back
+## It checks code, too
 
-**Ask for a page.** *"We are a small community music school and need a landing page. Everything we know is in
-facts.md"* became this:
-
-<p align="center">
-  <img src="assets/examples/music-school.png" alt="A landing page built with the skill design-direction: a red tram depot with five arched bays, one each for piano, guitar, violin, drums and voice. A small tram stands in front of them, above a form to book a free trial lesson." width="100%">
-</p>
-
-<sub>Built with `design-direction` from eight lines of facts about a made-up school. Not touched up by hand.</sub>
-
-**Ask for a check.** *"Check my change before I push it."* In a test project with mistakes hidden in it, this
+You ask: *"Check my change before I push it."* In a test project with mistakes hidden in it, this
 came back:
 
 > **4 fixed, 1 needs you, 2 minor points only noted**
@@ -77,6 +82,10 @@ Claude solved the same small tasks with and without `lean-code`:
 </p>
 
 A clear task cost $0.22 with the skill and $0.21 without. A review with `review-until-clean` adds about 7 cents.
+
+On a landing page the gap was smaller: with and without `design-direction`, Opus 5.6 built a good-looking page, and an
+automatic rating scored both the same. With the skill, the booking form was on the first screen and missing details
+were marked on the page. It cost $3.45 instead of $1.96, with one run each.
 
 <sub>Hard tasks ran on Sonnet 5.6, clear ones on Opus 5.6. Another Claude rated the code without knowing which was
 which. These are our own runs, and their tasks are not in this repository yet. Every skill brings other test cases in
