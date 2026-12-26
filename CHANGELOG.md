@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner-changelog.svg" alt="Changelog: every release of claude-skills, newest first." width="100%">
+  <img src="assets/header.svg" alt="Double Sniff. Claude skills that check their own work." width="100%">
 </p>
 
 All notable changes to this project are listed here. The format follows
@@ -21,6 +21,9 @@ All notable changes to this project are listed here. The format follows
 
 ### Changed
 
+- The collection is called Double Sniff, with its own logo and a shorter README. The marketplace is
+  now `double-sniff`: remove the old one with `/plugin marketplace remove robertwlt03`, add
+  `Robertwlt03/double-sniff-claude-skills`, and install your plugins again.
 - Every skill in `workflow`, `writing` and `design` has a description less than half as long that
   opens with when to use it. Claude Code shortens the list of skills when it gets too long, the
   rarely used ones first, and used to cut exactly that part. `writing` is 0.5.1, `design` 0.10.1.
@@ -254,9 +257,5 @@ All notable changes to this project are listed here. The format follows
   move plan one motion moment with the lightest tool, from CSS to GSAP to WebGL.
 - Every skill folder has a `SOURCES.md` naming the sources its ideas come from.
 
-[1.0.0]: https://github.com/Robertwlt03/claude-skills/releases/tag/v1.0.0
-[0.1.0]: https://github.com/Robertwlt03/claude-skills/releases/tag/v0.1.0
-
-<p align="center">
-  <img src="assets/banner-footer.svg" alt="claude-skills, free and open source by Robert Walter" width="480">
-</p>
+[1.0.0]: https://github.com/Robertwlt03/double-sniff-claude-skills/releases/tag/v1.0.0
+[0.1.0]: https://github.com/Robertwlt03/double-sniff-claude-skills/releases/tag/v0.1.0

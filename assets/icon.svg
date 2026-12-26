@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 168" width="168" height="168">
-<title>claude-skills</title>
-<defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#5AA9FF"/><stop offset="1" stop-color="#0A6CF0"/></linearGradient></defs>
-<rect width="168" height="168" rx="37.8" fill="url(#tile)"/>
-<g transform="translate(37 37) scale(3.9167)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.2 4.2M14.2 14.2l4.2 4.2M18.4 5.6l-4.2 4.2M9.8 14.2l-4.2 4.2"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Double Sniff: a dog whose ears are curly braces">
+<rect width="512" height="512" rx="112" fill="#D8F24A"/>
+<g transform="translate(-5 -8)"><g transform="rotate(-8 256 256)">
+<g><path d="M172 104H156C126 104 112 120 112 148V230C112 256 100 276 70 276C100 276 112 296 112 322L112 388C112 416 126 432 156 432H172" fill="none" stroke="#16130F" stroke-linecap="round" stroke-linejoin="round" stroke-width="44"/></g>
+<g><g transform="matrix(-1 0 0 1 512 0)"><path d="M172 104H156C126 104 112 120 112 148V230C112 256 100 276 70 276C100 276 112 296 112 322L112 388C112 416 126 432 156 432H172" fill="none" stroke="#16130F" stroke-linecap="round" stroke-linejoin="round" stroke-width="44"/></g></g><g transform="translate(256 278) scale(1.17) translate(-256 -278)">
+<g><circle cx="202" cy="194" r="27" fill="#16130F"/><g transform="matrix(-1 0 0 1 512 0)"><circle cx="202" cy="194" r="27" fill="#16130F"/></g><circle cx="211" cy="185" r="8" fill="#D8F24A"/><circle cx="319" cy="185" r="8" fill="#D8F24A"/></g>
+<g><path d="M230 348H282V380A26 26 0 0 1 230 380Z" fill="#FF6B57"/><path d="M256 302V332C256 368 198 372 190 336M256 332C256 368 314 372 322 336" fill="none" stroke="#16130F" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"/><path d="M224 232H288C314 232 322 256 306 274L280 300C266 314 246 314 232 300L206 274C190 256 198 232 224 232Z" fill="#16130F"/></g></g></g></g>
 </svg>

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner-claude.svg" alt="Working notes: how Claude works in claude-skills." width="100%">
+  <img src="assets/header.svg" alt="Double Sniff. Claude skills that check their own work." width="100%">
 </p>
 
 ## Toolchain
@@ -13,7 +13,6 @@
 - All checks, as CI runs them: `check-pipeline` (check-pipeline.toml)
 - Claude Code's own validation: `claude plugin validate .` and `claude plugin validate plugins/<plugin>`
 - Try a skill before publishing: `claude plugin marketplace add ./` in a test session
-- Redraw the README's banner and icons: `markdown-graphics banner` / `icon`, in the root
 
 ## Hard rules
 
@@ -21,6 +20,8 @@
 - One skill at a time, built and tried together with Robert before it lands.
 - A skill's folder name, its `name` and the README's table agree; its description says what it
   does, when to use it, and what it is not for.
+- Every skill ends by checking its own result and says what it could not check. That is what the
+  name Double Sniff promises; a skill without such a step does not land.
 - A skill never commits, pushes, sends or publishes unless its user asks; it says so in its rules.
 - A skill is self-contained: no references to other skills or plugins, whose wording can change;
   what it needs from them it says in its own words, in its `references/`.
@@ -35,7 +36,7 @@
 - Marketplace: `.claude-plugin/marketplace.json`; plugin manifests: `plugins/<plugin>/.claude-plugin/`
 - Skills: `plugins/<plugin>/skills/<skill>/SKILL.md`, longer material in its `references/`, its
   sources in `SOURCES.md` (for people; Claude never loads it)
-- README graphics: `assets/`
+- README graphics: `assets/`, drawn by hand; never regenerate them with a tool
 
 ## Before every commit
 
@@ -46,7 +47,3 @@ user notices, and raise the plugin's `version` in its `plugin.json` with it.
 
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:` …).
 - A release is a tag `vX.Y.Z` that matches `CHANGELOG.md` and the plugin versions.
-
-<p align="center">
-  <img src="assets/banner-claude-footer.svg" alt="claude-skills, built with Claude Code" width="480">
-</p>

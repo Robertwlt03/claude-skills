@@ -1,6 +1,6 @@
 {
-  "name": "robertwlt03",
-  "description": "Claude skills by Robert Walter, built one at a time.",
+  "name": "double-sniff",
+  "description": "Claude Code skills that check their own work: code review, lean code, pull requests, design and writing.",
   "owner": {
     "name": "Robert Walter",
     "url": "https://github.com/Robertwlt03"
