@@ -69,10 +69,16 @@ For a layered first screen (`depth.md`) the subject needs a transparent backgrou
 
 ## Generated pictures
 
-When a tool for making images is connected (Gemini's Nano Banana, GPT Image, Figma, Canva) or the
-user wants to paste a prompt into the free Gemini app, generated pictures are good for moods,
+When a tool for making images is connected (Gemini's Nano Banana, GPT Image, FLUX, Figma, Canva) or
+the user wants to paste a prompt into the free Gemini app, generated pictures are good for moods,
 materials, textures, invented scenes and the surroundings of a real cut-out product.
 
+- They carry invented brands, examples and drafts well: loaves, jars and rooms look real when the
+  prompt names lens, light, ground, empty space and "no text". Hands, forearms and faces often come
+  out painted: look at full size and take a photograph instead. Ask for one light and one ground
+  across a series, and for blank labels; set the words on them yourself.
+- A packshot that stands on the page's color needs its unchanged ground made transparent, with only
+  the shadow left. Matching the color is not enough: WebP and AVIF shift it and a pale box shows.
 - Say what it costs and wait for a yes before the first paid picture. Never type, print or read a
   key; only check that its variable is set. Upload none of the user's pictures without asking.
 - Never generate the user's product, shop, team, customers, results or awards as if photographed.

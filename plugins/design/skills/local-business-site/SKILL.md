@@ -47,7 +47,9 @@ search engines the same facts the page shows.
 4. **Build the page** with `references/page.md`: default `site/index.html` and `site/styles.css`
    unless the project already has a structure; one page with sections unless the user asks for
    more. Write in the business's language (the user's language if nothing else is given).
-   Make the pictures first, then lay the sections around them.
+   Save the whole page first, with every section, its text and a plain colored field where each
+   picture will stand; the owner then has a site whatever happens next. Then make the lead picture
+   and put it in, then the others one by one.
 5. **Write the JSON-LD, title and description** from the visible text, as
    `references/local-search.md` says.
 6. **Check**: `node scripts/check-site.mjs site/index.html`, with the script's path inside this

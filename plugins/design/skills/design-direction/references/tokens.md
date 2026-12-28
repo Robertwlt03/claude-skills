@@ -53,8 +53,8 @@ readable:
   reason no other face could meet; "books want a serif" or "tech wants a mono" is not one.
 - One scale with a fixed ratio, about 1.2 for working screens and 1.25 to 1.333 for reading and
   persuading pages, for example 13, 16, 20, 25, 31, 39. Body line height about 1.5, headings 1.1
-  to 1.2, display text at most about 6rem; only
-  the one display word of a layered first screen (`depth.md`) is far larger.
+  to 1.2, display text at most about 6rem, unless the page type's entry (`page-types.md`) says
+  otherwise; only the one display word of a layered first screen (`depth.md`) is far larger.
 - Running text 65 to 75 characters wide, never past 80; letter spacing never tighter than
   -0.04em; `text-wrap: balance` on headings and `pretty` on paragraphs.
 

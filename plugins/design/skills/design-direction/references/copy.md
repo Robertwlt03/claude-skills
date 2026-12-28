@@ -24,6 +24,20 @@ a section that has nothing specific to say does not need a design.
   exclamation marks, no stacked adjectives.
 - Read the page aloud once. A sentence nobody would say to a customer is rewritten.
 
+## One smile
+
+A page that is only correct feels empty. One dry line per screen at most makes it a place with
+people in it: "Closed. The oven sleeps in." for a Monday, "Rest days are also allowed." under a
+gym's timetable.
+
+- It comes from this trade and says something true. If it would fit another business, drop it.
+- It sits where nobody is in a hurry: captions, empty states, the closing line, a result after
+  playing. Never in prices, errors, terms, safety, health or grief.
+- The fact stands beside it. Whoever misses the joke misses nothing.
+- Write it yourself. Known memes belong to someone and are old in a year; no puns in headings.
+- It can also be a thing: crumbs that can be swept away, a crab that looks for a dry place. It
+  answers to the pointer or the scroll once and never blocks a click.
+
 ## Words that read as generated
 
 Rewrite these unless the user wrote them: "elevate", "seamless", "unlock", "empower",

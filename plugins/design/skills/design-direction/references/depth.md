@@ -2,7 +2,7 @@
 
 A page looks flat when everything lies on one plane, in one size, at one volume. Effects do not
 fix that. Four things do, in this order: a strong picture, overlap, scale, and contrast between
-sections.
+sections. Depth sits on top of a clear order (`structure.md`) and never replaces it.
 
 ## First, list what there is to show
 
@@ -44,15 +44,30 @@ size; a window that opens onto the place; paper, fabric or metal as the actual g
 - **Powder, smoke, hair and steam** have no outline: use their brightness on a dark ground as the
   transparency. A light rim around a cut-out disappears with `mix-blend-mode: multiply` on a
   colored ground, or by moving the edge inward.
-- **A game, a machine or a building** gets a real 3D model (three.js) before a flat drawing: one
-  sun, shadows, few materials, layered edges. Render the page's large stills from the same model,
-  and keep one as the picture for visitors without WebGL or scripts.
+- **A game, a machine, a product or a building** gets a real 3D model before a flat drawing,
+  rendered in Blender where possible (`render.md`), with light that tells the hour. Keep one still
+  as the picture for visitors without WebGL or scripts.
+
+## Words over a picture
+
+Words over a photo, a film or a live scene must read on every frame, not on the one you looked at.
+
+- **Give them their own ground, made of the scene's material:** mist over water, shadow in a room,
+  dust in a hall. It has soft, uneven edges, follows the box of the words, and comes and goes with
+  them. A gray gradient over everything or a frosted card is the generated answer.
+- **One calm corner.** Words keep to the same side for the whole journey; the scene makes room.
+- **Measure it.** Photograph the page at every stop with the words made transparent, take the pixel
+  behind each text that is closest to the text's color, and compute the contrast from that one. At
+  least 4.5:1, on desktop and phone.
+- **The name may stand in the scene,** large and behind the subject, when at most the tip of
+  something crosses it. The real heading stays in the HTML for screen readers and no script.
 
 ## Scale
 
-One thing per screen is much larger than feels safe. Aim for a ratio of at least 6 to 1 between
-the largest and the body type on persuade and experience pages, and let one picture run to the
-edges of the window. Small, quiet type beside it makes the large thing large.
+Scale comes from pictures, not from longer words in larger type. On the first screen one picture
+runs to the edges of the window, and the name or heading is the largest type of the page. Below
+it, one picture or working part per section is large, and the type follows the sizes in
+`structure.md`. Huge headings on every section shout and hide the order.
 
 ## Sections that are not the same section
 
@@ -64,7 +79,7 @@ edges of the window. Small, quiet type beside it makes the large thing large.
   light or dark ground, picture or type in the lead, dense or empty, still or moving.
 - The order of the page follows the visitor's job (visit, book, buy, try, understand), not the
   usual hero, three features, testimonials, call to action.
-- One section is nearly empty on purpose, right before or after the densest one.
+- Calm comes from even gaps and one clear lead per section, not from an empty screen.
 
 ## Check on the contact sheet
 

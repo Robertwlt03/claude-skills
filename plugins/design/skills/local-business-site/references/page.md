@@ -6,8 +6,8 @@ Most visitors arrive from a map or a search on a phone and want one of four thin
 where is it, how do I call or book, does it offer what I need. The page answers them in this order:
 
 1. **Header**: the name (as text or the supplied logo with the name as its `alt`), and at phone
-   width nothing else that pushes the content down. No hamburger menu for a one-page site; at most
-   three anchor links.
+   width nothing else that pushes the content down. No hamburger menu for a one-page site; three
+   to five links named like the sections, on phones in one row that scrolls sideways.
 2. **Hero, first screen at 375 px**: one line on what the business is and where ("Backhaus in
    Augsburg-Pfersee"), today's status when a small script works it out from the hours in the
    shop's own time zone (without the script the hours stand there instead, never a fixed "open

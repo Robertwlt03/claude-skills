@@ -111,7 +111,8 @@ const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
 async function open(tab, url) {
   const loaded = new Promise((done, fail) => {
-    const limit = setTimeout(() => fail(new Error(`${url}: not loaded within 30 seconds`)), 30000);
+    const limit = setTimeout(() => fail(new Error(`${url}: not loaded within 30 seconds. `
+      + "Is a font or script host slow? Then add --block HOST")), 30000);
     tab.on("Page.loadEventFired", () => { clearTimeout(limit); done(); });
   });
   loaded.catch(() => {}); // a failed navigation ends open() before anyone waits for this

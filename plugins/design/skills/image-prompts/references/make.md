@@ -8,14 +8,16 @@ Only when the user asks for the picture itself, not just the prompt.
    user signs in, so there is no key that could leak.
 2. **A key is set** for Google or OpenAI: use that vendor's current model. Read its documentation
    for the call first; names and prices change every few months.
-3. **Neither:** give the prompt with the note that the free Gemini app makes pictures without a key
-   or a plan, and where to save the file. Do not install anything or ask for a key in the chat.
+3. **Neither:** offer FLUX 3, free online or on the user's own Mac: `references/free-pictures.md`.
+   Install nothing without a yes, and never ask for a key in the chat. Who wants neither gets the
+   prompt with the note that the free Gemini app makes pictures without a key.
 
 Only servers on the vendor's own address, documented there. No copies by strangers that want a key.
 
 ## Before the first picture
 
-- Say model, number, size, price each and total, and that a retry costs again. Wait for a yes.
+- Where pictures cost money: say model, number, size, price each and total, and that a retry costs
+  again. Wait for a yes.
 - Unless the user sets another limit: at most 4 pictures and 0.50 dollars, drafts small, only the
   chosen one large. After a timeout do not repeat by yourself; the first try may have been billed.
 - Name every file of the user's that would be uploaded and the service it goes to, and ask. No

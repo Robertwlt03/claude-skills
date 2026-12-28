@@ -1,6 +1,6 @@
 ---
 name: design-direction
-description: Use before building any new landing page, sign-up page, web page, app screen or dashboard, however small, for a bakery, school or club too, and when something looks generic or AI-made, such as "build a landing page for our gym" or "this looks like every AI site". Shows three real first screens to pick from, then builds the chosen one with its own tokens, pictures in layers and tested motion, and has it reviewed fresh. Not for a local business's complete website, polishing an existing look or slides.
+description: Use before building any new landing page, sign-up page, web page, app screen or dashboard, however small, for a bakery, school or club too, and when something looks generic or AI-made, such as "build a landing page for our gym" or "this looks like every AI site". Shows three real first screens to pick from, then builds the chosen one with a clear order and menu, its own tokens, the kind of pictures its page type needs and tested motion, and has it reviewed fresh. Not for a local business's complete website, polishing an existing look or slides.
 ---
 
 # Design direction
@@ -19,6 +19,10 @@ first component exists, builds it without softening it, and lets a fresh pair of
   answer, commit alone and go on.
 - **Familiar is allowed when asked.** When the user wants the look of their category, build the
   category standard at full craft, with two or three named products as the bar.
+- **Clear before striking.** Visitors find what they came for within one menu click and one
+  screen. Order, menu and sizes come first; the look serves them.
+- **The whole round, unasked.** Sort, get the best pictures, build, look at every screen enlarged,
+  fix, look again. The user should not have to ask for better pictures, a menu or a second look.
 - **Your first idea is the average.** The first palette, face and layout that come to mind are
   what every model ships for this subject. Treat them as spent and look further.
 - **Real content, no invented facts.** Prices, customers, numbers and promises come from the
@@ -35,6 +39,8 @@ first component exists, builds it without softening it, and lets a fresh pair of
 2. **Name the mode** from the surface: **read** (understand), **operate** (get a task done),
    **persuade** (decide and act), **experience** (the work itself is the point). Persuade and
    experience get full commitment; read and operate show ambition as precision and restraint.
+   Then name the **type of page** in `references/page-types.md`: its entry says what leads, which
+   pictures fit (photo, render, drawing, interface, none), how much moves and what stays out.
 3. **Name the subject:** what this thing does that others do not, who uses it and in what real
    scene (where, when, under what light), and the one job of this surface.
 4. **Name the rut:** the page this category always ships and its predictable opposite, using
@@ -55,9 +61,11 @@ first component exists, builds it without softening it, and lets a fresh pair of
    Signature move: <the one thing only this interface does>
    Color: <strategy, then 4 to 6 world colors as roles with text colors, plus states and ring>
    Type: <display, body, and a utility face if needed, with fallbacks>
-   Pictures: <the lead picture or object, its layers, and where it comes from>
-   Layout: <one sentence, plus the spacing and radius scale>
-   Motion: <the one orchestrated moment, and where there is none>
+   Lettering: <the name in which material, or "plain" with the reason>
+   Pictures: <the means its page type asks for, the lead picture, its light, and how it is made>
+   Structure: <the menu, and the sections in order, each with the form its content takes>
+   Layout: <container, spacing and radius scale>
+   Motion: <the one moment, its technique, scroll pixels per frame, and where there is none>
    Bar: <two real sites whose level of finish this has to reach>
    Risk: <the honest weak spot of this direction>
    ```
@@ -70,12 +78,15 @@ first component exists, builds it without softening it, and lets a fresh pair of
    than one file or work in a repository, also write a DESIGN.md beside them now, with the block,
    the tokens and the rules in `references/tokens.md`; step 10 brings it in line with what was
    built.
-7. **Build in this order:** the still page, then its refinement, then motion. Follow
-   `references/build.md` and `references/depth.md`, with the words written first as
-   `references/copy.md` says: tokens only, every control in the direction's vocabulary and all its
-   states, the first screen as a thesis, the subject shown at work, real photographs for places and
-   products (the user's own, else stand-ins as `references/photos.md` allows), the
-   world's own drawings for the rest, and one detail that lives on real data. Before writing the
+7. **Build in this order:** the sections and the menu as `references/structure.md` says, with
+   plain fields where pictures will stand, the lead picture (`references/render.md` for anything
+   rendered, `references/lettering.md` when the name is made of the subject's material), the
+   still page, then motion. Follow `references/build.md` and `references/depth.md`, with the
+   words written first as `references/copy.md` says: tokens only, every control in the
+   direction's vocabulary and all its states, the first screen as a thesis, the subject shown at
+   work, real photographs for places and products (the user's own, else stand-ins as
+   `references/photos.md` allows), the world's own drawings for the rest, and one detail that
+   lives on real data. Before writing the
    file, hold the draft against this list:
 
    - The headline says what this is and for whom; one hard fact and the main action, named by
@@ -102,12 +113,13 @@ first component exists, builds it without softening it, and lets a fresh pair of
      --size 375x812 --dark
    ```
 
-   Open the sheet and check it against the end of `references/depth.md`. When the page moves, add
-   three separate runs, each into its own folder: `--calm`, then `--no-script`, then
-   `--block cdn.jsdelivr.net`. Every text and picture must still be there. Drive the states too: hover, focus, open menus, an error, an empty list,
-   an overlong name. Check what the script cannot see (a heading with one word set apart, the page
-   ground, identical blocks; see `references/defaults.md`) and fix it together with overflow,
-   contrast below 4.5:1, missing focus and tap targets under 44px.
+   Open the sheet, then every still at full size, and check them against the ends of
+   `references/structure.md` and `references/depth.md`. When the page moves, add three separate
+   runs, each into its own folder: `--calm`, then `--no-script`, then `--block cdn.jsdelivr.net`.
+   Every text and picture must still be there. Drive the states too: hover, focus, open menus, an
+   error, an empty list, an overlong name. Check what the script cannot see (a heading with one word
+   set apart, the page ground, identical blocks; see `references/defaults.md`) and fix it together
+   with overflow, contrast below 4.5:1, missing focus and tap targets under 44px.
 9. **Fresh review.** When the Agent tool is available, start a new subagent. Give it only the
    screenshots first and let it write down what the page is for and what its idea is; a mismatch is
    the first thing to fix. Then give it the request, the direction block, `references/defaults.md`
