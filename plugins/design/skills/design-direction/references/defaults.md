@@ -53,7 +53,8 @@ Open the page's source and look for each; every hit is rewritten unless the user
 - a small capitalized label above every heading
 - numbers 01, 02, 03 on content that is not a sequence
 - meta text joined with middle dots, and an arrow glued to every link
-- emoji as icons, gradient text, a colored bar down one side of a card
+- emoji as icons, a colored bar down one side of a card
+- gradient text; letters drawn as a material of the world, such as rope or wood, are fine
 - a monospace face for labels to look technical
 - stock photos of people at laptops, abstract 3D blobs, a decorative shader behind a cafe's menu
 

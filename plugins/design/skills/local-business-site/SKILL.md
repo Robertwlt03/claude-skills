@@ -7,8 +7,9 @@ description: Use when a local business needs its complete website, such as "a we
 
 People look up a local business on a phone, usually from a map or a search, and want four
 answers fast: is it open, where is it, how do I call or book, does it have what I need. This
-skill builds the small site that gives those answers from the owner's facts, marks every fact
-that is missing instead of inventing it, and tells search engines the same facts the page shows.
+skill builds the small site that gives those answers from the owner's facts, in a look that could
+only belong to this business, marks every fact that is missing instead of inventing it, and tells
+search engines the same facts the page shows.
 
 ## Ground rules
 
@@ -18,6 +19,8 @@ that is missing instead of inventing it, and tells search engines the same facts
   awards, founding years, prices, menu items, parking or accessibility features.
 - **Visitors' questions first.** The order of `references/page.md`: the call and route actions
   and the hours before any story about the business.
+- **A look of its own.** A correct page that could belong to any shop of the trade is not finished.
+  The look comes from this business's world and shows its goods large (`references/look.md`).
 - **Markup says what the page says.** The JSON-LD holds only facts written in the visible text,
   in the same words and numbers; a missing fact is left out of it, never a placeholder there.
   Name, address and phone read the same in header, body and footer; the title carries the name
@@ -39,22 +42,28 @@ that is missing instead of inventing it, and tells search engines the same facts
    everything else missing becomes a placeholder.
 2. **Pick the schema.org type** and plan the markup with `references/local-search.md`, including
    the properties of that type (a restaurant's cuisine and reservations, a practice's specialty).
-3. **Build the page** with `references/page.md`: default `site/index.html` and `site/styles.css`
+3. **Decide the look** with `references/look.md` and write its block down before any HTML. A brand,
+   token file or existing look the user has comes first; the block then fills what it leaves open.
+4. **Build the page** with `references/page.md`: default `site/index.html` and `site/styles.css`
    unless the project already has a structure; one page with sections unless the user asks for
-   more. Write in the business's language (the user's language if nothing else is given), and
-   take the colors and type from the user's brand or a project token file if there is one.
-4. **Write the JSON-LD, title and description** from the visible text, as
+   more. Write in the business's language (the user's language if nothing else is given).
+   Save the whole page first, with every section, its text and a plain colored field where each
+   picture will stand; the owner then has a site whatever happens next. Then make the lead picture
+   and put it in, then the others one by one.
+5. **Write the JSON-LD, title and description** from the visible text, as
    `references/local-search.md` says.
-5. **Check**: `node scripts/check-site.mjs site/index.html`, with the script's path inside this
+6. **Check**: `node scripts/check-site.mjs site/index.html`, with the script's path inside this
    skill's folder, and fix every FAIL. Then compute the contrast of every text and control pair
-   from `references/page.md`. If the session can show a page, look at it at 375 px and 1280 px
-   and tab through it once.
-6. **Report** in the user's language, in the shape below.
+   from `references/page.md`. If the session can show a page, photograph all of
+   it at 375 px and 1280 px, go through the list at the end of `references/look.md`, and tab
+   through it once.
+7. **Report** in the user's language, in the shape below.
 
 ## Report
 
 ```text
 Written: <files>
+Look: <the world in one line, the lead picture, and what the look rests on>
 Type: <schema.org type and why>
 Open placeholders: <n>
 | Placeholder | What is missing | Where |
@@ -75,6 +84,6 @@ Google Fonts on load, hours only in a JPEG, a contact form, and JSON-LD with an
 
 ✅ `site/index.html` for a bakery: name, "Backhaus in Augsburg-Pfersee", buttons **Anrufen**
 and **Route**, the hours as a table with Sunday "geschlossen" and the Christmas break above it,
-the offer in the owner's words, the address with a directions link, footer links to Impressum and
+each bread rendered large with crust, flour and shadow on the dark red of the oven's bricks, the offer in the owner's words, the address with a directions link, footer links to Impressum and
 privacy policy; a `Bakery` JSON-LD whose name, address, phone and hours match the text,
 `[TODO PHOTO: Foto der Theke]` where a photo belongs, check-site OK, lowest contrast 5.1:1.

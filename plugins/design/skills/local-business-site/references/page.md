@@ -6,10 +6,11 @@ Most visitors arrive from a map or a search on a phone and want one of four thin
 where is it, how do I call or book, does it offer what I need. The page answers them in this order:
 
 1. **Header**: the name (as text or the supplied logo with the name as its `alt`), and at phone
-   width nothing else that pushes the content down. No hamburger menu for a one-page site; at most
-   three anchor links.
+   width nothing else that pushes the content down. No hamburger menu for a one-page site; three
+   to five links named like the sections, on phones in one row that scrolls sideways.
 2. **Hero, first screen at 375 px**: one line on what the business is and where ("Backhaus in
-   Augsburg-Pfersee"), today's status in words only if it can be written statically (no "open
+   Augsburg-Pfersee"), today's status when a small script works it out from the hours in the
+   shop's own time zone (without the script the hours stand there instead, never a fixed "open
    now" that goes stale), and the two main actions as large links: **Anrufen** (`tel:`) and
    **Route** (directions link), or **Tisch reservieren** / **Termin buchen** when a booking way
    exists. One primary action, one secondary.
@@ -44,7 +45,8 @@ sends the visitor's IP address to that service. By default:
 ## No heavy dependencies, no tracking
 
 - Plain HTML and one CSS file (or a `<style>` block), no framework, no build step, no JavaScript
-  unless a feature needs it, and then a few lines inline.
+  unless a feature needs it (today's status, the one moment of the look), and then a few lines
+  inline. Without the script every fact is still there.
 - Fonts: the system font stack, or a font file the user supplies or that is self-hosted under an
   open license (`font-display: swap`, WOFF2, one or two weights). Never a font loaded from a font
   service's servers: in Germany a court held in 2022 that this passes the visitor's IP address
@@ -53,9 +55,9 @@ sends the visitor's IP address to that service. By default:
   A site that sets no cookies and loads nothing from other hosts needs no consent banner. If the
   user asks for one of these, add it and say in the report that it needs a consent step and a
   part in the privacy policy.
-- Images: only those supplied, resized to at most twice their display width, WebP or AVIF with
+- Images: photographs only as supplied, and pictures of the goods made as `look.md` says; resized to at most twice their display width, WebP or AVIF with
   a JPEG fallback where needed, `width` and `height` set, `loading="lazy"` below the first screen,
-  `fetchpriority="high"` on the hero image. Below 200 KB for the whole first screen is a fair aim.
+  `fetchpriority="high"` on the hero image. Below 300 KB for the whole first screen is a fair aim.
 
 ## Accessibility: WCAG 2.2 AA
 
@@ -87,10 +89,9 @@ sends the visitor's IP address to that service. By default:
 
 ## Look
 
-Calm and specific to the trade, not a template: one brand or accent color from the user (or
-the logo), a neutral background, one typeface stack, generous line height (1.5 for body), a
-readable measure (about 65 characters), spacing on a 4 px base, and the owner's own photos
-when there are any. The call and route buttons are the most visible things on the first screen.
+`look.md` decides it. Whatever the look, the text keeps a generous line height (1.5 for body), a
+readable measure (about 65 characters) and spacing on a 4 px base, and the call and route buttons
+are the most visible controls on the first screen.
 Avoid the marks of a generated page: cream background with terracotta for every trade, rows of
 identical rounded cards, small capital labels above every heading, arrows on every button, and
 numbered markers on content that is not a sequence.

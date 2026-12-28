@@ -23,6 +23,34 @@ All notable changes to this project are listed here. The format follows
   looks for ignored failure values of called services and for branches no value can reach. The
   `workflow` plugin is 0.7.0.
 
+- `image-prompts` can make pictures for free with FLUX 3, online with a Hugging Face account or on
+  a Mac with an Apple chip, and says how to repair a single error without changing the rest.
+- `design-direction` shows three real first screens and lets you pick one, unless you tell it to
+  decide. It builds pages in layers, with real photographs, cut-out subjects and large type, and
+  moves them with nine GSAP recipes that ran in a browser. Two tools come with it: one photographs
+  a page along the scroll, also without script or motion, and one cuts a subject out of a
+  photograph on a Mac.
+- `local-business-site` gives every business a look of its own: it decides on a world, a lead
+  picture and the rhythm of the page before it writes any HTML, and shows the goods large instead
+  of only listing them.
+- `design-direction` sorts a page before it styles it: a menu, one question per section, the form
+  that fits the content, and type sizes that show what leads. For 3D pictures it uses Blender when
+  you have it or agree to install it, with real light and short loops, and other tools when you do
+  not. Its render queue makes one picture at a time and lets the computer cool down in between.
+- `design-direction` knows 19 types of pages, from shop to manga, and what each one needs:
+  photographs, renders, drawings or the real interface, how much white space and how much movement.
+  The numbers come from pages opened and measured. Scroll scenes are now films with enough frames,
+  so they run smoothly.
+- `design-direction` keeps words readable over any picture: they get a ground made of the scene's
+  own material, and the contrast is measured on the worst pixel. Charts and timetables take the form
+  people already know, and a 3D world becomes one camera journey that answers the pointer.
+- `design-direction` can make a business's name out of what it handles, such as dough, honey, cast
+  iron or wet sand, and checks a 3D model in a fixed order, from proportion to light, until it looks
+  like a photograph. It also allows a page one dry line per screen. `local-business-site` does the
+  same for shops.
+- `image-prompts` makes the picture too when you ask for it: it says what it costs first, never
+  asks for a key in the chat, and uploads nothing without a yes. `design` is 0.11.0.
+
 ### Changed
 
 - The collection is called Double Sniff, with its own logo, a shorter README and pen drawings on
@@ -31,7 +59,7 @@ All notable changes to this project are listed here. The format follows
   `Robertwlt03/double-sniff-claude-skills`, and install your plugins again.
 - Every skill in `workflow`, `writing` and `design` has a description less than half as long that
   opens with when to use it. Claude Code shortens the list of skills when it gets too long, the
-  rarely used ones first, and used to cut exactly that part. `writing` is 0.5.1, `design` 0.10.1.
+  rarely used ones first, and used to cut exactly that part. `writing` is 0.5.1.
 - `lean-code` has a way through bugs whose cause is not visible: a command that fails first, two or
   three testable causes, and a stop after two failed fixes. A bug fix always keeps its test, and
   covers code that repeats the same wrong assumption without calling the faulty function.
