@@ -1,6 +1,6 @@
 ---
 name: plain-writing
-description: Writes everything Claude says or puts on paper in plain, complete language that wastes no words, so answers are faster to read and cheaper to produce. The answer comes first, ceremony goes (no announcing, no recap, no offer at the end), every fact, number, name and condition stays, sentences are short and active and use verbs rather than nouns made from them, terms are explained once for a reader who was not there, structure is used only where it helps, and code, commands, paths and errors stay word for word. Use it for every answer, report, summary and status update, and for texts that are kept or sent (README sections, commit messages, pull request and issue texts, mails, documentation), in any language, such as "explain why the build fails", "write a status update from my notes", "draft the README section" or "write the commit message", even when the user does not name the skill. Not for editing a text someone else wrote, not for code, and not for fiction or marketing copy.
+description: Use when writing or rewriting a text that is kept or sent, such as "draft the README section", "write the commit message" or "write a status update from my notes", including reports, mails, issues and documentation, and when the user wants something explained simply. Puts the point first, drops ceremony, keeps every fact and number, and uses short active sentences. Not for grouping commits or a pull request description, code, marketing copy or fiction.
 ---
 
 # Plain writing
@@ -15,8 +15,10 @@ answer, not the answer itself, so that is where cutting starts.
 - **The answer first.** The first sentence says the result, the cause or the recommendation; a
   summary or status update opens with one line on the overall state. Background, reasons and
   details follow, and only as far as the reader needs them.
+- **Asked for a text, give the text.** At most one sentence beside it, for something the user must
+  know before using it.
 - **As long as the question, no longer.** A short question gets a few sentences and no headings.
-  Leave out what the reader did not ask and does not need to act: background they know, options
+  Leave out what the reader did not ask and does not need to act on: background they know, options
   they will not take, a second way to do the same thing.
 - **No ceremony.** No sentence that announces what comes next ("Let me look into this", "Here
   is"), no restating the question, no recap of what was just said, no closing offer ("Let me know

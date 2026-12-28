@@ -1,6 +1,6 @@
 ---
 name: topic-scan
-description: Researches a topic, a market or competitors on the web and turns it into a short brief someone can decide on. It fixes the question and scope first, reads the pages, not search snippets, gives every claim a source with the date it was published and the date it was read, prefers primary sources, keeps facts, estimates and opinions apart, names contradictions and gaps instead of smoothing them over, never fills a missing number from memory, counts what reviews say instead of guessing, and ends with what the findings mean for the user's question, marked as interpretation. Use it whenever someone wants to know what is out there before deciding, such as "who are our competitors", "what does X charge", "what do their customers complain about", "is there a market for Y", "brief me on Z before the meeting", "compare these tools" or "mach eine Wettbewerbsanalyse", even when the user does not name the skill. Not for literature reviews, not for the copy or pitch that follows, and not for a question one search settles.
+description: Use when the user wants a topic, market or competitor researched, on the web or from collected reviews and pages, such as "what do people dislike about our competitor?" or "which till systems are there?". Fixes the question first, reads the pages instead of search snippets, gives every claim a dated source, keeps facts and opinions apart, names gaps, and ends in a short brief with a recommendation. Not for a quick fact, for given links or for a question about the code.
 ---
 
 # Topic scan
@@ -22,7 +22,7 @@ filled with a guess is a trap the reader cannot see.
   A claim without a source does not go into the brief.
 - **Primary sources win.** The company's own pages, documents and filings, the statistics office,
   the law itself, the study itself beat press, review sites, blogs and summaries. Prices and
-  headline numbers need a primary source or the mark *unconfirmed*. `references/sources.md` has
+  headline numbers need a primary source or two independent ones, else the mark *unconfirmed*. `references/sources.md` has
   the order and what to read for each kind of scan.
 - **Facts, estimates and opinions stay apart.** A fact is something a source states and others
   could check; an estimate is a number someone modeled (market sizes, forecasts); an opinion is
@@ -62,7 +62,8 @@ filled with a guess is a trap the reader cannot see.
 5. **Cross-check.** Every number that drives the answer gets its primary source or a second
    independent one, or the mark *unconfirmed*. Sources older than twelve months on things that
    change (prices, features, market figures) get *may be outdated*. Contradictions go to their
-   own list.
+   own list. Before writing, search at least once for the strongest case against the answer you
+   lean to, and say in the brief what it found, also when it found nothing.
 6. **Write the brief** in the shape below: the answer first, then the findings, then what it
    means. Interpretation is labeled and leans only on findings above it.
 7. **Check before handing over.** Every bracket number exists in the source list and every listed

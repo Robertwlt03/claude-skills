@@ -1,6 +1,6 @@
 ---
 name: explainer-video
-description: Makes a short explainer video (about 30 to 120 seconds) for a product, a feature or an idea, made locally with free tools. It writes the script first in spoken language with a time per scene, then a storyboard (scene, what is shown, on-screen text, motion), keeps one idea per scene and readable on-screen text in every scene because most people watch muted, uses calm motion with a purpose and a calm cut for reduced motion, sets the format per channel (16x9, 9x16, square or 4x5 with safe zones), builds the scenes as one HTML page with CSS and SVG animation, renders it frame by frame with headless Chrome and ffmpeg into an MP4, and checks stills by eye. Adds a voice-over and a captions file only when asked, takes every claim from the user's material and invents none. Use it whenever someone wants an explainer, product, feature, promo or social video, an animated walkthrough, or "a short clip that explains X", even unnamed. Not for editing filmed footage, screen recordings, GIF stickers or talking-head videos.
+description: Use when the user wants a short video, such as "make a 60 second product video" or "a short clip that explains the feature", including promo, feature and social clips and animated walkthroughs. Writes script and storyboard, builds the scenes as a web page and renders an MP4 locally, readable without sound, with voice and captions on request. Not for editing filmed footage, screen recordings, GIFs or talking heads.
 ---
 
 # Explainer video
@@ -53,11 +53,12 @@ who has to read it on a small screen.
    Keep it in one file with no web fonts or scripts from the internet, so it renders offline.
 6. **Check stills.** Render a still at the end of every scene (where all its text is shown) and
    one mid-move, in every format, and look at each:
-   `node scripts/render.mjs video.html stills/ --at 3.9,9.9,… --size 1080x1920`. Fix and repeat
+   `node "${CLAUDE_SKILL_DIR}/scripts/render.mjs" video.html stills/ --at 3.9,9.9,… --size 1080x1920`. Fix and repeat
    until every check in `references/motion-and-text.md` passes.
-7. **Render.** `node scripts/render.mjs video.html video.mp4 [--size …] [--fps 30]`, then the
-   calm cut with `--reduced-motion` when the video will autoplay on a page. If Chrome or ffmpeg
-   is missing, say which and how to install it (`brew install ffmpeg`). If a sandbox keeps
+7. **Render.** `node "${CLAUDE_SKILL_DIR}/scripts/render.mjs" video.html video.mp4 [--size …] [--fps 30]`, then the
+   calm cut with `--reduced-motion` when the video will autoplay on a page. If Node 22,
+   Chrome or ffmpeg is missing, say which and how to install it (`brew install ffmpeg`); on
+   Windows or Linux set `CHROME=<path to the browser>`. If a sandbox keeps
    Chrome from starting, run the command outside it only where the session lets the user
    approve that, or hand over the exact command; never switch to another renderer unasked.
    Either way the page is delivered and the report below still comes complete.

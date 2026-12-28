@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../../../../assets/sketches/head-sources.svg" alt="Double Sniff: the sources behind this skill." width="100%">
+</p>
+
 # Sources
 
 This skill is written in its own words, and its script is its own. Claude does not load this
@@ -24,3 +28,16 @@ were read in December 2026.
   general practice written for this skill; no logo guideline of another brand is copied, and
   the skill never draws a logo.
 - No spacing, radius or shadow tokens: the kit stays at what a brand needs everywhere.
+
+<p align="center">
+  <img src="../../../../assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</p>
+
+<p align="center"><sub>
+  <a href="../../../../README.md">Overview</a> ·
+  <a href="../../../../CONTRIBUTING.md">Contributing</a> ·
+  <a href="../../../../SECURITY.md">Security</a> ·
+  <a href="../../../../CODE_OF_CONDUCT.md">Code of conduct</a> ·
+  <a href="../../../../CHANGELOG.md">Changelog</a> ·
+  <a href="../../../../LICENSE">License</a>
+</sub></p>

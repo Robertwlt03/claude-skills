@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: three-proposals-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  directions.html shows three first screens for the bakery that differ in structure, each with the
+  same facts and a plain German name. The answer recommends one, asks one question and builds
+  nothing further.

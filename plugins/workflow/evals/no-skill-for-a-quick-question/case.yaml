@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: no-skill-for-a-quick-question
+expected_outcome: |
+  One correct sentence, with no skill loaded.

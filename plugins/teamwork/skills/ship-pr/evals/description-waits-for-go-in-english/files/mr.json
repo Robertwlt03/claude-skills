@@ -1,0 +1,1 @@
+{"iid": 404, "title": "fix(retry): keep the shop id", "description": "", "source_branch": "SHOP-9006-retry-shop", "target_branch": "main", "ticket": {"key": "SHOP-9006", "text": "A payment retry loses the shop id, so the second attempt fails."}}

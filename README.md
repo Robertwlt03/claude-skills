@@ -1,112 +1,273 @@
 <p align="center">
-  <img src="assets/banner-readme.svg" alt="claude-skills: Skills that teach Claude how you work." width="100%">
+  <img src="assets/header.svg" alt="Double Sniff. Claude skills that check their own work. A dog whose ears are curly braces." width="100%">
 </p>
 
-Skills for Claude Code that turn a way of working into steps Claude follows on its own. A skill is a short Markdown
-file: Claude reads its one-line description all the time and loads the full instructions only when a task matches.
-The collection grows one skill at a time, each one tried on real work before it lands here.
+# Make Claude check its work before it says "done"
 
-## <img src="assets/icons/features.svg" height="33" align="absmiddle" alt="">What it does
+Double Sniff is a free set of 35 skills for Claude Code: for code, teamwork, web pages, slides, texts and games. They
+make Claude look first, do the work, check the result, and tell you what it could not check.
 
-| Skill | Plugin | What it does |
+<p align="center">
+  <img src="assets/examples/eight-pages.webp" alt="Eight real pages, built by Claude, one for each kind of page: a table lamp, a honey shop, a bakery, a barbell gym, an energy dashboard, a puzzle game, an anime and a magazine article." width="100%">
+</p>
+
+Eight kinds of pages, and none looks like the next. Before Claude draws anything, it asks what kind of page this is:
+a game may be 3D, a shop needs photographs, an anime is drawn, a tool stays calm.
+
+| Page | Kind | Try this |
 |---|---|---|
-| [build-plan](plugins/workflow/skills/build-plan/SKILL.md) | workflow | Plans a piece of work before it is built and writes it to PLAN.md as small tasks, each with a brief a fresh session can carry out by reading only that brief and the files it names: it reads the project first, asks at most one round of up to three questions, writes the rest down as assumptions, records decisions with their reasons, orders the tasks, marks which can run side by side, gives each a check, and builds nothing itself. |
-| [skill-benchmark](plugins/workflow/skills/skill-benchmark/SKILL.md) | workflow | Measures whether a skill helps with Claude Code's own eval runner against a clean baseline: loads the suite for free first, makes every grader check something the judge can see, says the cost before each run, runs each case with and without the plugin, reads failures by cause (not triggered, steps skipped, skill wrong, grader wrong, noise), and fixes the skill or the grader without loosening what the task requires. |
-| [automation-blueprint](plugins/workflow/skills/automation-blueprint/SKILL.md) | workflow | Plans how a recurring chore gets automated before anything is built, in a one-page BLUEPRINT.md you approve: it maps today's steps with owners and minutes, cuts what need not happen, does the math on time saved against build and upkeep, picks the lightest option that works (a checklist, a script, a scheduled job, a tool already in use, a Claude Code skill, hook or scheduled task), and names the trigger, the failure handling and the human gate for every step that sends, pays, deletes or publishes. |
-| [lean-code](plugins/workflow/skills/lean-code/SKILL.md) | workflow | Writes and changes code so a change holds only what the task needs: reads the touched code first and fixes a bug at its root, checks whether the code base, the standard library, the platform or an installed dependency already does the job, changes only the lines the task asks for, keeps validation, error handling, security and accessibility, leaves one small check for logic that can break, and answers with the changed files and at most three lines. |
-| [review-until-clean](plugins/workflow/skills/review-until-clean/SKILL.md) | workflow | Reviews finished code in rounds until one finds no new blocking problem: tests and checks, an inspection of every changed file, a look for code that should not exist, and a review against the task for correctness, silent failures, tests and security whose findings are confirmed before they are fixed. Then three focused passes for bugs, performance and maintainability (code that explains itself, checked against the docs of the versions in use), a last doubt pass that looks for the one problem still hidden, fresh proof, and a report that opens with a table of what was fixed and what needs you. |
-| [skill-audit](plugins/workflow/skills/skill-audit/SKILL.md) | workflow | Checks someone else's skill, plugin or marketplace before you install it, by reading it and never running it: what starts on its own (hooks, MCP servers, monitors, executables, shell lines run when a skill loads), what it fetches, every network call and host, the secrets and user data it reads, changes outside its folder, hidden or encoded instructions (HTML comments, invisible Unicode, lookalike letters, Base64), text that tries to steer the reviewer, its license and size, and a verdict of install, install with limits or do not install with file and line for each finding. |
-| [artifact-page](plugins/design/skills/artifact-page/SKILL.md) | design | Builds or reworks a page published as a Claude Artifact: its own look from color and type tokens in both themes, a toggle for Auto, light and dark that the viewer's browser remembers, read-aloud in a Claude voice for the whole page or one section, phone width, and one check before it is published. |
-| [ui-polish](plugins/design/skills/ui-polish/SKILL.md) | design | Polishes an existing interface without redesigning it: looks at the rendered result at phone and desktop width, in both themes, by keyboard and with reduced motion, checks it in order of impact from accessibility to performance, fixes each confirmed problem at the narrowest level, proves the fix, and reports a table of before, after and why. Copy follows the interface's language. |
-| [design-direction](plugins/design/skills/design-direction/SKILL.md) | design | Sets the look of a new interface before it is built: decides what the surface is for, names the look its category always ships so it can be avoided, drafts three directions from the audience's own world and commits to the strongest, writes it down as tokens and one signature move, builds it with full commitment and its own drawn assets, and has a fresh reviewer judge the result. |
-| [charts](plugins/design/skills/charts/SKILL.md) | design | Turns data into charts, figures and dashboards that are right by construction in any medium: the form from the data's job (sometimes a single number), color by the job it does and checked with a script instead of by eye, one axis, thin marks, a legend and selective labels, hover and a table view, and dark mode as its own palette. Brings its own checked default palette. |
-| [diagram](plugins/design/skills/diagram/SKILL.md) | design | Draws diagrams that show how something works (a flow, an architecture, a sequence, a state machine, a timeline, or what differs between two options) as hand-written inline SVG for pages and artifacts or as Mermaid for READMEs: one claim per figure, every arrow labeled, shapes on a grid with room for their text, color from the page or the renderer so it reads in light and dark, a caption and an accessible name, and a check in both themes. |
-| [brand-kit](plugins/design/skills/brand-kit/SKILL.md) | design | Writes a brand's basics down once so every later page and chart can use them: color tokens for light and dark from one brand color or the colors a project uses (brand ramp, neutrals, success, warning, danger, info), every text and control pair checked for contrast by a script, typefaces with fallbacks, logo rules and a few voice rules, delivered as a W3C design token file, CSS built from it and a short BRAND.md. |
-| [local-business-site](plugins/design/skills/local-business-site/SKILL.md) | design | Builds a small, fast website for a local business (shop, practice, craftsman, restaurant, club) from your facts: hours with holidays, address with directions, phone and booking first, a typed placeholder for every missing fact instead of an invented one, schema.org JSON-LD that matches the visible text, the same name, address and phone everywhere, phone width, WCAG 2.2 AA, nothing loaded from other hosts by default, and links to the legal pages without writing them. |
-| [image-prompts](plugins/design/skills/image-prompts/SKILL.md) | design | Writes prompts for image generators (Midjourney, GPT Image, Gemini, Flux, Stable Diffusion and others) from the image's purpose and a brand: subject, composition, framing, light, style, color, aspect ratio and the exact text in the image, worded the way each generator reads it, one shared style block and the tool's seeds or references for a series, a described look instead of living artists, real people or trademarks, and an alt text per image. It generates and sends nothing unless asked. |
-| [explainer-video](plugins/design/skills/explainer-video/SKILL.md) | design | Makes a short explainer video (30 to 120 seconds) for a product, a feature or an idea: a spoken script with a time per scene first, then a storyboard, one idea and readable on-screen text per scene for muted viewing, calm motion with a reduced-motion cut, the format and safe zone per channel, rendered on your own Mac from one HTML page through headless Chrome and ffmpeg, and stills checked by eye. Voice-over only when asked; no invented facts. |
-| [social-carousel](plugins/design/skills/social-carousel/SKILL.md) | design | Makes swipeable carousels for Instagram, LinkedIn and similar platforms from a topic or a text: a first slide that makes people swipe, one idea per slide and one next step at the end, the platform's current size, large type with 4.5:1 contrast and safe margins in the user's brand, one PNG per slide and a PDF for LinkedIn rendered with headless Chrome and looked at before it is done, a caption and alt text per slide, every figure from the user's material, and nothing posted. |
-| [slide-story](plugins/design/skills/slide-story/SKILL.md) | design | Builds a presentation that tells one story, as a self-contained HTML deck or the format you name: it starts from the audience and the one thing they should do or know afterwards, writes the slide titles first as full statements that carry the argument read alone, gives each slide one message proved by a number, chart, picture or quote instead of bullets, writes speaker notes, marks missing data instead of inventing it, checks the deck against the time slot with a script, and looks at every rendered slide. |
-| [plain-writing](plugins/writing/skills/plain-writing/SKILL.md) | writing | Writes everything Claude says or puts on paper in plain, complete language: the answer first, no announcing, recap or closing offer, every fact and condition kept, short active sentences, terms explained for a reader who was not there, structure only where it helps, and code and errors word for word. For answers, reports, status updates, README sections, commit and pull request texts and mails. |
-| [conversion-copy](plugins/writing/skills/conversion-copy/SKILL.md) | writing | Writes copy that should make a reader act (landing, product and pricing pages, sign-up blocks, calls to action) for one audience, channel and action: benefits first with features as proof, every claim from the brief or a visible placeholder instead of an invented number or quote, no hype, urgency and prices only as true as the brief, buttons that say what happens, counted length limits, and claims with legal weight flagged for review. |
-| [legal-pages-de](plugins/writing/skills/legal-pages-de/SKILL.md) | writing | Drafts the Impressum, the privacy policy and the note on cookies and consent of a German website from the facts you give and the services its code really loads: current law (DDG, TDDDG, GDPR, MStV), one part per service and none for services the site does not use, a typed placeholder for every missing fact instead of a guess, and a report that says it is no legal advice and lists what a lawyer should check. |
-| [topic-scan](plugins/writing/skills/topic-scan/SKILL.md) | writing | Researches a topic, a market or competitors on the web and writes a short brief to decide on: the question and scope fixed first, pages read rather than search snippets, every claim with its source, publication date and read date, primary sources first, facts, estimates and opinions kept apart, contradictions and gaps named instead of smoothed over, no number filled in from memory, review themes counted, and an ending that says what it means for your question. |
-| [link-digest](plugins/writing/skills/link-digest/SKILL.md) | writing | Turns a pile of links (pasted URLs, a bookmarks export, a reading list, saved pages) into a short digest sorted by topic: it opens and reads every link instead of guessing from its URL or title, gives each page one or two plain sentences, merges duplicates, marks links it could not reach or that need a login or sit behind a paywall, and never invents content. |
-| [game-feel](plugins/games/skills/game-feel/SKILL.md) | games | Finds where a game's actions feel flat and adds feel: response at once, feedback in motion, sound, camera, particles and rumble scaled to how often the action happens, weight through hit stop, and forgiveness such as coyote time and jump buffering, all from one table of values, with switches for shake and flashes and the player's reduced-motion setting respected. Worked-out code for Roblox in Luau, notes for browser games, Godot and Unity. |
-| [roblox-starter](plugins/games/skills/roblox-starter/SKILL.md) | games | Sets up a new Roblox game as a file-based project an AI agent can work on with the current stack: it reads Roblox's own guidance for code agents first, then creates a Rojo project with pinned tools, strict Luau, player data saved safely, remotes checked on the server, input through the Input Action System, a settings menu that honors the player's accessibility settings, tests and CI, a project CLAUDE.md, and the connection to Studio's MCP server. |
+| [Dusk](assets/examples/lamp) | A product, a table lamp | Turn the ring: the lamp dims from 400 lumens to 2. |
+| [Four Fields](assets/examples/honey) | An online shop | Add a few jars, and watch the total. |
+| [Krume](assets/examples/bakery) | A local business | It knows whether it is open, and which day you can pick up. |
+| [Twenty Kilo](assets/examples/gym) | A gym with a timetable | Set a weight, and the right plates slide on the bar. |
+| [Wattle](assets/examples/app) | Software and its [dashboard](assets/examples/app/dashboard.html) | Mark an alert as solved, and the counts follow. |
+| [Tidewright](assets/examples/tide) | A game, in 3D | Scroll down to the seabed, then play the level. Of 48 ways to build, one is right. |
+| [Rank F: Echo](assets/examples/anime) | An anime, drawn in 2D | Play the opening, then swing the broken sword. It works once. |
+| [Interval](assets/examples/magazine) | A magazine article | Scroll, and the tide comes in through the channels. |
 
-## <img src="assets/icons/install.svg" height="33" align="absmiddle" alt="">Install
+To open them, [download this repository](https://github.com/Robertwlt03/double-sniff-claude-skills/archive/refs/heads/main.zip),
+unpack it and open the `index.html` of a page. The game loads its 3D library from the web; offline it shows still
+pictures instead.
 
-In Claude Code, add this repository as a marketplace and install the plugins you want:
+<sub>None of them is a first try. A person looked at earlier versions, called them playful and choppy, and asked for calm,
+real pictures and smooth motion. What those rounds taught is now part of the `design` skills. The businesses are made up;
+the Wadden Sea in the magazine is real, and its sources are listed there. The lamp is rendered in Blender and the game is
+drawn live, both by code Claude wrote. Some pictures were made with AI, which each page says. Photographs: Wikimedia
+Commons, credited on each page; the island in the pictures above is Neuwerk by
+[Ralf Roletschek](https://commons.wikimedia.org/wiki/File:13-09-29-nordfriesisches-wattenmeer-RalfR-15.jpg),
+[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0), cropped.</sub>
+
+**New here?** A *skill* is a set of instructions Claude follows for one kind of job. A *plugin* is a pack of skills you
+install with one line. You need [Claude Code](https://code.claude.com/docs), nothing else to start.
+
+## It checks code, too
+
+You ask: *"Check my change before I push it."* In a test project with mistakes hidden in it, this
+came back:
+
+> **4 fixed, 1 needs you, 2 minor points only noted**
+>
+> ✅ **Fixed:** the last page of invoices was lost. Tests added.<br>
+> ✅ **Fixed:** a class nobody needed is gone.<br>
+> ⚠️ **Needs you:** money is stored in a way that can be off by a cent. Change it?<br>
+> ➖ **Not checked:** the code style tools.
+>
+> *Claude then broke each of the 4 fixes on purpose. The tests failed every time, so they really protect the code.*
+
+<sub>Shortened and put into plainer words. Two of the four fixes are shown.</sub>
+
+## Start in one minute
+
+<p align="center">
+  <img src="assets/sketches/start.svg" alt="Three steps: 1, add Double Sniff to Claude Code. 2, install one plugin. 3, ask in your own words, such as: check my change." width="100%">
+</p>
+
+1. Open Claude Code, copy this line with the copy button, paste it and press Enter:
+
+   ```text
+   /plugin marketplace add Robertwlt03/double-sniff-claude-skills
+   ```
+
+2. Install the first plugin the same way:
+
+   ```text
+   /plugin install workflow@double-sniff
+   ```
+
+3. Change some code, then ask: **"Check my change before I push it."**
+
+**You don't write code?** In step 2, take `design@double-sniff` for pages and slides, or `writing@double-sniff` for texts
+and ask: **"Write an email that moves our meeting to Friday."**
+
+Claude picks a skill by itself when your request fits. To be sure, call it by name: `/workflow:review-until-clean`.
+
+## How it works
+
+One sniff before the work, one after it.
+
+<p align="center">
+  <img src="assets/sketches/two-sniffs.svg" alt="Why two sniffs? You ask. First sniff, read: your code, your rules, the real cause. Then Claude does the work, only what you asked for. Second sniff, check: run it, look again, try to break it. What it finds goes back into the work. Then it tells you what is done, what needs you and what it could not check." width="100%">
+</p>
+
+## Does it help?
+
+Claude solved the same small tasks with and without `lean-code`:
+
+<p align="center">
+  <img src="assets/sketches/measured.svg" alt="lean-code measured on our own small tasks. Hard tasks solved, Sonnet 5.6: 8 of 16 without the skill, 10 of 16 with it. How well the code reads, rated blind by another Claude: 7.5 of 10 without, 8.4 with it. Clear tasks, Opus 5.6: 12 of 12 either way. Small tasks and few runs: a hint, not a proof." width="100%">
+</p>
+
+A clear task cost $0.22 with the skill and $0.21 without. A review with `review-until-clean` adds about 7 cents.
+
+On a landing page the gap was smaller: with and without `design-direction`, Opus 5.6 built a good-looking page, and an
+automatic rating scored both the same. With the skill, the booking form was on the first screen and missing details
+were marked on the page. It cost $3.45 instead of $1.96, with one run each.
+
+<sub>Hard tasks ran on Sonnet 5.6, clear ones on Opus 5.6. Another Claude rated the code without knowing which was
+which. These are our own runs, and their tasks are not in this repository yet. Every skill brings other test cases in
+its `evals/` folder.</sub>
+
+## Pick your skills
+
+<p align="center">
+  <img src="assets/sketches/plugins.svg" alt="What are you working on? Write code: the plugin workflow, start here. Work together on pull requests and tickets: teamwork. Make pages, slides and videos look good: design. Write clear and honest texts: writing. Build games: games." width="100%">
+</p>
+
+Install only what you need. Open a line to see its skills:
+
+<details>
+<summary><b>Code</b>: plan it, write it, check it. Start here (7 skills)</summary>
 
 ```text
-/plugin marketplace add Robertwlt03/claude-skills
+/plugin install workflow@double-sniff
 ```
+
+| Skill | What it does |
+|---|---|
+| [build-plan](plugins/workflow/skills/build-plan/SKILL.md) | Turns a piece of work into a PLAN.md of small tasks, each clear enough to build in a new chat. |
+| [skill-benchmark](plugins/workflow/skills/skill-benchmark/SKILL.md) | Measures whether a skill really helps, with and without it, and finds out why when it does not. |
+| [automation-blueprint](plugins/workflow/skills/automation-blueprint/SKILL.md) | Works out whether a recurring chore is worth automating, and how, on one page you approve. |
+| [lean-code](plugins/workflow/skills/lean-code/SKILL.md) | Fixes bugs at the root and writes only the code a task needs. Validation, security and tests stay. |
+| [review-until-clean](plugins/workflow/skills/review-until-clean/SKILL.md) | Reviews your finished change, fixes what it confirms, then breaks each fix on purpose to see whether the tests notice. |
+| [code-cleanup](plugins/workflow/skills/code-cleanup/SKILL.md) | Turns messy or generated code back into good code: a few places worth it, you pick, tests first, behavior unchanged. |
+| [skill-audit](plugins/workflow/skills/skill-audit/SKILL.md) | Reads someone else's skill or plugin before you install it, runs nothing, and ends with a verdict. |
+
+</details>
+
+<details>
+<summary><b>Teamwork</b>: from tickets to an answered review (10 skills)</summary>
 
 ```text
-/plugin install workflow@robertwlt03
+/plugin install teamwork@double-sniff
 ```
+
+| Skill | What it does |
+|---|---|
+| [split-changes](plugins/teamwork/skills/split-changes/SKILL.md) | Splits a branch that grew too big into small ones and proves that nothing got lost. |
+| [ticket-batch](plugins/teamwork/skills/ticket-batch/SKILL.md) | Works on three to five tickets at the same time and tests them with you. You start it by hand. |
+| [ship-pr](plugins/teamwork/skills/ship-pr/SKILL.md) | Proposes the commits and writes the description of a pull request, in your team's format. |
+| [review-pr](plugins/teamwork/skills/review-pr/SKILL.md) | Reviews someone else's pull request, proves each finding, and drafts threads for you to post. |
+| [answer-review](plugins/teamwork/skills/answer-review/SKILL.md) | Works through the comments on your own pull request and drafts the replies. |
+| [test-page](plugins/teamwork/skills/test-page/SKILL.md) | Tries a page out in the browser, from a quick check to a reproduced bug. Real data is read only. |
+| [doc-screenshots](plugins/teamwork/skills/doc-screenshots/SKILL.md) | Makes screenshots for a guide, all in the same style, with numbered marks and no personal data. |
+| [persona-jury](plugins/teamwork/skills/persona-jury/SKILL.md) | Prepares a hard decision with about ten independent personas and a jury. You start it by hand. |
+| [chat-housekeeping](plugins/teamwork/skills/chat-housekeeping/SKILL.md) | Sums up a chat, tidies the sidebar, or measures the time spent on a task. |
+| [learn-from-chat](plugins/teamwork/skills/learn-from-chat/SKILL.md) | Keeps what a chat taught as a tested rule, in the place where it will be read. |
+
+</details>
+
+<details>
+<summary><b>Design</b>: pages, charts, slides and videos made for their subject (11 skills)</summary>
 
 ```text
-/plugin install design@robertwlt03
+/plugin install design@double-sniff
 ```
+
+| Skill | What it does |
+|---|---|
+| [artifact-page](plugins/design/skills/artifact-page/SKILL.md) | Builds a Claude Artifact with its own look, a theme toggle and read-aloud. |
+| [ui-polish](plugins/design/skills/ui-polish/SKILL.md) | Finishes an existing interface without a redesign and shows before and after. |
+| [design-direction](plugins/design/skills/design-direction/SKILL.md) | Finds a look for a new page from the world of its audience instead of the usual template, then builds it. |
+| [charts](plugins/design/skills/charts/SKILL.md) | Picks the right chart for the data, checks its colors with a script, and works in light and dark. |
+| [diagram](plugins/design/skills/diagram/SKILL.md) | Draws one claim per diagram, as SVG or Mermaid, with every arrow labeled. |
+| [brand-kit](plugins/design/skills/brand-kit/SKILL.md) | Turns one brand color into checked color tokens, type and logo rules every later page can use. |
+| [local-business-site](plugins/design/skills/local-business-site/SKILL.md) | Builds a fast website for a shop, practice or club, and invents no fact that is missing. |
+| [image-prompts](plugins/design/skills/image-prompts/SKILL.md) | Writes prompts for image generators, worded for the one you use, and makes the picture when you ask. |
+| [explainer-video](plugins/design/skills/explainer-video/SKILL.md) | Makes a short explainer video on your own computer, script first. |
+| [social-carousel](plugins/design/skills/social-carousel/SKILL.md) | Makes carousels for Instagram and LinkedIn as finished images. |
+| [slide-story](plugins/design/skills/slide-story/SKILL.md) | Builds a presentation whose titles alone tell the story, with notes and a time check. |
+
+</details>
+
+<details>
+<summary><b>Writing</b>: texts that get to the point and invent nothing (5 skills)</summary>
 
 ```text
-/plugin install writing@robertwlt03
+/plugin install writing@double-sniff
 ```
+
+| Skill | What it does |
+|---|---|
+| [plain-writing](plugins/writing/skills/plain-writing/SKILL.md) | Writes texts you keep or send in plain language: the point first, every fact kept. |
+| [conversion-copy](plugins/writing/skills/conversion-copy/SKILL.md) | Writes copy that makes a reader act, with every claim backed or left open. |
+| [legal-pages-de](plugins/writing/skills/legal-pages-de/SKILL.md) | Drafts or checks the Impressum and privacy policy of a German website for your lawyer. |
+| [topic-scan](plugins/writing/skills/topic-scan/SKILL.md) | Researches a topic, a market or competitors and writes a sourced brief you can decide on. |
+| [link-digest](plugins/writing/skills/link-digest/SKILL.md) | Reads a pile of links and sorts them into a short digest. |
+
+</details>
+
+<details>
+<summary><b>Games</b>: a better feel, and a clean start for Roblox (2 skills)</summary>
 
 ```text
-/plugin install games@robertwlt03
+/plugin install games@double-sniff
 ```
 
-`/plugin marketplace update robertwlt03` fetches new versions. In a shell, the same commands work without the slash,
-such as `claude plugin marketplace add Robertwlt03/claude-skills`.
+| Skill | What it does |
+|---|---|
+| [game-feel](plugins/games/skills/game-feel/SKILL.md) | Finds where a game's actions feel flat and adds response, motion, sound and weight. |
+| [roblox-starter](plugins/games/skills/roblox-starter/SKILL.md) | Sets up a new Roblox game as a file-based project an AI agent can work on. |
 
-## <img src="assets/icons/use.svg" height="33" align="absmiddle" alt="">Use
+</details>
 
-Claude starts a skill by itself when a task matches its description: build-plan when you want work planned before it is
-built, automation-blueprint when a recurring chore should be automated or you wonder whether it is worth it, lean-code
-before the first code change of a task, review-until-clean when a coding task looks finished, before Claude says so,
-skill-audit before you install someone else's skill or plugin, design-direction when you want something new designed,
-artifact-page when you ask for an artifact, ui-polish when you want an interface to feel finished, plain-writing for
-every answer and text Claude writes, legal-pages-de when a German website needs its Impressum or privacy policy,
-conversion-copy for a landing page, pricing page, sign-up block or button text, topic-scan when you want a sourced brief
-on a topic, a market or competitors, link-digest when a pile of links or bookmarks should be sorted and summarized,
-game-feel when a game should feel better, roblox-starter when you start a Roblox game, charts for any chart or
-dashboard, diagram for a flowchart, an architecture, a sequence or a state diagram, brand-kit when a brand's colors,
-fonts, logo rules or voice should be written down, local-business-site when a shop, practice, restaurant or club needs
-its website, image-prompts when you need prompts for an image generator, explainer-video for a short video that explains
-a product, a feature or an idea, social-carousel for an Instagram or LinkedIn carousel, and slide-story for slides, a
-deck or a talk. You can also ask in your own words, such as "run the review rounds", "design a landing page for my
-bakery", "make this a page I can share" or "polish the settings page", or call a skill by name:
+## Is it safe?
 
-plain-writing is most useful when it shapes every answer, not only the ones that trigger the skill. The `writing`
-plugin brings it as an output style too; switch it on once:
+- **You stay in charge.** No skill commits, pushes or sends anything on its own. A Claude Artifact you ask for is
+  published on claude.ai, where only you can see it.
+- **You can read everything.** A skill is a text file. Some bring a small script for checks or pictures, which runs on
+  your computer; none of these scripts downloads or uploads anything. Research skills such as `topic-scan` have Claude
+  open web pages.
+- **It stays small.** A plugin adds only the short descriptions of its skills to a chat, roughly 500 to 1,200 tokens.
+  The full text loads when a skill is used.
+- **It is free.** Claude's work with the skills counts toward your plan, like any other chat.
+- **It is easy to remove:** type `/plugin uninstall` and pick the plugin.
+
+## Good to know
+
+<details>
+<summary><b>Use the coding skills every time, shape every answer, add your team's rules</b></summary>
+
+To have `lean-code` and
+`review-until-clean` used every time, add these lines to your `CLAUDE.md`:
+
+```text
+Before the first code change of a task, load the skill workflow:lean-code and follow it.
+Before you call a code task done, load the skill workflow:review-until-clean and follow it.
+```
+
+Two start only by hand, because they cost many tokens: `/teamwork:ticket-batch <board link or ticket keys>` and
+`/teamwork:persona-jury <question>`.
+
+`plain-writing` covers texts you keep or send. To shape every answer, switch on the output style of the same plugin:
 
 ```text
 /output-style writing:plain
 ```
 
-```text
-/workflow:review-until-clean
-```
+The `teamwork` skills hold the way of working, not your team's facts. Put those behind the request, and they replace
+the defaults: formats, hosts and what is allowed there, layouts, links. That keeps a team's prompt library short:
 
 ```text
-/design:artifact-page
+Propose the commits.
+
+Details: type(scope): summary, scope is required. Footer: Refs: #<ticket>. Target branch: develop.
 ```
 
-```text
-/design:ui-polish
-```
+</details>
 
-```text
-/design:design-direction
-```
+<details>
+<summary><b>What it needs, and how to update</b></summary>
 
-Each skill brings everything it needs in its own folder and relies on no other skill. Where a tool helps, such as a
-JetBrains IDE's MCP server for inspections, it is used when it is there, and the report says what had to do without it.
+Most skills need nothing else. Checks and renderings use Node 18 or newer (22 for videos), a Chrome-based browser and,
+for videos, ffmpeg; measuring time needs Python 3.11. Without them the skill says what it could not check.
 
-## <img src="assets/icons/how.svg" height="33" align="absmiddle" alt="">How it works
+`/plugin marketplace update double-sniff` fetches new versions. In a shell, the same commands work without the slash,
+such as `claude plugin marketplace add Robertwlt03/double-sniff-claude-skills`.
+
+</details>
+
+<details>
+<summary><b>How a skill is built</b></summary>
 
 ```text
 .claude-plugin/marketplace.json      the marketplace: its name and its plugins
@@ -117,30 +278,31 @@ plugins/<plugin>/skills/<skill>/     one folder per skill
     SOURCES.md                       where its ideas come from, for people; Claude never loads it
 ```
 
-Every skill states its defaults instead of asking, checks its own result before it reports, and answers in a fixed
-shape. A check of this repository's own makes sure every skill sits where Claude Code finds it, with a name that
-matches its folder and a description within Claude's limit.
+Each skill brings everything it needs in its own folder and relies on no other skill. Only its short
+description is always loaded; the full instructions load when a task fits.
 
-## <img src="assets/icons/contribute.svg" height="33" align="absmiddle" alt="">Contribute
+</details>
 
-Ideas and fixes are welcome as issues or pull requests; the
-[contributing guide](https://github.com/Robertwlt03/.github/blob/main/CONTRIBUTING.md) explains how. Before a pull
-request, run the checks that CI runs:
+## Contribute
 
-```bash
-pip install git+https://github.com/Robertwlt03/check-pipeline@v0.1.0
-```
+Ideas and fixes are welcome as issues or pull requests. [CONTRIBUTING.md](CONTRIBUTING.md) shows the way from an idea to
+a merged change, and [SECURITY.md](SECURITY.md) how to report a problem in private.
 
-```bash
-check-pipeline
-```
-
-## <img src="assets/icons/license.svg" height="33" align="absmiddle" alt="">License
+## License
 
 [AGPL-3.0-or-later](LICENSE), Copyright (C) 2026 Robert Walter. Whoever shares a changed
 version, or runs one as a service for others, publishes its source code under the same license.
 A community project, not affiliated with Anthropic.
 
 <p align="center">
-  <img src="assets/banner-footer.svg" alt="claude-skills, free and open source by Robert Walter" width="480">
+  <img src="assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
 </p>
+
+<p align="center"><sub>
+  <a href="README.md">Overview</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="CODE_OF_CONDUCT.md">Code of conduct</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="LICENSE">License</a>
+</sub></p>

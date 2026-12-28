@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../../../../assets/sketches/head-sources.svg" alt="Double Sniff: the sources behind this skill." width="100%">
+</p>
+
 # Sources
 
 This skill is written in its own words. Claude does not load this file; it records where the
@@ -27,3 +31,16 @@ ideas come from, for anyone who wants to read further. All sources were read in 
 - Hard gates for sending, paying, deleting and publishing, where some models prefer checkpoints
   over gates: the cost of a wrong unattended send or delete is the case this skill guards.
 - Nothing is built, scheduled or connected, not even a first prototype.
+
+<p align="center">
+  <img src="../../../../assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</p>
+
+<p align="center"><sub>
+  <a href="../../../../README.md">Overview</a> ·
+  <a href="../../../../CONTRIBUTING.md">Contributing</a> ·
+  <a href="../../../../SECURITY.md">Security</a> ·
+  <a href="../../../../CODE_OF_CONDUCT.md">Code of conduct</a> ·
+  <a href="../../../../CHANGELOG.md">Changelog</a> ·
+  <a href="../../../../LICENSE">License</a>
+</sub></p>

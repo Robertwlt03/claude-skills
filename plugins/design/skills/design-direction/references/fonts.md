@@ -7,11 +7,17 @@ checked in November 2026.
 
 ## Where they come from
 
-- **Google Fonts** (SIL Open Font License): load with the css2 API; the only font host a Claude
-  Artifact allows.
+- **Google Fonts** (SIL Open Font License): on a public site, download the files and serve them
+  from the site itself, because loading them from Google sends every visitor's IP address there,
+  which a German court found unlawful without consent (Munich Regional Court, 2022). The css2 API only in a
+  Claude Artifact, where it is the only font host allowed, or when the project already loads fonts
+  that way; then the report says so.
 - **Fontshare** (ITF Free Font License, free for personal and commercial use; the license ships
-  with the download): load from `api.fontshare.com` on a normal site; in an Artifact, embed the
-  font file as a data URI instead.
+  with the download): serve the downloaded files from the site itself as well; in an
+  Artifact, embed the font file as a data URI.
+- Files beside the page are also the faster choice: a slow font host holds back the first picture
+  for seconds. Chrome loads them from disk on a double-click too; where another browser refuses,
+  embed them.
 - A paid or "personal use only" face (common in font showcases on social media) goes in only
   when the user owns a license; otherwise name it as an option in the report and use a free face
   with the same character.

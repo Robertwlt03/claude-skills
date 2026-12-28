@@ -24,11 +24,17 @@ that this list may be out of date.
 - **Digital Omnibus**: the EU proposal of 19 November 2025 (COM(2025) 837) would move the cookie
   rules into the GDPR and add purposes without consent. It is a proposal, not law; the pages
   follow § 25 TDDDG.
-- **Accessibility statement**: since 28 June 2025 the BFSG requires consumer e-commerce services
-  (a shop or booking site that leads to a contract with consumers) to publish accessibility
-  information, unless they are a micro-enterprise (fewer than 10 staff and at most 2 million
-  euros turnover or balance sheet). It is not part of these pages; put it on the lawyer's list
-  for a shop.
+- **Accessibility**: since 28 June 2025 the BFSG requires consumer e-commerce services (a shop or
+  booking site that leads to a contract with consumers) to be accessible themselves and to publish
+  information about it; a statement alone is not enough. Fines go up to 100,000 euros.
+  Micro-enterprises that offer services are exempt (fewer than 10 staff and at most 2 million euros
+  turnover or balance sheet). Put it on the lawyer's list for a shop.
+- **Withdrawal button**: since 19 June 2026, § 356a BGB requires a function labeled "Vertrag
+  widerrufen" wherever consumers conclude distance contracts online and have a right of withdrawal,
+  with a confirmation step and a prompt receipt. It is not part of these pages; put it on the
+  lawyer's list for a shop.
+- **Data protection officer**: a ministry draft of 27 November 2026 would drop the 20-person rule
+  from 1 January 2028. It is a draft, not law; the pages follow § 38 BDSG.
 
 ## Official sources
 

@@ -1,6 +1,6 @@
 ---
 name: skill-benchmark
-description: Measures whether a skill really helps, with Claude Code's own eval runner against a clean baseline, and finds out why it does not where it falls short. It checks that the eval suite loads before anything costs money, makes every grader check one thing the judge can actually see, states the cost before each run, runs every case with and without the plugin, and reads the results by cause (the skill did not trigger, its steps were skipped, the skill is wrong, the grader is wrong, or noise), then fixes the skill or the grader and runs only the affected cases again, never loosening a grader just to make it pass. Use it whenever a skill or plugin should be tested, benchmarked or compared with the baseline, or an eval suite written or repaired, such as "benchmark the skill", "run the evals", "does this skill beat the baseline" or "why does this eval fail", even when the user does not name the skill. Not for testing application code, and not for reviewing a skill's text without running it.
+description: Use when a skill or plugin should be tested, benchmarked or compared with a run without it, or when an eval suite is written or fails, such as "run the evals" or "does this skill help at all?". Checks the suite for free, states the cost, runs cases with and without the plugin, finds the cause of each failure and fixes the skill or a wrong grader. Not for testing application code or for reading a skill without running it.
 ---
 
 # Skill benchmark
@@ -43,6 +43,8 @@ something real, and failures read by their cause instead of by their score.
    one `tool_used` grader on `Skill`, marked `arm: with-only`, shows whether the skill triggered.
    Fix what fails; a grader the judge cannot decide (it would need the file before the change)
    is rewritten into something checkable.
+   The prompt is one a user would type, some of them near misses that must not trigger the skill;
+   never reword a prompt towards the skill's own words to make it trigger.
 4. **Run** with the cost said first:
    `claude plugin eval <plugin> --case "<glob>" --runs 1 --model <agent> --judge-model <judge>`
    `--scaffold --allow-tools Bash Write Edit --no-publish --json <file> -j 4`, adding the tools
@@ -50,7 +52,8 @@ something real, and failures read by their cause instead of by their score.
 5. **Read the results** in the JSON: the score with and without the plugin and their difference
    per case, and every grader that failed in the run with the plugin. Give each failure one
    cause, as `references/diagnosis.md` describes, from the judge's explanation and votes and the
-   run's trace.
+   run's trace. Read one answer of the run without the plugin before you trust a difference. For a
+   change to an existing skill, compare with its previous version too.
 6. **Fix by cause**, then rerun only the affected cases with the same settings.
 7. **Report** in the user's language, in the shape below.
 

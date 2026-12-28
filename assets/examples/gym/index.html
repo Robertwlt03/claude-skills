@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twenty Kilo, a barbell gym in Dresden-Neustadt</title>
+<meta name="description" content="A barbell gym in Dresden-Neustadt for people who have never lifted and people who compete. Four kinds of training, open every day, first session free.">
+<meta name="theme-color" content="#08090a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23d3201c'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2308090a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="page.js"></script>
+</head>
+<body>
+<a class="skip" href="#training">Skip to training</a>
+
+<header class="top">
+  <a class="logo" href="#top">Twenty Kilo</a>
+  <nav class="links" aria-label="On this page">
+    <a href="#training">Training</a>
+    <a href="#timetable">Timetable</a>
+    <a href="#bar">The bar</a>
+    <a href="#prices">Prices</a>
+    <a href="#visit">First visit</a>
+  </nav>
+  <a class="top-action" href="#book">Book a free session</a>
+  <button class="menu-button" type="button" popovertarget="menu">Menu</button>
+</header>
+<div class="menu" id="menu" popover>
+  <button class="menu-button" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
+  <nav aria-label="Menu">
+    <a href="#training">Training</a>
+    <a href="#timetable">Timetable</a>
+    <a href="#bar">The bar</a>
+    <a href="#prices">Prices</a>
+    <a href="#visit">First visit</a>
+    <a href="#book">Book a free session</a>
+  </nav>
+</div>
+
+<main id="top">
+<section class="hero" aria-labelledby="name">
+  <div class="track"><div class="stage"><div class="pic">
+    <img src="img/hall.webp" width="1920" height="1080" fetchpriority="high" alt="The gym hall: four racks with empty barbells in front of a brick wall, sunlight falling through high windows onto the lifting platforms">
+    <div class="pic-shade"></div>
+  </div></div></div>
+  <div class="hero-text wrap">
+    <h1 id="name">Twenty Kilo</h1>
+    <p class="hero-line">A barbell gym in Dresden-Neustadt, for people who have never lifted and for people who compete.</p>
+    <div class="hero-act">
+      <a class="button" href="#book">First session free</a>
+      <p class="now">Open every day</p>
+    </div>
+    <p class="ai-note">Image made with AI</p>
+  </div>
+</section>
+
+<section class="training wrap" id="training" aria-labelledby="training-title">
+  <h2 id="training-title">Training</h2>
+  <article class="lead">
+    <div class="frame"><img src="img/hall.webp" width="1920" height="1080" loading="lazy" alt="Racks and platforms in the hall"></div>
+    <div class="offer">
+      <h3>Open gym</h3>
+      <p>Eight racks, six platforms, 2.4 metric tons of plates and your own plan. On weekdays a coach is on the floor from 16:00 to&nbsp;21:00.</p>
+      <dl>
+        <div><dt>Level</dt><dd>All levels</dd></div>
+        <div><dt>Length</dt><dd>As long as you like</dd></div>
+        <div><dt>Times</dt><dd>Whenever we are open</dd></div>
+      </dl>
+    </div>
+  </article>
+  <div class="classes">
+    <article class="offer">
+      <img src="img/first-barbell.webp" width="960" height="1200" loading="lazy" alt="A lifter grips a loaded barbell on the floor">
+      <h3>First barbell</h3>
+      <p>Six weeks in a group of six. You start with the empty bar.</p>
+      <dl>
+        <div><dt>Level</dt><dd>Beginners</dd></div>
+        <div><dt>Length</dt><dd>75 minutes</dd></div>
+        <div><dt>Times</dt><dd>Mon and Wed 18:00</dd></div>
+      </dl>
+    </article>
+    <article class="offer">
+      <img src="img/kettlebell.webp" width="960" height="1200" loading="lazy" alt="Two hands hold a kettlebell">
+      <h3>Kettlebell</h3>
+      <p>One weight, the whole body, before work or after it.</p>
+      <dl>
+        <div><dt>Level</dt><dd>All levels</dd></div>
+        <div><dt>Length</dt><dd>45 minutes</dd></div>
+        <div><dt>Times</dt><dd>Tue and Thu 7:00, 18:30</dd></div>
+      </dl>
+    </article>
+    <article class="offer">
+      <img src="img/powerlifting.webp" width="960" height="1200" loading="lazy" alt="The end of an empty barbell resting in a steel rack">
+      <h3>Powerlifting</h3>
+      <p>Squat, bench press and deadlift, for lifters who know their numbers.</p>
+      <dl>
+        <div><dt>Level</dt><dd>Experienced</dd></div>
+        <div><dt>Length</dt><dd>90 minutes</dd></div>
+        <div><dt>Times</dt><dd>Mon, Wed and Fri 19:30</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="timetable wrap" id="timetable" aria-labelledby="timetable-title">
+  <div class="head">
+    <h2 id="timetable-title">Timetable</h2>
+    <div class="filter" role="group" aria-label="Show classes for" hidden>
+      <button type="button" aria-pressed="true" data-level="">All</button>
+      <button type="button" aria-pressed="false" data-level="beginner">Beginners</button>
+      <button type="button" aria-pressed="false" data-level="experienced">Experienced</button>
+    </div>
+  </div>
+  <div class="cal">
+    <div class="axis" aria-hidden="true"><span style="grid-row:2">6:00</span><span style="grid-row:6">7:00</span><span style="grid-row:10">8:00</span><span style="grid-row:15">17:00</span><span style="grid-row:19">18:00</span><span style="grid-row:23">19:00</span><span style="grid-row:27">20:00</span><span style="grid-row:31">21:00</span><span style="grid-row:35">22:00</span></div>
+    <div class="lines" aria-hidden="true"><i style="grid-row:2"></i><i style="grid-row:6"></i><i style="grid-row:10"></i><i style="grid-row:14"></i><i style="grid-row:15"></i><i style="grid-row:19"></i><i style="grid-row:23"></i><i style="grid-row:27"></i><i style="grid-row:31"></i><i style="grid-row:35"></i></div>
+    <i class="needle" aria-hidden="true" hidden></i>
+    <section style="--day:2" data-day="1"><h3>Monday</h3><p>Open 6:00 to 23:00</p><ul>
+      <li class="first" data-for="beginner" style="grid-row:19 / 24"><time>18:00 to 19:15</time><b>First barbell</b></li>
+      <li class="power" data-for="experienced" style="grid-row:25 / 31"><time>19:30 to 21:00</time><b>Powerlifting</b></li></ul></section>
+    <section style="--day:3" data-day="2"><h3>Tuesday</h3><p>Open 6:00 to 23:00</p><ul>
+      <li class="kettle" data-for="beginner experienced" style="grid-row:6 / 9"><time>7:00 to 7:45</time><b>Kettlebell</b></li>
+      <li class="kettle" data-for="beginner experienced" style="grid-row:21 / 24"><time>18:30 to 19:15</time><b>Kettlebell</b></li></ul></section>
+    <section style="--day:4" data-day="3"><h3>Wednesday</h3><p>Open 6:00 to 23:00</p><ul>
+      <li class="first" data-for="beginner" style="grid-row:19 / 24"><time>18:00 to 19:15</time><b>First barbell</b></li>
+      <li class="power" data-for="experienced" style="grid-row:25 / 31"><time>19:30 to 21:00</time><b>Powerlifting</b></li></ul></section>
+    <section style="--day:5" data-day="4"><h3>Thursday</h3><p>Open 6:00 to 23:00</p><ul>
+      <li class="kettle" data-for="beginner experienced" style="grid-row:6 / 9"><time>7:00 to 7:45</time><b>Kettlebell</b></li>
+      <li class="kettle" data-for="beginner experienced" style="grid-row:21 / 24"><time>18:30 to 19:15</time><b>Kettlebell</b></li></ul></section>
+    <section style="--day:6" data-day="5"><h3>Friday</h3><p>Open 6:00 to 23:00</p><ul>
+      <li class="power" data-for="experienced" style="grid-row:25 / 31"><time>19:30 to 21:00</time><b>Powerlifting</b></li></ul></section>
+    <section style="--day:7" data-day="6" class="short"><h3>Saturday</h3><p>Open 8:00 to 20:00</p></section>
+    <section style="--day:8" data-day="0" class="short"><h3>Sunday</h3><p>Open 8:00 to 20:00</p></section>
+    <p class="fold">9:00 to 17:00: open gym, no classes</p>
+  </div>
+  <p class="aside">No classes on the weekend. Rest days are also allowed.</p>
+  <p class="unseen" id="filter-said" role="status"></p>
+</section>
+
+<section class="bar" id="bar" aria-labelledby="bar-title">
+  <div class="wrap head">
+    <h2 id="bar-title">The bar</h2>
+    <p>Empty, it weighs 20 kg. That is where the name comes from and where every lift starts. Choose a weight to see which plates go on.</p>
+  </div>
+  <div class="barbell">
+  <svg viewBox="-1300 -270 2600 540" role="img" aria-label="A barbell seen from the side, drawn to scale">
+    <defs>
+      <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2d30"/><stop offset=".1" stop-color="#85898e"/><stop offset=".24" stop-color="#f3f5f7"/><stop offset=".36" stop-color="#9da1a6"/><stop offset=".52" stop-color="#4b4e53"/><stop offset=".74" stop-color="#1d1f22"/><stop offset=".9" stop-color="#54585d"/><stop offset="1" stop-color="#121315"/></linearGradient>
+      <linearGradient id="dull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1c1e"/><stop offset=".22" stop-color="#a5a8ac"/><stop offset=".5" stop-color="#4a4d51"/><stop offset=".8" stop-color="#17181a"/><stop offset="1" stop-color="#2e3134"/></linearGradient>
+      <linearGradient id="round" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".035" stop-color="#000" stop-opacity=".22"/><stop offset=".1" stop-color="#fff" stop-opacity=".13"/><stop offset=".2" stop-color="#fff" stop-opacity=".05"/><stop offset=".36" stop-color="#000" stop-opacity=".16"/><stop offset=".6" stop-color="#000" stop-opacity=".5"/><stop offset=".88" stop-color="#000" stop-opacity=".8"/><stop offset=".965" stop-color="#000" stop-opacity=".74"/><stop offset="1" stop-color="#000" stop-opacity=".88"/></linearGradient>
+      <linearGradient id="edges" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".62"/><stop offset=".09" stop-color="#000" stop-opacity=".16"/><stop offset=".2" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset=".91" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></linearGradient>
+      <pattern id="knurl" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0H5M0 0V5" stroke="#000" stroke-width="1.6" opacity=".5"/></pattern>
+      <g id="p25"><rect y="-225" width="58" height="450" rx="7" fill="#d3201c"/><rect y="-225" width="58" height="450" rx="7" fill="url(#round)"/><rect y="-225" width="58" height="450" rx="7" fill="url(#edges)"/></g>
+      <g id="p20"><rect y="-225" width="50" height="450" rx="7" fill="#1d4f9e"/><rect y="-225" width="50" height="450" rx="7" fill="url(#round)"/><rect y="-225" width="50" height="450" rx="7" fill="url(#edges)"/></g>
+      <g id="p15"><rect y="-225" width="39" height="450" rx="6" fill="#e0a90f"/><rect y="-225" width="39" height="450" rx="6" fill="url(#round)"/><rect y="-225" width="39" height="450" rx="6" fill="url(#edges)"/></g>
+      <g id="p10"><rect y="-225" width="35" height="450" rx="6" fill="#23743f"/><rect y="-225" width="35" height="450" rx="6" fill="url(#round)"/><rect y="-225" width="35" height="450" rx="6" fill="url(#edges)"/></g>
+      <g id="p5"><rect y="-115" width="26.5" height="230" rx="5" fill="#d9dadb"/><rect y="-115" width="26.5" height="230" rx="5" fill="url(#round)"/><rect y="-115" width="26.5" height="230" rx="5" fill="url(#edges)"/></g>
+      <g id="p2.5"><rect y="-105" width="19" height="210" rx="4" fill="#d3201c"/><rect y="-105" width="19" height="210" rx="4" fill="url(#round)"/><rect y="-105" width="19" height="210" rx="4" fill="url(#edges)"/></g>
+      <g id="p1.25"><rect y="-80" width="13" height="160" rx="3" fill="url(#dull)"/><rect y="-80" width="13" height="160" rx="3" fill="url(#edges)"/></g>
+      <g id="end">
+        <rect x="685" y="-25" width="412" height="50" rx="3" fill="url(#steel)"/>
+        <rect x="1080" y="-25" width="2" height="50" fill="#000" opacity=".55"/><rect x="1090" y="-25" width="1.5" height="50" fill="#000" opacity=".4"/>
+        <rect x="640" y="-24" width="17" height="48" rx="3" fill="url(#dull)"/>
+        <rect x="655" y="-39" width="31" height="78" rx="5" fill="url(#steel)"/><rect x="655" y="-39" width="31" height="78" rx="5" fill="url(#edges)"/>
+      </g>
+    </defs>
+    <rect x="-650" y="-14" width="1300" height="28" fill="url(#steel)"/>
+    <g fill="url(#knurl)"><rect x="-60" y="-14" width="120" height="28"/><rect x="-630" y="-14" width="222" height="28"/><rect x="-402" y="-14" width="202" height="28"/><rect x="408" y="-14" width="222" height="28"/><rect x="200" y="-14" width="202" height="28"/></g>
+    <g transform="scale(-1 1)"><use href="#end"/><g class="side"><use href="#p25" x="686"/><use href="#p15" x="744"/></g></g>
+    <use href="#end"/><g class="side"><use href="#p25" x="686"/><use href="#p15" x="744"/></g>
+  </svg>
+  </div>
+  <div class="wrap load">
+    <output id="kg" for="weight">100 kg</output>
+    <div class="dial" hidden>
+      <div class="slide">
+        <button type="button" id="less" aria-label="2.5 kg less"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14"/></svg></button>
+        <label class="unseen" for="weight">Weight on the bar in kilograms</label>
+        <input type="range" id="weight" min="20" max="250" step="2.5" value="100">
+        <button type="button" id="more" aria-label="2.5 kg more"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg></button>
+      </div>
+      <div class="jumps" role="group" aria-label="Common weights">
+        <button type="button" data-kg="20">20</button><button type="button" data-kg="60">60</button><button type="button" data-kg="100">100</button><button type="button" data-kg="140">140</button><button type="button" data-kg="180">180</button>
+      </div>
+    </div>
+    <div class="each" role="status"><p>Plates per side</p><ul id="plates"><li><i class="k25"></i>1 × 25 kg</li><li><i class="k15"></i>1 × 15 kg</li></ul></div>
+  </div>
+</section>
+
+<section class="prices wrap" id="prices" aria-labelledby="prices-title">
+  <h2 id="prices-title">Prices</h2>
+  <div class="plans">
+    <article><h3>Day pass</h3><p class="sum">€12</p><p>One day in the gym.</p></article>
+    <article class="pick"><h3>Monthly</h3><p class="sum">€49<small>a month</small></p><p>Every class and the open gym. Cancel&nbsp;any&nbsp;month.</p><p>This is the one we recommend to start with.</p></article>
+    <article><h3>Yearly</h3><p class="sum">€39<small>a month</small></p><p>Every class and the open gym, for twelve months.</p></article>
+  </div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="visit-title">
+  <img src="img/rack.webp" width="1440" height="1345" loading="lazy" alt="Someone lifts a dumbbell from a long rack">
+  <div class="visit-text" id="book">
+    <h2 id="visit-title">First visit</h2>
+    <p>60 minutes with a coach, free of charge. You see the gym and try your first lifts.</p>
+    <dl class="bring">
+      <div><dt>Bring</dt><dd>Flat shoes, a towel, a drink</dd></div>
+      <div><dt>We have</dt><dd>Chalk and belts</dd></div>
+    </dl>
+    <form novalidate aria-label="Book a free first session">
+      <div class="field"><label for="person">Name</label><input id="person" name="name" autocomplete="name" required aria-describedby="person-error"><p class="error" id="person-error"></p></div>
+      <div class="field"><label for="mail">Email</label><input id="mail" name="email" type="email" autocomplete="email" required aria-describedby="mail-error"><p class="error" id="mail-error"></p></div>
+      <button class="button" type="submit">Book a free session</button>
+      <p class="done" role="status"></p>
+      <noscript><p>Booking here needs JavaScript. Please call 0351 000 120.</p></noscript>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <div><h2>Hours</h2><dl class="hours"><div data-days="12345"><dt>Monday to Friday</dt><dd>6:00 to 23:00</dd></div><div data-days="60"><dt>Saturday and Sunday</dt><dd>8:00 to 20:00</dd></div></dl></div>
+  <div><h2>Address</h2><p>Beispielgasse 20<br>01099 Dresden</p></div>
+  <div><h2>Contact</h2><p>0351 000 120<br><a href="mailto:hello@twentykilo.example">hello@twentykilo.example</a></p></div>
+  <div class="small">
+    <p>Example page: Twenty Kilo is an invented business. The hall is an image made with AI.</p>
+    <details><summary>Photo credits</summary>
+      <ul>
+        <li>First barbell: <a href="https://commons.wikimedia.org/wiki/File:Fit_young_man_doing_deadlift_exercise_in_gym.jpg">“Fit young man doing deadlift exercise in gym”</a> by Nenad Stojković</li>
+        <li>Kettlebell: <a href="https://commons.wikimedia.org/wiki/File:An_attractive_muscular_athlete.jpg">“An attractive muscular athlete”</a> by Nenad Stojković (Shixart1985)</li>
+        <li>Powerlifting: <a href="https://commons.wikimedia.org/wiki/File:Baldwin_Wallace_Packard_Athletic_Center_(10240204415).jpg">“Baldwin Wallace Packard Athletic Center”</a> by Erik Drost</li>
+        <li>First visit: <a href="https://commons.wikimedia.org/wiki/File:Attractive_man_lifting_dumbbell_weight_for_exercise_in_fitness_gym.jpg">“Attractive man lifting dumbbell weight for exercise in fitness gym”</a> by Nenad Stojković</li>
+      </ul>
+      <p>All four via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped and turned into black and white.</p>
+    </details>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,7 +1,8 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus:
+  source: file
+  path: csv_tools.py
 ---
 
-summarize no longer raises IndexError for an empty CSV file, and a test covers it.
+summarize no longer raises IndexError for an empty CSV file.

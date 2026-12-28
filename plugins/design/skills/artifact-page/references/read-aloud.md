@@ -49,7 +49,7 @@ navigation, code) is left out, and so is text inside another part, so nothing is
 ```js
 const SECTIONS = "main section", MAX_LINE = 1800, MAX_LINES = 100;
 const PARTS = "h2, h3, h4, p, li, tr, blockquote", SKIP = "aside, nav, pre, .src, [data-no-read]";
-const LANG = "de";  // the page's language, as a BCP 47 tag
+const LANG = "en";  // write the page's own language here, such as "de"
 const say = { // translate into the page's language
   where: "Read-aloud works in the Claude desktop app's main window "
     + "and on claude.ai in Chrome or Edge.",

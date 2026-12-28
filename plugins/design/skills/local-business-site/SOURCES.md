@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../../../../assets/sketches/head-sources.svg" alt="Double Sniff: the sources behind this skill." width="100%">
+</p>
+
 # Sources
 
 This skill is written in its own words. Claude does not load this file; it records where the
@@ -44,3 +48,16 @@ ideas come from, for anyone who wants to read further. All sources were read in 
   the page needs no consent banner unless the owner adds something that does.
 - A small script checks that the markup and the visible text agree, instead of trusting a
   checklist.
+
+<p align="center">
+  <img src="../../../../assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</p>
+
+<p align="center"><sub>
+  <a href="../../../../README.md">Overview</a> ·
+  <a href="../../../../CONTRIBUTING.md">Contributing</a> ·
+  <a href="../../../../SECURITY.md">Security</a> ·
+  <a href="../../../../CODE_OF_CONDUCT.md">Code of conduct</a> ·
+  <a href="../../../../CHANGELOG.md">Changelog</a> ·
+  <a href="../../../../LICENSE">License</a>
+</sub></p>

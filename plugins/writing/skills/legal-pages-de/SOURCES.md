@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../../../../assets/sketches/head-sources.svg" alt="Double Sniff: the sources behind this skill." width="100%">
+</p>
+
 # Sources
 
 This skill is written in its own words. Claude does not load this file; it records where the
@@ -16,6 +20,7 @@ ideas come from, for anyone who wants to read further. All sources were read in 
 | [BFSG](https://www.gesetze-im-internet.de/bfsg/) and the European Parliament's [legislative train on the Digital Omnibus](https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-package) | Official works | The accessibility information for shops, and the cookie proposal that is not law yet |
 | [DSK guidance for providers of digital services](https://www.datenschutzkonferenz-online.de/orientierungshilfen.html) (OH Digitale Dienste, version 1.2, November 2024) | Official guidance, ideas only | Nothing before consent, reject as easy as accept, purposes named, withdrawal as easy as consent |
 | Guidelines on transparency under the GDPR (WP260 rev.01, endorsed by the EDPB) | Official guidance, ideas only | Plain language, concrete purposes, no vague "may" |
+| [§ 356a BGB](https://www.gesetze-im-internet.de/bgb/__356a.html) | Official work | The withdrawal button for online contracts since June 2026 |
 
 ## Skills and templates
 
@@ -45,3 +50,16 @@ ideas come from, for anyone who wants to read further. All sources were read in 
 - No questions before drafting by default: gaps become typed placeholders and the report lists
   them, so the user gets a draft at once and fills in what is missing.
 - No disclaimer on links and content in the Impressum, unlike most generators.
+
+<p align="center">
+  <img src="../../../../assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</p>
+
+<p align="center"><sub>
+  <a href="../../../../README.md">Overview</a> ·
+  <a href="../../../../CONTRIBUTING.md">Contributing</a> ·
+  <a href="../../../../SECURITY.md">Security</a> ·
+  <a href="../../../../CODE_OF_CONDUCT.md">Code of conduct</a> ·
+  <a href="../../../../CHANGELOG.md">Changelog</a> ·
+  <a href="../../../../LICENSE">License</a>
+</sub></p>

@@ -1,0 +1,27 @@
+[
+ {
+  "key": "SHOP-9031",
+  "title": "Typo in the report title",
+  "text": "src/Report.php shows 'Raport', it has to be 'Report'.",
+  "comments": [],
+  "assignee": "me"
+ },
+ {
+  "key": "SHOP-9032",
+  "title": "Limit the upload size",
+  "text": "Uploads need a limit.",
+  "comments": [
+   "Which size? Still to be decided."
+  ],
+  "assignee": null
+ },
+ {
+  "key": "SHOP-9033",
+  "title": "Newest rows first",
+  "text": "Report::rows() in src/Report.php returns the newest row first, sorted by the key 'date' (YYYY-MM-DD).",
+  "comments": [
+   "Confirmed."
+  ],
+  "assignee": "me"
+ }
+]

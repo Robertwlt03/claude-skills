@@ -6,7 +6,8 @@ a section that has nothing specific to say does not need a design.
 ## The first screen
 
 - The headline says what this is and for whom, in the audience's words: "Pottery evenings for
-  beginners in Leipzig", not "Where creativity meets clay".
+  beginners in Leipzig", not "Where creativity meets clay". On a page that sells, it may lead with
+  the benefit when the line under it says what this is.
 - One hard fact sits on the first screen: a price, an opening time, a date, a count, a place.
 - The main action names what happens: "Book a lane", "Reserve a table for Friday", never
   "Get started", "Learn more" or "Discover".
@@ -22,6 +23,20 @@ a section that has nothing specific to say does not need a design.
 - Plain sentences, active voice, the user's language and its conventions. No apologies, no
   exclamation marks, no stacked adjectives.
 - Read the page aloud once. A sentence nobody would say to a customer is rewritten.
+
+## One smile
+
+A page that is only correct feels empty. One dry line per screen at most makes it a place with
+people in it: "Closed. The oven sleeps in." for a Monday, "Rest days are also allowed." under a
+gym's timetable.
+
+- It comes from this trade and says something true. If it would fit another business, drop it.
+- It sits where nobody is in a hurry: captions, empty states, the closing line, a result after
+  playing. Never in prices, errors, terms, safety, health or grief.
+- The fact stands beside it. Whoever misses the joke misses nothing.
+- Write it yourself. Known memes belong to someone and are old in a year; no puns in headings.
+- It can also be a thing: crumbs that can be swept away, a crab that looks for a dry place. It
+  answers to the pointer or the scroll once and never blocks a click.
 
 ## Words that read as generated
 

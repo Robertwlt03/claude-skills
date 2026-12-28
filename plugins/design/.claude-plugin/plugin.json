@@ -1,12 +1,12 @@
 {
   "name": "design",
-  "version": "0.10.0",
-  "description": "Skills for pages and interfaces that look made for their subject, starting with pages published as Claude Artifacts.",
+  "version": "0.11.0",
+  "description": "Skills for things people look at: pages, artifacts, dashboards, charts, diagrams, brand colors, slides, carousels, videos and image prompts.",
   "author": {
     "name": "Robert Walter",
     "url": "https://github.com/Robertwlt03"
   },
-  "homepage": "https://github.com/Robertwlt03/claude-skills/tree/main/plugins/design",
-  "repository": "https://github.com/Robertwlt03/claude-skills",
+  "homepage": "https://github.com/Robertwlt03/double-sniff-claude-skills/tree/main/plugins/design",
+  "repository": "https://github.com/Robertwlt03/double-sniff-claude-skills",
   "license": "AGPL-3.0-or-later"
 }

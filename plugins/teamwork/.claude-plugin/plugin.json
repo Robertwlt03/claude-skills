@@ -1,0 +1,12 @@
+{
+  "name": "teamwork",
+  "version": "0.1.0",
+  "description": "Skills for working with others: splitting big changes, several tickets at once, pull requests from the commits to the answered review, page tests, documentation screenshots, hard decisions, and keeping what a chat taught.",
+  "author": {
+    "name": "Robert Walter",
+    "url": "https://github.com/Robertwlt03"
+  },
+  "homepage": "https://github.com/Robertwlt03/double-sniff-claude-skills/tree/main/plugins/teamwork",
+  "repository": "https://github.com/Robertwlt03/double-sniff-claude-skills",
+  "license": "AGPL-3.0-or-later"
+}

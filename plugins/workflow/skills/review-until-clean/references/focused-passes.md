@@ -12,13 +12,14 @@ names and speed.
 - Empty and missing: an empty list, string, file or result set; a missing key or field; `None`,
   `null` or `undefined`; zero where a divisor or a count is expected.
 - Boundaries: the first and the last element, ranges and slices, `<` against `<=`, inclusive and
-  exclusive ends, the last partial page, dates at midnight, at month ends and in other time zones.
+  exclusive ends, the last partial page, dates at midnight, at month ends and in other time zones,
+  rounding of money.
 
 For each risk name the line and the exact input or state that triggers it. A boundary that
 contradicts the function's name, docstring or the task (a `between(low, high)` documented as
 inclusive that leaves out `high`) is a bug, not a question of taste: fix it and say which reading
-you chose. A boundary error works for almost every input and fails on one; test that one input. A crash or a wrong result on
-an input real data can contain is blocking: fix it and add the test, even if the input is rare.
+you chose. A boundary error works for almost every input and fails on one; test that one input. A crash or a wrong
+result on an input real data can contain is blocking: fix it and add the test, even if the input is rare.
 
 ## 2. Performance: work that repeats
 
@@ -61,18 +62,11 @@ user. Internals that callers can change from outside are a finding when the type
 
 **Current for the versions in use.** Find the versions the project runs on: the language
 (`requires-python`, `engines`, the `php` entry in `composer.json`, `.tool-versions`, the CI image)
-and each library the change calls (the lock file first, then the manifest). For every language
-feature and library API the change uses, read the documentation of exactly that version: the
-official reference, its "what's new" and deprecation pages, the library's changelog. When you can
-fetch web pages or search, open the official page for that version online, at least for every API
-the change adds or that you flag; your memory of an API is often a version behind or ahead. Only
-without web access fall back on the installed package's own documentation and source, and say so.
-Name the versions and the pages you opened in the report. When the interpreter or package
-installed here is not the version the project names, a local run proves nothing about that
-version: the docs are the evidence, so read them and name the page.
+and each library the change calls (the lock file first, then the manifest). For every API the change adds
+or that you flag, open the official page for exactly that version; without web access use the
+installed package's own documentation and source, and say so.
 
-Name only a source you opened in this review: a page you fetched, `pydoc` or `help()` output, the
-installed source, a warning you saw in a run. What you know from memory is a lead, not evidence;
+Name only a source you opened in this review. What you know from memory is a lead, not evidence:
 open the page, or write "from memory, not checked against the docs". A source you name but did
 not open is a false claim, worse than none.
 

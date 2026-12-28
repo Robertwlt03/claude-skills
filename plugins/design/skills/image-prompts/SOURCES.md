@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../../../../assets/sketches/head-sources.svg" alt="Double Sniff: the sources behind this skill." width="100%">
+</p>
+
 # Sources
 
 This skill is written in its own words; its examples, tables and defaults are its own. Claude
@@ -17,6 +21,10 @@ further. All sources were read in December 2026.
 | secondsky, [claude-skills](https://github.com/secondsky/claude-skills) (`nano-banana-prompts`) | MIT | Read for comparison: a short core template with details in reference files |
 | NikiforovAll, [claude-code-rules](https://github.com/NikiforovAll/claude-code-rules) (`nano-banana-prompting`) | Apache-2.0 | Read for comparison: writing the prompt apart from generating the image |
 | YouMind-OpenLab, [awesome-nano-banana-pro-prompts](https://github.com/YouMind-OpenLab/awesome-nano-banana-pro-prompts) | CC BY 4.0 (LICENSE file) | Not used: a collection of example prompts, many naming real people and brands |
+| Google, [Gemini image guide](https://aistudio.google.com/docs/image-generation) and [prices](https://aistudio.google.com/docs/pricing), read in December 2026 | Google's terms, ideas only | Transparent pictures, splitting into layers, up to 14 references, prices per picture |
+| Black Forest Labs, [FLUX 3 Image Klein](https://huggingface.co/black-forest-labs/flux-3-image-klein) and its [license](https://huggingface.co/black-forest-labs/flux-3-image-klein-base/blob/main/LICENSE.md) | FLUX Kommunity License 1.0; ideas only | The free way online, its inputs and limits, who may use the pictures commercially |
+| filipstrand, [mflux](https://github.com/filipstrand/mflux), and its [converted models](https://huggingface.co/mflux-community) | MIT; each model keeps its own license | The commands for pictures on a Mac |
+| [European Commission on Article 50 of the AI Act](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) | – | When a generated picture needs a visible label |
 | [WCAG 2.2](https://www.w3.org/TR/WCAG22/), non-text content, and the W3C [alt decision tree](https://www.w3.org/WAI/tutorials/images/decision-tree/) | W3C | Alt text that says what an image shows and why, and `alt=""` for decoration |
 
 ## Deliberate differences
@@ -25,4 +33,20 @@ further. All sources were read in December 2026.
   model; parameter values are marked as version-dependent and checked against current docs.
 - No artist, real-person or brand names in any prompt, even where a generator would accept them;
   the skill says what it replaced.
+- One free model in two ways instead of a list of tools, chosen after own tests in December 2026
+  with the same prompts (drawing, photograph, poster, repair, new scene) on a MacBook Air M4 with
+  16 GB. Times and memory in `references/free-pictures.md` come from those tests.
 - An alt text for every image, and a shared style block repeated word for word for a series.
+
+<p align="center">
+  <img src="../../../../assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</p>
+
+<p align="center"><sub>
+  <a href="../../../../README.md">Overview</a> ·
+  <a href="../../../../CONTRIBUTING.md">Contributing</a> ·
+  <a href="../../../../SECURITY.md">Security</a> ·
+  <a href="../../../../CODE_OF_CONDUCT.md">Code of conduct</a> ·
+  <a href="../../../../CHANGELOG.md">Changelog</a> ·
+  <a href="../../../../LICENSE">License</a>
+</sub></p>

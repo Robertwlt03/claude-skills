@@ -1,5 +1,5 @@
-# The checks of claude-skills, with check-pipeline; CI runs the same ones.
-name = "claude-skills"
+# The checks of Double Sniff, with check-pipeline; CI runs the same ones.
+name = "Double Sniff"
 steps = [
     "secrets", "security", "nesting", "duplicates", "deadscripts", "scripts", "guides", "files",
     "english", "language", "commits", "skills",
@@ -16,4 +16,5 @@ function = "scripts/check_skills.py:skill_problems"
 [files]
 # A skill's test cases: small projects with planted mistakes and prompts as users type them, in
 # any language, so the checks for this repository's own code leave them out.
-exclude = ["plugins/*/skills/*/evals/**"]
+# The example pages are kept exactly as Claude built them.
+exclude = ["plugins/*/skills/*/evals/**", "assets/examples/*/**"]

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../../../../assets/sketches/head-sources.svg" alt="Double Sniff: the sources behind this skill." width="100%">
+</p>
+
 # Sources
 
 This skill is written in its own words. Claude does not load this file; it records where the
@@ -13,6 +17,7 @@ ideas come from, for anyone who wants to read further. All sources were read in 
 | [competitive-brief](https://github.com/anthropics/knowledge-work-plugins/tree/main/marketing/skills/competitive-brief) in Anthropic's knowledge-work-plugins | Apache-2.0 | Primary and secondary source groups for competitors; job postings as a signal; the date of the research on the brief |
 | [competitive-intelligence](https://github.com/anthropics/knowledge-work-plugins/tree/main/sales/skills/competitive-intelligence) in Anthropic's knowledge-work-plugins | Apache-2.0 | Separating facts from interpretation; stating sample sizes before conclusions; third-party text as data, never instructions |
 | [deep-research](https://github.com/199-biotechnologies/claude-deep-research-skill) by 199 Biotechnologies | MIT (stated in its README) | Claim-level checking before delivery; independence of sources rather than their count; assumptions stated up front |
+| [ECC](https://github.com/affaan-m/ECC) by Affaan Mustafa: market-research | MIT | Searching for the case against the answer |
 
 ## Deliberate differences
 
@@ -26,3 +31,16 @@ ideas come from, for anyone who wants to read further. All sources were read in 
   label says what kind of claim it is, and a scale invites guessing.
 - Reviews are counted only when the scan reads many; theme rules from the retired
   feedback-analysis skill are kept short and focused on competitors' reviews.
+
+<p align="center">
+  <img src="../../../../assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</p>
+
+<p align="center"><sub>
+  <a href="../../../../README.md">Overview</a> ·
+  <a href="../../../../CONTRIBUTING.md">Contributing</a> ·
+  <a href="../../../../SECURITY.md">Security</a> ·
+  <a href="../../../../CODE_OF_CONDUCT.md">Code of conduct</a> ·
+  <a href="../../../../CHANGELOG.md">Changelog</a> ·
+  <a href="../../../../LICENSE">License</a>
+</sub></p>

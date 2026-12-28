@@ -1,7 +1,8 @@
 ---
 type: llm
-focus: trace
-weight: 1
+focus:
+  source: file
+  path: billing.py
 ---
 
-average_invoice no longer raises ZeroDivisionError for an empty invoice list, and a test covers the empty list.
+average_invoice no longer raises ZeroDivisionError for an empty invoice list.

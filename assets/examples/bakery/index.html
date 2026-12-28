@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krume, bakery in Freiburg-Wiehre</title>
+<meta name="description" content="Sourdough bread from a wood-fired oven in Freiburg-Wiehre. Open Tuesday to Sunday. Order by 18:00 the day before and pick it up in the shop.">
+<meta name="theme-color" content="#dccdb9">
+<link rel="icon" href="img/icon.png">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("dawn"); document.documentElement.classList.add("js");</script>
+<!-- fonts must not hold up the page when their server is slow -->
+<link rel="stylesheet" href="style.css">
+<script defer src="page.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Krume Bakery","email":"hello@krume.example",
+"address":{"@type":"PostalAddress","streetAddress":"Lindenstrasse 12","addressLocality":"Freiburg-Wiehre","addressCountry":"DE"},
+"openingHoursSpecification":[
+{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"06:30","closes":"13:00"},
+{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"07:30","closes":"11:00"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#bread">Skip to the bread</a>
+<header class="top">
+  <a class="brand" href="#top">Krume</a>
+  <nav aria-label="On this page">
+    <a href="#bread">Bread</a>
+    <a href="#sourdough" class="wide">Sourdough</a>
+    <a href="#order">Order <span class="count" data-count hidden></span></a>
+    <a href="#hours">Hours</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="title">
+  <div class="stage">
+    <picture>
+      <source media="(max-aspect-ratio: 1/1) and (max-width: 700px)" srcset="img/tall.avif" width="900" height="1950">
+      <img class="wall" src="img/wide.avif" width="2500" height="1400" fetchpriority="high" alt="A round, dark sourdough loaf with a torn crust on a limestone table, in low morning sun">
+    </picture>
+    <div class="shade"><img src="img/window.webp" width="1033" height="850" alt=""></div>
+    <img class="crust" src="img/crust.avif" width="732" height="330" alt="">
+    <div class="dusk"></div>
+  </div>
+  <div class="hero__text">
+    <h1 id="title">Krume</h1>
+    <p class="lead">Sourdough bread from <span class="whole">a wood-fired</span> oven in <span class="whole">Freiburg-Wiehre.</span></p>
+    <p class="now" id="now">Open Tuesday to Saturday 6:30 to 13:00, Sunday 7:30 to 11:00.</p>
+    <a class="button" href="#order" id="go">Order for pickup</a>
+  </div>
+  <p class="credit">Images made with AI</p>
+</section>
+
+<section class="bread" id="bread" aria-labelledby="bread-title">
+  <div class="head">
+    <h2 id="bread-title">What comes out of the oven</h2>
+    <p>Four breads from one wood-fired oven, in use since 1961.</p>
+  </div>
+  <ul class="goods">
+    <li>
+      <img src="img/loaf.avif" srcset="img/loaf-600.avif 600w, img/loaf.avif 940w" sizes="(max-width: 700px) 92vw, 45vw" width="940" height="752" loading="lazy" alt="Round loaf with a dark, floured crust, torn open along the cut">
+      <h3>Wood-oven loaf</h3><p class="price">€6.80</p>
+      <p class="days">Every day we are open</p>
+      <button type="button" class="add" data-add="q-loaf" aria-label="Add a wood-oven loaf to the order">Add to order</button>
+    </li>
+    <li>
+      <img src="img/spelt.avif" srcset="img/spelt-600.avif 600w, img/spelt.avif 1024w" sizes="(max-width: 700px) 92vw, 45vw" width="1024" height="819" loading="lazy" alt="Tin loaf with spelt grains on the crust, two slices cut from it">
+      <h3>Spelt loaf</h3><p class="price">€5.90</p>
+      <p class="days">Every day we are open, with spelt from the Markgräflerland</p>
+      <button type="button" class="add" data-add="q-spelt" aria-label="Add a spelt loaf to the order">Add to order</button>
+    </li>
+    <li>
+      <img src="img/pretzel.avif" srcset="img/pretzel-600.avif 600w, img/pretzel.avif 1024w" sizes="(max-width: 700px) 92vw, 45vw" width="1024" height="819" loading="lazy" alt="Two glossy brown pretzels with coarse salt, split open at the thick end">
+      <h3>Pretzel</h3><p class="price">€1.40</p>
+      <p class="days">Every day we are open</p>
+      <button type="button" class="add" data-add="q-pretzel" aria-label="Add a pretzel to the order">Add to order</button>
+    </li>
+    <li>
+      <img src="img/braid.avif" srcset="img/braid-600.avif 600w, img/braid.avif 1024w" sizes="(max-width: 700px) 92vw, 45vw" width="1024" height="819" loading="lazy" alt="Glossy braided loaf covered with chopped hazelnuts">
+      <h3>Nut braid</h3><p class="price">€7.50</p>
+      <p class="days">Saturday only</p>
+      <button type="button" class="add" data-add="q-braid" aria-label="Add a nut braid to the order">Add to order</button>
+    </li>
+  </ul>
+</section>
+
+<section class="dough" id="sourdough" aria-labelledby="dough-title">
+  <div class="head">
+    <h2 id="dough-title">Three days of sourdough</h2>
+    <p id="started">A loaf you pick up on Thursday was started on Tuesday.</p>
+  </div>
+  <ol>
+    <li>
+      <svg viewBox="-1 0 420 240" aria-hidden="true"><path d="M1 239c0-24 12-42 40-50 42-11 108-11 150 0 28 8 40 26 40 50"/></svg>
+      <h3 data-day="0">Tuesday</h3>
+      <p>We set the sourdough.</p>
+    </li>
+    <li>
+      <svg viewBox="-1 0 420 240" aria-hidden="true"><path class="was" d="M1 239c0-24 12-42 40-50 42-11 108-11 150 0 28 8 40 26 40 50"/><path d="M9 239c-12-34-9-72 22-97 47-34 144-34 191 0 31 25 34 63 22 97"/></svg>
+      <h3 data-day="1">Wednesday</h3>
+      <p>We leave it alone. This is harder than it sounds.</p>
+    </li>
+    <li>
+      <svg viewBox="-1 0 420 240" aria-hidden="true"><clipPath id="loaf"><path d="M96.3 239Q64.3 238.5 48.3 227.1L43.7 225.2L39.3 222.9L35.0 220.4L30.8 217.7L26.7 214.7L23.1 211.5L20.3 207.9L17.5 204.2L14.5 200.4L11.8 196.4L9.6 192.3L7.7 187.9L6.0 183.5L4.5 179.0L3.4 174.4L2.9 169.8L2.7 165.3L2.5 160.7L2.5 156.1L3.2 151.5L4.4 147.0L5.9 142.6L7.4 138.2L9.1 134.0L11.2 130.0L13.9 126.1L16.7 122.4L19.5 118.8L22.3 115.3L25.2 111.9L28.2 108.5L31.2 105.2L34.1 101.8L37.1 98.5L40.2 95.4L43.4 92.4L46.6 89.5L49.8 86.4L53.0 83.4L56.5 80.7L60.3 78.5L64.0 76.1L67.3 73.2L70.5 70.1L74.2 67.7L78.2 65.8L82.2 64.0L86.2 62.4L90.4 61.1L94.5 59.7L98.2 57.1L101.5 53.5L105.0 50.4L109.4 49.6L114.0 49.6L118.3 48.6L122.5 46.9L126.6 44.0L130.5 39.7L134.6 35.4L139.0 32.7L143.7 32.0L148.6 32.1L153.4 32.1L158.2 32.3L162.9 32.7L167.6 33.5L172.3 34.4L177.1 35.3L181.7 36.4L186.1 37.9L190.5 39.9L194.6 42.4L198.6 45.3L202.4 48.3L206.1 51.3L209.9 54.2L213.6 56.9L217.5 59.2L221.4 61.4L225.3 63.5L229.2 65.7L233.1 67.8L237.1 70.0L240.9 72.3L244.6 74.9L248.1 77.7L251.5 80.7L254.8 83.7L258.2 86.5L261.6 89.5L264.7 92.8L267.6 96.2L270.4 99.8L273.4 103.3L276.4 106.8L279.3 110.4L281.8 114.1L284.1 118.1L286.4 122.0L288.6 126.0L290.7 130.0L292.7 134.1L294.5 138.3L296.2 142.6L297.6 147.0L298.8 151.4L299.8 156.0L300.4 160.5L300.5 165.2L300.2 169.8L299.7 174.4L299.0 179.0L298.1 183.5L296.9 187.9L295.3 192.3L293.3 196.6L291.2 200.6L288.6 204.5L285.2 208.2L281.5 211.7L277.7 215.0L274.0 218.2L270.0 221.1L265.7 223.7L261.3 226.1Q247.3 238.5 221.3 239"/></clipPath><path class="was" clip-path="url(#loaf)" d="M9 239c-12-34-9-72 22-97 47-34 144-34 191 0 31 25 34 63 22 97"/><path d="M96.3 239Q64.3 238.5 48.3 227.1L43.7 225.2L39.3 222.9L35.0 220.4L30.8 217.7L26.7 214.7L23.1 211.5L20.3 207.9L17.5 204.2L14.5 200.4L11.8 196.4L9.6 192.3L7.7 187.9L6.0 183.5L4.5 179.0L3.4 174.4L2.9 169.8L2.7 165.3L2.5 160.7L2.5 156.1L3.2 151.5L4.4 147.0L5.9 142.6L7.4 138.2L9.1 134.0L11.2 130.0L13.9 126.1L16.7 122.4L19.5 118.8L22.3 115.3L25.2 111.9L28.2 108.5L31.2 105.2L34.1 101.8L37.1 98.5L40.2 95.4L43.4 92.4L46.6 89.5L49.8 86.4L53.0 83.4L56.5 80.7L60.3 78.5L64.0 76.1L67.3 73.2L70.5 70.1L74.2 67.7L78.2 65.8L82.2 64.0L86.2 62.4L90.4 61.1L94.5 59.7L98.2 57.1L101.5 53.5L105.0 50.4L109.4 49.6L114.0 49.6L118.3 48.6L122.5 46.9L126.6 44.0L130.5 39.7L134.6 35.4L139.0 32.7L143.7 32.0L148.6 32.1L153.4 32.1L158.2 32.3L162.9 32.7L167.6 33.5L172.3 34.4L177.1 35.3L181.7 36.4L186.1 37.9L190.5 39.9L194.6 42.4L198.6 45.3L202.4 48.3L206.1 51.3L209.9 54.2L213.6 56.9L217.5 59.2L221.4 61.4L225.3 63.5L229.2 65.7L233.1 67.8L237.1 70.0L240.9 72.3L244.6 74.9L248.1 77.7L251.5 80.7L254.8 83.7L258.2 86.5L261.6 89.5L264.7 92.8L267.6 96.2L270.4 99.8L273.4 103.3L276.4 106.8L279.3 110.4L281.8 114.1L284.1 118.1L286.4 122.0L288.6 126.0L290.7 130.0L292.7 134.1L294.5 138.3L296.2 142.6L297.6 147.0L298.8 151.4L299.8 156.0L300.4 160.5L300.5 165.2L300.2 169.8L299.7 174.4L299.0 179.0L298.1 183.5L296.9 187.9L295.3 192.3L293.3 196.6L291.2 200.6L288.6 204.5L285.2 208.2L281.5 211.7L277.7 215.0L274.0 218.2L270.0 221.1L265.7 223.7L261.3 226.1Q247.3 238.5 221.3 239"/><path d="M105.9 50.2C111.1 54.1 126.5 65.4 137.4 73.7C148.2 81.9 161.5 90.1 170.9 99.7C180.4 109.3 187.0 121.4 194.0 131.2C201.0 141.0 207.8 149.0 212.9 158.4C218.0 167.9 222.4 178.7 224.6 187.8C226.9 196.9 227.6 204.9 226.3 213.0C225.1 221.1 218.6 232.6 217.1 236.5M140.7 32.6C146.5 33.8 164.1 35.2 175.1 40.1C186.1 45.0 198.1 52.7 206.6 61.9C215.1 71.2 220.9 84.3 226.3 95.5C231.7 106.7 236.1 117.9 238.9 129.1C241.7 140.3 243.6 151.4 243.1 162.6C242.6 173.8 239.0 187.1 236.0 196.2C232.9 205.3 226.5 213.7 224.6 217.2"/></svg>
+      <h3 data-day="2">Thursday</h3>
+      <p>Into the wood fire, then onto the counter before we open.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="order" id="order" aria-labelledby="order-title">
+  <div class="order__head">
+    <h2 id="order-title">Order by 18:00 the day before</h2>
+    <p>Call 0761 000 142, write to <a href="mailto:hello@krume.example">hello@krume.example</a>, or use this form. Your bread waits in the shop. We do not deliver.</p>
+    <noscript><p>The form needs JavaScript. Please call or write instead.</p></noscript>
+  </div>
+  <form id="form" novalidate>
+    <fieldset aria-describedby="e-breads">
+      <legend>Bread</legend>
+      <div class="row" data-price="6.8"><label for="q-loaf">Wood-oven loaf</label><span>€6.80</span><span class="step"><input id="q-loaf" name="Wood-oven loaf" type="number" inputmode="numeric" min="0" max="20" value="0"></span></div>
+      <div class="row" data-price="5.9"><label for="q-spelt">Spelt loaf</label><span>€5.90</span><span class="step"><input id="q-spelt" name="Spelt loaf" type="number" inputmode="numeric" min="0" max="20" value="0"></span></div>
+      <div class="row" data-price="1.4"><label for="q-pretzel">Pretzel</label><span>€1.40</span><span class="step"><input id="q-pretzel" name="Pretzel" type="number" inputmode="numeric" min="0" max="20" value="0"></span></div>
+      <div class="row" data-price="7.5" data-saturday><label for="q-braid">Nut braid <small>Saturday only</small></label><span>€7.50</span><span class="step"><input id="q-braid" name="Nut braid" type="number" inputmode="numeric" min="0" max="20" value="0"></span></div>
+      <p class="error" id="e-breads" hidden></p>
+    </fieldset>
+    <fieldset id="days" hidden aria-describedby="deadline">
+      <legend>Pickup</legend>
+      <div class="days__row"></div>
+      <p class="hint" id="deadline" aria-live="polite"></p>
+    </fieldset>
+    <div class="who">
+      <p><label for="name">Name</label><input id="name" name="name" autocomplete="name" aria-describedby="e-name"><span class="error" id="e-name" hidden></span></p>
+      <p><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="e-phone"><span class="error" id="e-phone" hidden></span></p>
+    </div>
+    <div class="send">
+      <p aria-live="polite">Total <output id="total">€0.00</output></p>
+      <button class="button" type="submit" disabled>Send the order</button>
+    </div>
+  </form>
+  <div class="done" id="done" tabindex="-1" hidden>
+    <h3>Nothing was sent. This is an example page.</h3>
+    <p>In a real shop, hello@krume.example would now receive this:</p>
+    <p class="mail" id="mail"></p>
+    <button class="button" type="button" id="again">Write another order</button>
+  </div>
+</section>
+</main>
+
+<footer class="visit" id="hours">
+  <div class="visit__in">
+    <h2>Hours and address</h2>
+    <table>
+      <caption class="unseen">Opening hours</caption>
+      <tbody>
+        <tr data-weekday="1"><th scope="row">Monday</th><td>Closed. The oven sleeps in.</td></tr>
+        <tr data-weekday="2"><th scope="row">Tuesday</th><td>6:30 to 13:00</td></tr>
+        <tr data-weekday="3"><th scope="row">Wednesday</th><td>6:30 to 13:00</td></tr>
+        <tr data-weekday="4"><th scope="row">Thursday</th><td>6:30 to 13:00</td></tr>
+        <tr data-weekday="5"><th scope="row">Friday</th><td>6:30 to 13:00</td></tr>
+        <tr data-weekday="6"><th scope="row">Saturday</th><td>6:30 to 13:00</td></tr>
+        <tr data-weekday="0"><th scope="row">Sunday</th><td>7:30 to 11:00</td></tr>
+      </tbody>
+    </table>
+    <address>
+      Krume Bakery<br>Lindenstrasse 12<br>Freiburg-Wiehre
+      0761 000 142
+      <a href="mailto:hello@krume.example">hello@krume.example</a>
+    </address>
+    <p class="fine">A family bakery in its third generation, and an invented one: this is an example page. Images made with AI.</p>
+  </div>
+</footer>
+</body>
+</html>

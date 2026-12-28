@@ -58,4 +58,5 @@ around every element.
 
 At most one effect on a page (a shader, a 3D object, a scene), and only where the subject is
 technical itself: software, games, hardware. A cafe, a law firm or a clinic gets photographs,
-type and color instead.
+type and color instead. The exception: the effect *is* the material of the world, such as a paving
+whose stones form the picture, and would mean nothing on another business's page.

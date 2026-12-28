@@ -1,0 +1,156 @@
+/* Twenty Kilo. Black, white and hard light; color belongs to the plates, the classes and one action. */
+@font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 400 800; font-stretch: 100% 125%; font-display: swap }
+:root {
+  --ground: #08090a; --raised: #15171a; --chalk: #f4f5f6; --muted: #a3a7ad; --rule: #303439;
+  --red: #d3201c; --red-press: #b01714; --on-red: #fff; --error: #ff8a80; --ring: #fff;
+  --blue: #1d4f9e; --yellow: #e0a90f; --green: #23743f; --white: #d9dadb; --steel: #8b9096;
+  --face: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif; --text: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --name: clamp(4rem, 8.35vw, 9.5rem); --h2: clamp(2.75rem, 6.1vw, 6.5rem); --h3: clamp(1.5rem, 2vw, 1.875rem);
+  --body: 1.0625rem; --small: .9375rem;
+  --edge: clamp(1.25rem, 3.35vw, 4rem); --gap: 1.5rem; --air: clamp(5.5rem, 10vw, 10rem);
+  --quick: .2s cubic-bezier(.23, 1, .32, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+html { background: var(--ground); color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem }
+body { font: 400 var(--body)/1.5 var(--text); color: var(--chalk); overflow-x: clip; -webkit-font-smoothing: antialiased }
+h1, h2, h3, .sum, output, .logo { font-family: var(--face); font-stretch: 125%; font-weight: 800; line-height: .9; letter-spacing: -.025em }
+h2 { font-size: var(--h2); margin-left: -.035em } h3 { font-size: var(--h3); line-height: 1.05; letter-spacing: -.015em }
+p { text-wrap: pretty } ul { list-style: none; padding: 0 } dd { margin: 0 }
+img, svg { display: block } img { max-width: 100%; height: auto; background: var(--raised) }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px }
+button, input { font: inherit; color: inherit }
+::selection { background: var(--chalk); color: var(--ground) }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px }
+.wrap { width: 100%; max-width: 120rem; margin-inline: auto; padding-inline: var(--edge) }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.skip { position: absolute; z-index: 30; left: 1rem; top: -6rem; padding: .8rem 1.1rem; background: var(--chalk); color: var(--ground) } .skip:focus { top: 1rem }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: .5rem 1.75rem; border: 0; border-radius: 2px; background: var(--red); color: var(--on-red); font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background-color var(--quick) }
+.button:hover { background: #e32b26 } .button:active { background: var(--red-press) }
+
+/* header */
+.top { position: fixed; z-index: 20; inset: 0 0 auto; height: 4.5rem; display: flex; align-items: center; gap: 2rem; padding-inline: var(--edge) }
+.top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ground); opacity: 0; transition: opacity .3s ease-out } .top.solid::before { opacity: 1 }
+.top a, .menu-button { display: flex; align-items: center; min-height: 2.75rem; text-decoration: none; font-size: var(--small); font-weight: 500 }
+.top .logo { font-size: 1.125rem; font-weight: 800; letter-spacing: -.01em; margin-right: auto }
+.links { display: flex; gap: 2rem } .links a { position: relative; color: var(--chalk) }
+.links a::after { content: ""; position: absolute; inset: auto 0 .45rem; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--quick) } .links a:hover::after, .links a[aria-current]::after { transform: none }
+.top .top-action { padding: 0 1.1rem; border-radius: 2px; background: var(--chalk); color: var(--ground); font-weight: 700; transition: background-color var(--quick) } .top .top-action:hover { background: #cfd2d6 }
+.menu-button { justify-content: center; min-width: 2.75rem; padding: 0; border: 0; background: none; font-weight: 700; cursor: pointer } .top .menu-button { display: none }
+.menu { inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: .875rem var(--edge) 2rem; background: var(--ground); color: var(--chalk); overflow: auto } .menu .menu-button { margin-left: auto }
+.menu nav { display: grid; margin-top: 1.5rem } .menu a { padding: .55rem 0; font: 800 clamp(1.75rem, 8.4vw, 2.5rem)/1.15 var(--face); font-stretch: 125%; letter-spacing: -.02em; text-decoration: none }
+
+@media (scripting: none) { .top { position: absolute } }
+
+/* opening */
+main { position: relative }
+.hero { min-height: max(100svh, 24rem); display: flex; align-items: flex-end }
+.track { position: absolute; inset: 0 0 auto; height: max(100svh, 24rem); pointer-events: none }
+.stage { position: sticky; top: 0; height: max(100svh, 24rem); overflow: hidden }
+.pic { position: absolute; inset: 0; overflow: hidden; transform-origin: 0 0; --focus: 50% }
+.pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus) 50%; animation: settle 1.6s cubic-bezier(.22, .7, .2, 1) both }
+.pic-shade { position: absolute; inset: 0; background: linear-gradient(rgb(8 9 10 / .72), transparent 7rem), linear-gradient(transparent 38%, rgb(8 9 10 / .62) 74%, rgb(8 9 10 / .9)) }
+.moving .pic { inset: auto; left: 0; top: 0; will-change: transform, clip-path }
+@keyframes settle { from { transform: scale(1.06) } }
+.hero-text { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem 3rem; align-items: end; padding-bottom: clamp(1.75rem, 5.4svh, 3.25rem) }
+.hero h1 { grid-column: 1 / -1; font-size: var(--name); margin-left: -.03em }
+.hero-line { max-width: 27em; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.4 }
+.hero-act { display: flex; flex-direction: row-reverse; align-items: center; gap: 1.5rem } .now { font-weight: 500 }
+.ai-note { grid-column: 1 / -1; margin-top: -.75rem; font-size: .8125rem; line-height: 1.2; color: #c3c7cc }
+.training.held h2, .training.held-offer .lead .offer { opacity: 0 } .moving .training h2, .moving .lead .offer { transition: opacity .5s ease-out }
+
+/* sections: a menu link lands with the heading just under the header */
+.training, .timetable, .bar, .prices { scroll-margin-top: calc(2rem - var(--air)) }
+
+/* training */
+.training { position: relative; z-index: 1; padding-top: var(--air) }
+.training h2 { margin-bottom: clamp(2rem, 3.4vw, 3.5rem) }
+.lead { display: grid; grid-template-columns: 2fr 1fr; gap: var(--gap) clamp(1.5rem, 3vw, 3rem); align-items: end }
+.frame { aspect-ratio: 3 / 2; overflow: hidden } .frame img { width: 100%; height: 100%; object-fit: cover } .moving .frame img { visibility: hidden }
+.offer h3 { margin-bottom: .75rem } .offer > p { max-width: 30em; color: var(--muted) }
+dl > div { display: grid; grid-template-columns: 5rem 1fr; padding-block: .6rem; border-top: 1px solid var(--rule) } dt { color: var(--muted) }
+.offer dl { margin-top: 1.5rem; font-size: var(--small); line-height: 1.45 }
+.classes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: clamp(4rem, 7vw, 7rem) }
+.classes .offer { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0 } .classes img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 1.5rem }
+
+/* timetable */
+.timetable { padding-top: var(--air) }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 2rem 4rem; flex-wrap: wrap }
+.filter { display: flex; gap: .25rem }
+.filter button, .jumps button { min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: 2px; background: none; font-weight: 500; cursor: pointer; transition: background-color var(--quick), color var(--quick) }
+.filter button:hover, .jumps button:hover { background: var(--raised) } .filter button[aria-pressed=true], .jumps button[aria-pressed=true] { background: var(--chalk); color: var(--ground) }
+.cal { --q: 1.2rem; display: grid; grid-template: auto repeat(12, var(--q)) 3.25rem repeat(24, var(--q)) / 3.75rem repeat(7, minmax(0, 1fr)); margin-top: clamp(2rem, 3vw, 3rem); border: 1px solid var(--rule); border-radius: 2px; overflow: clip }
+.cal > * { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr) } .cal > section > *, .cal > section::after { grid-column: 1 }
+.cal > section { position: relative; grid-column: var(--day); border-left: 1px solid var(--rule); background: var(--raised) } .cal .short { background: var(--ground) } .cal .short::after { content: ""; grid-row: 10 / 27; background: var(--raised) }
+.cal h3 { grid-row: 1; padding: .9rem .75rem 0; font: 700 var(--body)/1.3 var(--text); letter-spacing: 0 } 
+.cal section > p { grid-row: 1; padding: 2.4rem .75rem .9rem; color: var(--muted); font-size: var(--small); white-space: nowrap }
+.cal section::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: none } .cal .today::before { background: var(--red) } .cal h3 span { float: right; color: var(--muted); font-weight: 400; font-size: var(--small) }
+.cal ul { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; z-index: 1 }
+.cal li { display: flex; flex-direction: column; margin: 1px 4px 1px; padding: .45rem .65rem; border-radius: 2px; background: var(--fill); color: var(--on); font-size: var(--small); line-height: 1.25; overflow: hidden; transition: opacity .2s ease-out, visibility .2s } .cal li.off { opacity: 0; visibility: hidden }
+@media (max-width: 78rem) { .cal h3 { padding-top: 1.5rem } .cal h3 span { position: absolute; top: .5rem; left: .75rem } .cal section > p { padding-top: 3rem; white-space: normal } }
+.first { --fill: var(--blue); --on: #fff } .kettle { --fill: var(--green); --on: #fff } .power { --fill: var(--yellow); --on: #08090a }
+.cal time { font-variant-numeric: tabular-nums; white-space: nowrap } .cal li b { font-size: var(--body); font-weight: 700 }
+.axis { grid-column: 1; background: var(--ground) } .axis span { padding: .1rem .75rem 0 0; color: var(--muted); font-size: var(--small); text-align: right; font-variant-numeric: tabular-nums }
+.lines { grid-column: 1 / -1; z-index: 1; pointer-events: none } .lines i { height: 1px; background: var(--rule) } .cal > .needle:not([hidden]) { z-index: 2; display: block; align-self: start; height: 2px; background: var(--red) }
+.cal .fold { grid-row: 14; grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; z-index: 2; border-block: 1px solid var(--rule); background: var(--ground); color: var(--muted); font-size: var(--small) }
+.aside { margin-top: 1.5rem; color: var(--muted) }
+
+/* the bar */
+.bar { padding-top: var(--air); overflow: clip } .bar .head { align-items: end } .bar .head p { max-width: 32em; color: var(--muted) }
+.barbell { margin-block: clamp(1.5rem, 3vw, 3rem); background: radial-gradient(ellipse 48% 50% at 50% 50%, #1c1f23, transparent) }
+.barbell svg { width: 100%; height: auto; max-height: 34rem }
+.load { display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 30rem) minmax(0, 1fr); gap: 2rem 3rem; align-items: start }
+output { font-size: clamp(3.5rem, 5vw, 6rem); white-space: nowrap; font-variant-numeric: tabular-nums }
+.slide { display: flex; align-items: center; gap: .75rem } .slide button { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid #6d727a; border-radius: 50%; background: none; cursor: pointer; transition: background-color var(--quick), color var(--quick) } .slide button:hover { background: var(--chalk); color: var(--ground) } .slide button:disabled { opacity: .35; background: none; color: inherit; cursor: default }
+.slide svg { width: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2 }
+input[type=range] { flex: 1; min-width: 0; height: 2.75rem; appearance: none; background: none; cursor: grab; --at: 34.8% } input[type=range]:active { cursor: grabbing }
+input[type=range]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--chalk) var(--at), #6d727a var(--at)) } input[type=range]::-moz-range-track { height: 2px; background: #6d727a } input[type=range]::-moz-range-progress { height: 2px; background: var(--chalk) }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 1.75rem; height: 1.75rem; margin-top: calc(-.875rem + 1px); border: 0; border-radius: 50%; background: var(--chalk) } input[type=range]::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border: 0; border-radius: 50%; background: var(--chalk) }
+.jumps { display: flex; justify-content: center; gap: .25rem; margin-top: .75rem } .jumps button { min-width: 3.25rem; padding: 0 .5rem; font-variant-numeric: tabular-nums }
+.each { justify-self: end; min-width: 11rem; min-height: 9.75rem } .each p { color: var(--muted) } .each li { display: flex; align-items: center; gap: .6rem; font-weight: 600; font-variant-numeric: tabular-nums }
+.each i { width: .375rem; height: 1rem; border-radius: 1px; background: var(--steel) } .each .k25, .each .k2-5 { background: var(--red) } .each .k20 { background: #3a72c8 } .each .k15 { background: var(--yellow) } .each .k10 { background: #3a9a5b } .each .k5 { background: var(--white) }
+
+/* prices */
+.prices { padding-top: var(--air) }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: clamp(2.5rem, 4vw, 4rem) }
+.plans article { padding: 1.5rem 0 2rem; border-top: 1px solid var(--rule) } .plans article > p:not(.sum) { max-width: 19em; color: var(--muted) } .plans p + p:last-child { margin-top: .75rem }
+.sum { font-size: clamp(3.5rem, 6.1vw, 6.5rem); margin: 3.5rem 0 1.5rem; white-space: nowrap } .sum small { font: 400 var(--body)/1 var(--text); letter-spacing: 0; margin-left: .6em }
+.plans .pick { padding: 1.5rem 1.75rem 2rem; border-color: var(--chalk); background: var(--chalk); color: var(--ground) } .plans .pick > p:not(.sum) { color: #3b3f44 }
+
+/* first visit */
+.visit { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--air) }
+.visit > img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 40% }
+.visit-text { padding: clamp(2rem, 5vw, 5rem) var(--edge) clamp(2rem, 5vw, 5rem) clamp(1.5rem, 5vw, 6rem) } .visit h2 { margin-bottom: 1.75rem } .visit-text > p { max-width: 32rem; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.4 }
+.bring { max-width: 32rem; margin: 1.75rem 0 2.25rem }
+form { max-width: 32rem; scroll-margin-top: 6rem } .field { margin-bottom: 1rem } label { display: block; margin-bottom: .35rem; font-weight: 600 }
+.field input { width: 100%; height: 3.25rem; padding: 0 1rem; border: 1px solid #6d727a; border-radius: 2px; background: transparent; transition: border-color var(--quick) } .field input:hover { border-color: var(--chalk) } .field input[aria-invalid=true] { border-color: var(--error) }
+.error { color: var(--error); font-size: var(--small) } .error:not(:empty) { margin-top: .35rem } form .button { width: 100%; margin-top: .5rem } .done:not(:empty) { margin-top: 1rem }
+
+/* footer */
+.foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 3rem var(--gap); padding-block: clamp(4rem, 7vw, 7rem) 2.5rem }
+.foot h2 { margin-left: 0; font: 700 var(--body)/1.4 var(--text); letter-spacing: 0; margin-bottom: .5rem } .foot a { display: inline-block; padding-block: .15rem }
+.hours { max-width: 24rem } .hours > div { grid-template-columns: 1fr auto; border: 0; padding-block: .1rem } .hours .today dt { color: var(--chalk) }
+.small { grid-column: 1 / -1; padding-top: 1.5rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: var(--small) } summary { width: max-content; min-height: 2.75rem; padding-top: .6rem; cursor: pointer } .small li { margin-bottom: .25rem } .small details p { margin-top: .75rem }
+
+@media (max-width: 68rem) { .links { gap: 1.25rem } .load { grid-template-columns: 1fr auto } .dial { grid-column: 1 / -1; grid-row: 1 } .cal li b { font-size: var(--small) } .cal time { font-size: .8125rem } }
+@media (max-width: 56rem) {
+  .links { display: none } .top { gap: 1.25rem } .top .menu-button { display: flex }
+  .lead { grid-template-columns: 1fr }
+  .cal, .cal > *, .cal ul { display: block } .cal h3 span { position: static } .axis, .lines, .cal .fold, .cal > .needle:not([hidden]) { display: none } .cal > section { display: grid; grid-template: auto 1fr / 9rem minmax(0, 1fr); border: 0; border-top: 1px solid var(--rule); background: none } .cal > .axis + .lines + section { border-top: 0 }
+  .cal h3 { padding: .9rem 1rem 0 } .cal section > p { grid-row: 2; padding: 0 1rem .9rem; white-space: normal } .cal ul { grid-column: 2; grid-row: 1 / 3; padding: .5rem; border-left: 1px solid var(--rule); background: var(--raised) } .cal li { margin: 0 } .cal li + li { margin-top: .375rem } .cal li.off { display: none } 
+  .visit { grid-template-columns: 1fr } .visit > img { aspect-ratio: 2 / 1; height: auto } .visit-text { padding-inline: var(--edge) }
+}
+@media (max-width: 42rem) {
+  .pic { --focus: 38% } .hero-text { grid-template-columns: 1fr; gap: 1.25rem } .hero h1 { font-size: clamp(3.5rem, 19vw, 6rem) } .hero-act { flex-wrap: wrap; justify-content: flex-end; gap: 1rem 1.25rem } .hero-act .button { width: 100% }
+  .top .top-action { display: none }
+  .classes { grid-template-columns: 1fr; gap: 4rem } .classes .offer { display: block } .classes img { aspect-ratio: 1 }
+  .barbell { background: radial-gradient(ellipse 80% 50% at 60% 50%, #1c1f23, transparent) } .barbell svg { width: 325vw; max-width: none; max-height: none; margin-left: -225vw }
+  .load { gap: 1.5rem 1rem } .each { min-width: 0 } output { font-size: clamp(2.125rem, 11.4vw, 4rem); padding-top: .2rem }
+  .filter { width: 100% } .filter button { flex: 1; padding: 0 .25rem } .jumps button { flex: 1; min-width: 0 }
+  .plans { grid-template-columns: 1fr; gap: 0 } .plans article { padding-block: 1.25rem 1.75rem } .plans .pick { margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge) } .plans .pick + article { border-top: 0 } .sum { margin: 1.5rem 0 1rem }
+  .visit > img { aspect-ratio: 4 / 3 }
+  .foot { grid-template-columns: 1fr; gap: 2rem }
+}
+@media (max-height: 30rem) and (min-width: 42.01rem) { .ai-note { margin-top: -.375rem } .pic-shade { background: linear-gradient(rgb(8 9 10 / .9) 3rem, transparent 8rem), linear-gradient(transparent 30%, rgb(8 9 10 / .75) 74%, rgb(8 9 10 / .9)) } .hero-text { gap: 1rem 2rem; padding-bottom: 1.25rem } .hero-line { font-size: 1rem } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }

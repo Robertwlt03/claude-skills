@@ -15,7 +15,7 @@ rules win.
   at 11px or more at the narrowest width the page is read at. For a phone column of about 340px
   that means W of about 400 at most with 13px text; a wider drawing gets a top-to-bottom layout
   for narrow screens or a container with `overflow-x:auto` and a `min-width` on the `<svg>`, never
-  a scrolling page. The template below does the latter: W 568, `min-width: 480px`.
+  a scrolling page. The template below does the latter: W 568, `min-width: 490px`.
 - Wrap it in `<figure>` with a `<figcaption>` that states the claim, and give the `<svg>`
   `role="img"` and an accessible name: `aria-labelledby` pointing to the caption's id, or an
   `aria-label` with the same claim. A screen reader then hears one sentence instead of every label.
@@ -65,7 +65,7 @@ rules win.
 ```html
 <style>
   figure { overflow-x: auto }
-  .diagram { width: 100%; max-width: 568px; min-width: 480px; height: auto; font-size: 13px }
+  .diagram { width: 100%; max-width: 568px; min-width: 490px; height: auto; font-size: 13px }
 </style>
 <figure>
   <svg viewBox="0 0 568 96" role="img" aria-labelledby="login-cap" class="diagram">
@@ -102,3 +102,30 @@ rules win.
 
 `<script>`, `<style>`, `<foreignObject>`, external `href`s, embedded fonts, long decorative path
 data. A drawing that needs them wants a graphics tool, not a hand-written diagram.
+
+## Overlap check
+
+Run this in the page's console, or through a browser tool, and fix every line it returns. It finds
+labels that touch each other or are cut off at the edge. It does not see text wider than its own box
+or a line across text; look for those yourself.
+
+```js
+(() => {
+  const found = [];
+  for (const svg of document.querySelectorAll("svg")) {
+    const edge = svg.getBoundingClientRect();
+    const labels = [...svg.querySelectorAll("text")]
+      .map((text) => [text.textContent.trim(), text.getBoundingClientRect()]);
+    labels.forEach(([name, box], index) => {
+      if (box.left < edge.left - 1 || box.right > edge.right + 1
+        || box.top < edge.top - 1 || box.bottom > edge.bottom + 1) found.push(`cut off: ${name}`);
+      for (const [other, next] of labels.slice(index + 1)) {
+        const wide = Math.min(box.right, next.right) - Math.max(box.left, next.left);
+        const high = Math.min(box.bottom, next.bottom) - Math.max(box.top, next.top);
+        if (wide > 1 && high > 1) found.push(`overlap: ${name} / ${other}`);
+      }
+    });
+  }
+  return found;
+})()
+```

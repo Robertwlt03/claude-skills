@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../../../../assets/sketches/head-sources.svg" alt="Double Sniff: the sources behind this skill." width="100%">
+</p>
+
 # Sources
 
 This skill is written in its own words; its template and color values are its own. Claude does
@@ -15,6 +19,7 @@ All sources were read in December 2026.
 | [WCAG 2.2](https://www.w3.org/TR/WCAG22/), contrast ratio | W3C | 3:1 for graphical marks, 4.5:1 for text, used to pick the accent colors |
 | softaworks/agent-toolkit, [mermaid-diagrams](https://github.com/softaworks/agent-toolkit) skill | MIT | Read for comparison: one concept per diagram, splitting large ones, escaping special characters |
 | Cocoon-AI, [architecture-diagram-generator](https://github.com/Cocoon-AI/architecture-diagram-generator) | MIT | Read for comparison: shared marker arrowheads, dashed boundaries for groups |
+| [diagram-design](https://github.com/cathrynlavery/diagram-design) | MIT | Looking at the rendered picture and measuring overlaps |
 
 ## Deliberate differences
 
@@ -24,3 +29,16 @@ All sources were read in December 2026.
   computed to read on both grounds, and ink from the page.
 - Concrete sizes instead of judgment: text room per character, a minimum rendered text size on a
   phone, and accents with their measured contrast.
+
+<p align="center">
+  <img src="../../../../assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
+</p>
+
+<p align="center"><sub>
+  <a href="../../../../README.md">Overview</a> ·
+  <a href="../../../../CONTRIBUTING.md">Contributing</a> ·
+  <a href="../../../../SECURITY.md">Security</a> ·
+  <a href="../../../../CODE_OF_CONDUCT.md">Code of conduct</a> ·
+  <a href="../../../../CHANGELOG.md">Changelog</a> ·
+  <a href="../../../../LICENSE">License</a>
+</sub></p>

@@ -9,6 +9,7 @@ explanation, its three votes and the run's trace usually settle it.
 | The skill triggered but its steps were skipped | The skill loaded, but the trace shows no read of its references, or the run stopped right after writing | Put the rules that matter where they are read before the work (in the skill itself, before "write the file"), name the references to read, turn a long checklist into a script the run executes |
 | The skill is wrong or incomplete | The run followed the skill and still failed the grader | The skill's text: the missing rule, a clearer one, or a contradiction between two rules |
 | The grader is wrong | It checks something the case never asked for, contradicts the skill's sound rule, or needs evidence the judge cannot see | The grader: its claim, its `focus`, or its type (often `regex`) |
+| The comparison is unfair | The run without the plugin names the problem in its answer, but fails because it edited no file or lacks the skill's own report format | The case: ask for the fix in the prompt, or grade finding and fixing apart; mark graders for the skill's own format `arm: with-only` |
 | The judge is unsure | Votes split 2 to 1, or the same output passes in one run and fails in another | A more concrete criterion; a stronger judge model; more runs |
 | Noise | Fails once, passes on the rerun with nothing changed | Nothing; confirm with three runs |
 

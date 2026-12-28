@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner-claude.svg" alt="Working notes: how Claude works in claude-skills." width="100%">
+  <img src="assets/sketches/head-rules.svg" alt="Double Sniff house rules: what every skill here keeps to." width="100%">
 </p>
 
 ## Toolchain
@@ -13,7 +13,6 @@
 - All checks, as CI runs them: `check-pipeline` (check-pipeline.toml)
 - Claude Code's own validation: `claude plugin validate .` and `claude plugin validate plugins/<plugin>`
 - Try a skill before publishing: `claude plugin marketplace add ./` in a test session
-- Redraw the README's banner and icons: `markdown-graphics banner` / `icon`, in the root
 
 ## Hard rules
 
@@ -21,6 +20,8 @@
 - One skill at a time, built and tried together with Robert before it lands.
 - A skill's folder name, its `name` and the README's table agree; its description says what it
   does, when to use it, and what it is not for.
+- Every skill ends by checking its own result and says what it could not check. That is what the
+  name Double Sniff promises; a skill without such a step does not land.
 - A skill never commits, pushes, sends or publishes unless its user asks; it says so in its rules.
 - A skill is self-contained: no references to other skills or plugins, whose wording can change;
   what it needs from them it says in its own words, in its `references/`.
@@ -35,7 +36,18 @@
 - Marketplace: `.claude-plugin/marketplace.json`; plugin manifests: `plugins/<plugin>/.claude-plugin/`
 - Skills: `plugins/<plugin>/skills/<skill>/SKILL.md`, longer material in its `references/`, its
   sources in `SOURCES.md` (for people; Claude never loads it)
-- README graphics: `assets/`
+- Graphics: the logo and header in `assets/`, the pen drawings on paper in `assets/sketches/`; never
+  replace them with generated banners
+- A new drawing keeps the style: dotted paper `#FFFDF4`, ink `#16130F`, lime `#D8F24A` for the main
+  point, coral `#FF6B57` for one accent, lettering in Patrick Hand (SIL OFL) as outlines, one claim
+  per picture, and everything it says in the `alt` text too
+- Real results of a skill, never mocked up, in `assets/examples/`; the caption says how they came about
+- The picture people see when they share the link: `assets/social-preview.png`, uploaded by hand under
+  Settings, Social preview
+- The dog is always the logo's: same face, eyes open, tongue out. The glint in its eyes has the
+  color of what is behind it
+- Files Claude loads (`SKILL.md`, `references/`) stay free of pictures: they cost tokens and help
+  nobody there
 
 ## Before every commit
 
@@ -48,5 +60,14 @@ user notices, and raise the plugin's `version` in its `plugin.json` with it.
 - A release is a tag `vX.Y.Z` that matches `CHANGELOG.md` and the plugin versions.
 
 <p align="center">
-  <img src="assets/banner-claude-footer.svg" alt="claude-skills, built with Claude Code" width="480">
+  <img src="assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
 </p>
+
+<p align="center"><sub>
+  <a href="README.md">Overview</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="CODE_OF_CONDUCT.md">Code of conduct</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="LICENSE">License</a>
+</sub></p>

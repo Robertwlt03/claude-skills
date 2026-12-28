@@ -1,10 +1,94 @@
 <p align="center">
-  <img src="assets/banner-changelog.svg" alt="Changelog: every release of claude-skills, newest first." width="100%">
+  <img src="assets/sketches/head-changelog.svg" alt="Double Sniff changelog: every release, newest first." width="100%">
 </p>
 
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- Eight pages built with the `design` skills in `assets/examples/`, one for each kind of page, with
+  the facts each one started from: a product, a shop, a bakery, a gym, software with its dashboard,
+  a game, an anime and a magazine article.
+- A contributing guide, a security policy and a code of conduct of its own.
+- New plugin `teamwork` (0.1.0) with ten skills for working with others: `split-changes`,
+  `ticket-batch`, `ship-pr`, `review-pr`, `answer-review`, `test-page`, `doc-screenshots`,
+  `persona-jury`, `chat-housekeeping` and `learn-from-chat`. Each takes a team's own formats,
+  hosts and links from the prompt or the project's rules, so a team's prompts stay short.
+- `review-until-clean` tests the tests: it breaks the new code on purpose in 5 to 15 places, one
+  at a time, adds a test for every break nobody noticed, and reports how many were caught. It also
+  looks for ignored failure values of called services and for branches no value can reach.
+
+- `code-cleanup` in `workflow` turns code that has grown messy back into good code: it finds at most
+  five places worth it, shows each as before and after, lets you pick, pins down the behavior with
+  tests, cleans in small steps and adds a check so it does not come back. The `workflow` plugin
+  is 0.8.0.
+
+- `image-prompts` can make pictures for free with FLUX 3, online with a Hugging Face account or on
+  a Mac with an Apple chip, and says how to repair a single error without changing the rest.
+- `design-direction` shows three real first screens and lets you pick one, unless you tell it to
+  decide. It builds pages in layers, with real photographs, cut-out subjects and large type, and
+  moves them with nine GSAP recipes that ran in a browser. Two tools come with it: one photographs
+  a page along the scroll, also without script or motion, and one cuts a subject out of a
+  photograph on a Mac.
+- `local-business-site` gives every business a look of its own: it decides on a world, a lead
+  picture and the rhythm of the page before it writes any HTML, and shows the goods large instead
+  of only listing them.
+- `design-direction` sorts a page before it styles it: a menu, one question per section, the form
+  that fits the content, and type sizes that show what leads. For 3D pictures it uses Blender when
+  you have it or agree to install it, with real light and short loops, and other tools when you do
+  not. Its render queue makes one picture at a time and lets the computer cool down in between.
+- `design-direction` knows 19 types of pages, from shop to manga, and what each one needs:
+  photographs, renders, drawings or the real interface, how much white space and how much movement.
+  The numbers come from pages opened and measured. Scroll scenes are now films with enough frames,
+  so they run smoothly.
+- `design-direction` keeps words readable over any picture: they get a ground made of the scene's
+  own material, and the contrast is measured on the worst pixel. Charts and timetables take the form
+  people already know, and a 3D world becomes one camera journey that answers the pointer.
+- `design-direction` can make a business's name out of what it handles, such as dough, honey, cast
+  iron or wet sand, and checks a 3D model in a fixed order, from proportion to light, until it looks
+  like a photograph. It also allows a page one dry line per screen. `local-business-site` does the
+  same for shops.
+- `image-prompts` makes the picture too when you ask for it: it says what it costs first, never
+  asks for a key in the chat, and uploads nothing without a yes. `design` is 0.11.0.
+
+### Changed
+
+- The collection is called Double Sniff, with its own logo, a shorter README and pen drawings on
+  paper that explain how to start, how the skills work and which plugin to pick. The marketplace is
+  now `double-sniff`: remove the old one with `/plugin marketplace remove robertwlt03`, add
+  `Robertwlt03/double-sniff-claude-skills`, and install your plugins again.
+- Every skill in `workflow`, `writing` and `design` has a description less than half as long that
+  opens with when to use it. Claude Code shortens the list of skills when it gets too long, the
+  rarely used ones first, and used to cut exactly that part. `writing` is 0.5.1.
+- `lean-code` has a way through bugs whose cause is not visible: a command that fails first, two or
+  three testable causes, and a stop after two failed fixes. A bug fix always keeps its test, and
+  covers code that repeats the same wrong assumption without calling the faulty function.
+- `review-until-clean` picks its depth by risk: one round is the default, and the full review, whose
+  steps are loaded only then, is for large changes and for mistakes that are hard to undo, such as
+  payments, permissions and migrations.
+- `lean-code` asks for code a colleague understands in one read, in the current idioms of the
+  language version. A large or unclear task gets a short plan the user confirms before any code.
+- `review-until-clean` can report without changing anything, and leaves old warnings
+  outside the change alone. It also looks at logs, allowlists, merges and rounding.
+- `build-plan` cuts work into slices a user can try, and never overwrites an open plan.
+- `skill-benchmark` compares fairly: with the previous version too, and never with a prompt bent
+  towards the skill. `skill-audit` names the version it audited.
+- `design-direction` serves fonts from the site itself, never lets an unconnected form report
+  success, and its check finds Tailwind classes and German stock words. `diagram` looks at the
+  picture and measures overlaps.
+- `legal-pages-de` can check existing pages and names the accessibility duties of a shop, the
+  withdrawal button since June 2026 and the draft on data protection officers.
+- `topic-scan` searches for the strongest case against its own answer.
+- The README's table says in one sentence what each skill does. It also names the two lines for a
+  `CLAUDE.md` that make Claude load `lean-code` and `review-until-clean` on every code task.
+
+### Fixed
+
+- `local-business-site`: the check no longer fails when address and phone are both still open.
 
 ## [1.0.0] - 2026-12-04
 
@@ -210,9 +294,18 @@ All notable changes to this project are listed here. The format follows
   move plan one motion moment with the lightest tool, from CSS to GSAP to WebGL.
 - Every skill folder has a `SOURCES.md` naming the sources its ideas come from.
 
-[1.0.0]: https://github.com/Robertwlt03/claude-skills/releases/tag/v1.0.0
-[0.1.0]: https://github.com/Robertwlt03/claude-skills/releases/tag/v0.1.0
+[1.0.0]: https://github.com/Robertwlt03/double-sniff-claude-skills/releases/tag/v1.0.0
+[0.1.0]: https://github.com/Robertwlt03/double-sniff-claude-skills/releases/tag/v0.1.0
 
 <p align="center">
-  <img src="assets/banner-footer.svg" alt="claude-skills, free and open source by Robert Walter" width="480">
+  <img src="assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
 </p>
+
+<p align="center"><sub>
+  <a href="README.md">Overview</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="CODE_OF_CONDUCT.md">Code of conduct</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="LICENSE">License</a>
+</sub></p>

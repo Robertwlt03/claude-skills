@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Robertwlt03/claude-skills/main/assets/banner-pull-request.svg" alt="claude-skills pull request: what changes, why, and how it was checked." width="100%">
+  <img src="https://raw.githubusercontent.com/Robertwlt03/double-sniff-claude-skills/main/assets/sketches/head-pull-request.svg" alt="Double Sniff pull request: what changes, why, and how you checked it." width="100%">
 </p>
 
-## <img src="https://raw.githubusercontent.com/Robertwlt03/claude-skills/main/assets/icons/features.svg" height="33" align="absmiddle" alt="">What changes
+## What changes
 
 <!-- Three to five short points: what a user of the skill notices. The details are in the diff. -->
 
-## <img src="https://raw.githubusercontent.com/Robertwlt03/claude-skills/main/assets/icons/why.svg" height="33" align="absmiddle" alt="">Why
+## Why
 
 <!-- One or two sentences: the problem or the wish behind it. -->
 
-## <img src="https://raw.githubusercontent.com/Robertwlt03/claude-skills/main/assets/icons/checked.svg" height="33" align="absmiddle" alt="">Checked
+## Checked
 
 - [ ] `check-pipeline` and `claude plugin validate` pass.
 - [ ] `CHANGELOG.md` has a line for anything a user notices.
@@ -19,9 +19,14 @@
 <!-- One line on the result, and what could not be checked. -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Robertwlt03/claude-skills/main/assets/banner-footer.svg" alt="claude-skills, free and open source by Robert Walter" width="480">
+  <img src="https://raw.githubusercontent.com/Robertwlt03/double-sniff-claude-skills/main/assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
 </p>
 
-<p align="center">
-  <sub><a href="https://github.com/Robertwlt03/claude-skills/blob/main/README.md">Overview</a> · <a href="https://github.com/Robertwlt03/claude-skills/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/Robertwlt03/claude-skills/blob/main/LICENSE">AGPL-3.0-or-later</a></sub>
-</p>
+<p align="center"><sub>
+  <a href="https://github.com/Robertwlt03/double-sniff-claude-skills/blob/main/README.md">Overview</a> ·
+  <a href="https://github.com/Robertwlt03/double-sniff-claude-skills/blob/main/CONTRIBUTING.md">Contributing</a> ·
+  <a href="https://github.com/Robertwlt03/double-sniff-claude-skills/blob/main/SECURITY.md">Security</a> ·
+  <a href="https://github.com/Robertwlt03/double-sniff-claude-skills/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a> ·
+  <a href="https://github.com/Robertwlt03/double-sniff-claude-skills/blob/main/CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/Robertwlt03/double-sniff-claude-skills/blob/main/LICENSE">License</a>
+</sub></p>

@@ -1,6 +1,6 @@
 ---
 name: image-prompts
-description: Writes prompts for image generators (Midjourney, GPT Image, Gemini, Flux, Stable Diffusion and others) from what the image is for and, if there is one, a brand. It fixes subject, composition, framing, light, style, color, aspect ratio and the exact text in the image, words each prompt for its generator (sentences or keywords, negative prompt or none, parameters), keeps a series consistent with one shared style block and the seeds or references the tool offers, describes a look instead of naming living artists, real people or trademarks, and writes an alt text per image. It generates no image unless asked and a tool is there, and sends nothing anywhere. Use it whenever someone wants an image prompt, prompts for a blog, campaign, social posts or slides, or a prompt rewritten for another generator, such as "write a Midjourney prompt for our header" or "Bildprompts schreiben", even when the user does not name the skill. Not for drawing SVG, icons, logos or diagrams, or for editing photos.
+description: Use when the user wants a prompt for an image generator (Midjourney, GPT Image, Gemini, Flux, Stable Diffusion), such as "write a prompt for a header image" or "an image prompt for our flyer", or when a prompt gives poor pictures. Settles subject, framing, light, style, format and text for the purpose and the brand, worded for that generator, consistent across a series. Makes the picture too when asked and a tool or key is there. Not for charts.
 ---
 
 # Image prompts
@@ -8,7 +8,7 @@ description: Writes prompts for image generators (Midjourney, GPT Image, Gemini,
 A good image prompt is a brief a stranger could paint from: what the picture shows, how it is
 framed and lit, what it looks like, what shape it has, and what must not be in it. This skill
 writes that brief once from the image's purpose, then words it for the generator that will read
-it. It writes prompts; it does not judge or retouch the images that come back.
+it, and makes the picture when the user asks for it.
 
 ## Ground rules
 
@@ -39,15 +39,17 @@ it. It writes prompts; it does not judge or retouch the images that come back.
   not the picture.
 - **An alt text for every image.** One or two sentences that say what the image shows and why it
   is there, in the language of the page, without "image of".
-- **Nothing generated, nothing sent.** The skill writes prompts. It calls an image tool only when
-  the user asks and one is connected, and it never commits, pushes, uploads, posts, publishes
-  or sends anything unless the user asks.
+- **Nothing generated, nothing sent** without being asked. When the user wants the picture itself,
+  follow `references/make.md`: cost first, no key in the chat, no upload without a yes. Never
+  commit, push, post or publish unless the user asks.
 
 ## Steps
 
 1. **Read the brief**: purpose, place and size, audience, number of images, generator (if none
    is named, write a general natural-language prompt and say so), and any brand files, style
-   guides or reference images in the project.
+   guides or reference images in the project. For a prompt that gives poor pictures, ask what is
+   wrong in them if the user did not say, find the slot that is empty or contradicts another,
+   change only that, and say what each change should fix.
 2. **Fill the slots** for each image from `references/anatomy.md`, and choose the aspect ratio
    from where the image will be shown.
 3. **Write the shared style block** when there is more than one image, and the per-image part
@@ -56,8 +58,9 @@ it. It writes prompts; it does not judge or retouch the images that come back.
    tags, negative prompt or positive phrasing, parameters. Exact parameter names and ranges
    change between model versions; where a value matters, check the tool's current docs if the
    session can, and say when it could not.
-5. **Check every prompt** against the ground rules: no artist, person or trademark names, text in
-   quotes and short, ratio right for the place, the style block identical across the series, and
+5. **Check every prompt** against the ground rules: no living artist, real person or
+   trademark the user does not own, text in quotes and short, ratio right for the place, the
+   style block identical across the series, and
    nothing the tool does not support (a negative prompt for a tool without one, `--no` outside
    Midjourney).
 6. **Write the alt texts** and deliver, as below, in the user's language, with the prompts

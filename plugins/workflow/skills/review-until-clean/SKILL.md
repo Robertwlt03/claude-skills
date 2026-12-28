@@ -1,15 +1,14 @@
 ---
 name: review-until-clean
-description: Reviews finished code in rounds until a round finds no new blocking problem, then in three focused passes for bugs, performance and maintainability (readable code, current for the versions in use) and a last doubt pass, fixing every confirmed finding on the way, proving the result, and reporting it as a short table of what was fixed and what needs the user. Each round runs the tests and checks, inspects every changed file, looks for code that should not exist, and reviews the change against the task for correctness, silent failures, tests and security. Use it whenever a coding task looks done and before saying so, committing, pushing or opening a pull request, and whenever the user asks to review their own changes before they commit or push them, such as "review what I changed before I push", "run the review rounds" or "make sure this is really clean", even when they do not name the skill. Not for someone else's pull request that should stay unchanged, and not for a single lint run.
+description: Use for every review of the user's own changes, such as "review the change before I commit it", "check this before I push" or "make sure this is clean", and whenever a coding task looks done, before you say so. Reviews a small change once and a risky one in rounds, breaks the new code on purpose to test the tests, fixes confirmed findings and reports a short table. Not for someone else's pull request or a single lint run.
 ---
 
 # Review until clean
 
-Finished code goes through two phases before anyone calls it done. One review pass misses what
-the fix for its own finding broke, so Phase 1 runs in rounds. Broad reviews skim, so Phase 2
-looks again with a single goal at a time. A last doubt pass assumes one problem is still hidden
-and checks for it. Code changes only for findings that are confirmed, and the work ends with fresh
-proof and a report the user can read at a glance.
+Finished code is reviewed before anyone calls it done, as deep as its risk asks for: one careful
+round for a small change, rounds and single-goal passes for a risky one. Code changes only for
+findings that are confirmed, and the work ends with fresh proof and a report the user can read at
+a glance.
 
 ## Ground rules
 
@@ -37,140 +36,55 @@ proof and a report the user can read at a glance.
   adds or that you flag, open its official documentation for the version the project names,
   online whenever you can fetch pages, and name the page in the report. Memory is often a version
   off, and a local run on another version proves nothing about this one.
+- **Rules in the user's prompt are project rules.** They replace the defaults here, never a ground
+  rule. Never change local config (ports, `.env`, launch settings) to make a check run; ask first.
+- **Only findings wanted?** When the user says "just tell me" or "change nothing", run the same
+  checks except the deliberate breaks, fix, format and add nothing in any phase, and report every
+  finding as a ⚠️ row.
 - **Your own reasons are claims, not evidence.** "Kept it simple on purpose" does not make a
   finding smaller; the code and the tests decide.
 - **Missing or failing tools are reported, never skipped silently.** When an inspection, linter
   or test runner is not there or breaks, say so at once, do the closest check you can, and name
   it in the report.
 
-## Phase 1: review rounds
+## Choose the depth first
 
-At most four rounds. Each round runs these four steps, in this order:
+- **Short** is the default.
+- **Full** when a mistake would be costly or hard to undo: payments and charges, permissions and
+  login, a migration or a new format of stored data, deleting, an interface other systems use.
+  Also for more than about 150 changed lines of product code, and when the user asks for rounds or
+  a thorough review. That code merely contains an amount or a date is no reason.
 
-1. **Tests and checks.** Run what CI runs: tests, formatter in check mode, linter, type checker,
-   build. Find the commands in the CI workflow first, then `CLAUDE.md`, the README, `Makefile`,
-   `package.json`, `composer.json` or `pyproject.toml`. A linter passing is not the tests passing,
-   and the tests passing is not the build passing; run each. Warnings count as findings.
-2. **Inspect every changed file**, not only the one that seems to matter. Use an IDE inspection
-   when one is connected (a JetBrains IDE's MCP server reports problems per file), otherwise the
-   strictest local equivalent: the compiler or type checker with warnings as errors, `php -l`,
-   `python3 -W error -m py_compile`, `tsc --noEmit`, and name the missing IDE inspection in the
-   report. Fix errors and warnings, duplicated code and needlessly complex code.
-3. **Look for code that should not exist.** Follow `references/over-engineering.md`.
-4. **Review the change for correctness and security.** Follow `references/code-review.md`, which
-   checks the change against the task, its error paths and its tests, and, wherever outside data
-   enters, `references/security.md`. If you can start a subagent, let it do this review with
-   fresh eyes, from the diff and the task's goal only, not from your reasoning; you then confirm
-   what it reports.
+A short review is one round, done by you without a subagent:
 
-Round 1 reviews the whole change. From round 2 on, steps 1 and 2 run in full again, while steps 3
-and 4 cover what the previous round's fixes touched: is each finding really addressed, and did a
-fix break something? This keeps the loop finite and still catches the fix that breaks a caller.
+1. Run what CI runs: tests, formatter in check mode, linter, type checker. Inspect every changed
+   file with the connected IDE, else with the strictest local check, such as `php -l` or
+   `tsc --noEmit`.
+2. Read the diff once against the task: every item done, wrong results and crashes on empty and
+   edge input, callers, the same mistake elsewhere, code that can go, names, outdated idioms.
+   Look up only an API you are not sure of; the rule about docs above is for the full review.
+3. Break the riskiest new line once. When no test notices, add the test.
+4. After a fix, run the checks again and read the fix. Turn to the full review when you find
+   one of the risks above, or a second real bug.
 
-**Fixing:** the smallest change at the cause, blocking findings first, tests after each fix. A
-bug fix gets a test that fails without the fix and passes with it; show both. A fix that changes
-what a user sees is also checked where they see it: in the running app or a browser, whenever one
-can start here; otherwise name the missing check in the report. If the same finding
-survives two fixes, stop patching and question the approach instead.
+A full review follows `references/full-review.md` from start to end. Read it only then.
 
-A round without a new blocking finding ends Phase 1. If findings are still open after round four,
-stop and decide each one openly: fix it with the smallest unblocking change, or leave it and say
-why and what it costs. Nothing is dropped without a word.
+## Report of a short review
 
-## Phase 2: focused passes
-
-Three passes over the whole change, one goal each, as `references/focused-passes.md` describes:
-bugs, then performance, then maintainability, which includes code that explains itself without
-comments and idioms that are current for the language and library versions the project uses. In
-each pass, ignore everything outside its goal; asking for everything at once gets shallow answers
-everywhere.
-
-Fix the confirmed findings, then run the three passes again, until a pass comes back clean. Stop
-after the second repeat and report what is left.
-
-## Doubt pass
-
-A review that stops once nothing obvious is left misses the quiet bugs. So before you report,
-assume one problem is still hidden, and look for it once more. For every function the change
-touched, answer each question in one line, from a run or from the code in front of you:
-
-- What does it do with empty, missing or zero input, and with exactly one item?
-- What happens at each boundary: the first and the last item, the limit itself, midnight?
-- Does its name, docstring or test promise something the code does not do?
-- What does it repeat inside a loop that stays the same between passes?
-- Which caller breaks if it fails, and does that caller learn that it failed?
-
-Any answer you are not sure of, check now: run the function with that input or write the test.
-A confirmed problem goes through Phase 1 as one more round (the cap of four still holds). An
-answer you could not check is named under "Covered". The doubt pass runs once and does not
-restart itself.
-
-## Before you report
-
-Prove the end state in this turn: run the full test suite and every check from step 1 once more,
-read the exit codes and counts, and quote them. Words like "should pass" are not proof. Go
-through the list of what the task asked for (angle 1 in `references/code-review.md`; keep it
-yourself when a subagent reviewed) once more: every item is done, or it is a ⚠️ row; passing
-tests are not the same as the task being met. Check that nothing was committed or pushed, and leave no stray
-files from your own runs behind.
-
-## Report
-
-The user does not watch the review; the report is all they see of it. It has two jobs: show at a
-glance what was wrong, what you fixed and what still needs the user, and let them check that
-"clean" means something. So it starts with a status line and a table, keeps every cell short,
-and puts the evidence below in a few compact lines. Do not write paragraphs before the table;
-details live in the code, the tests and the diff. Leave no line of "How it was checked" out, and
-write "none" where there is nothing to say. Angle brackets mark what you fill in, the labels in
-them included: write those in the user's language, as every other word of the report.
-
-```
+```text
 ## Review: <clean | n open points>
 ✅ <n> fixed · ⚠️ <n> need you · ➖ <n> minor, left · tests <passed>/<total> ✓ · nothing committed
 
 | | <Where> | <Problem> | <Result> |
 |---|---|---|---|
 | ✅ | `file:line` | <what went wrong, for which input> | <the fix> + test |
-| ⚠️ | `file:line` | <what goes wrong> | <the decision you need; your recommendation> |
-| ➖ | `file:line` | <the point; performance: fast, medium or slow> | <why it is left> |
+| ⚠️ | `file:line` | <what goes wrong> | <your recommendation as a yes-or-no question> |
+| ➖ | `file:line` | <the point> | <why it is left> |
 
-**<Needs you>:** <one yes-or-no question per ⚠️ row; leave this line out when there is none>
-
-**<How it was checked>**
-- Rounds: R1 <n blocking → fixed, tests n/n> · R2 <no new blocking findings, tests n/n> · …
-- Passes: bugs <clean | n> · performance <clean | n> · maintainability <clean | n> · doubt pass <what you checked last>
-- Versions: <language and library versions the change was checked against, and the docs you read>
-- Not available: <IDE inspection, linters, docs access and other tools that were missing or failed, and what you used instead>
-- Rejected: <each candidate that did not hold up, once, with the reason>
-- Covered: <every changed file, which steps ran on it, and what could not be checked>
-- Proof: `<command>` → <result> · `git status` → nothing committed or pushed
+<Short review>: <checks and results, language version> · <breaks on purpose: caught n of m> · <not checked: IDE inspection, linter, docs, git, whatever was missing>
 ```
 
-Rules that keep it readable at a glance:
-
-- **One row per finding**, fixed ones first. Problem and Result take a few words each, about ten
-  at most: `average_invoice([])` crashes | returns 0.0 + test. Test names, commands and the story
-  of how you found it belong under "How it was checked", not in the table.
-- **Nothing between the table and "How it was checked"** except the "Needs you" line. A note that
-  matters is a row of its own.
-- **Leave out a count that is zero** in the status line.
-- **Write the whole report in the language the user wrote in**, every label included: the
-  heading, the status line and "How it was checked". A label left in English in a German report
-  reads as a slip.
-- A reading you chose where the intent was unwritten goes in its row's Result, in a few words.
-  Findings still open after the round cap are ⚠️ rows.
-
-When nothing at all was found, the table is replaced by "No findings in <n> rounds, three passes
-and the doubt pass."
-
-## Example
-
-❌ "Tests pass, looks good." after one test run, while the fix from that run returned `0` where
-callers expect `0.0`.
-
-✅ Round 1 confirms an empty-list crash by running `average([])`, fixes it, and adds a test that
-fails before and passes after. Round 2 re-reviews that fix and finds it changed `total([])` from
-`0.0` to `0`; fixed and tested. Round 3 finds nothing new. The bug pass then finds the last page
-missing when the count is not a multiple of the page size, and the repeated pass is clean. The
-doubt pass then runs `average` with a single invoice and finds nothing new. The report shows
-two ✅ rows and one ➖ naming note in the table, then the rounds, passes and the final test run.
+Every finding is one row, tidied names and minor points too, with about ten words per cell. Nothing
+else follows: no list of details, no second summary. The last line always says whether an IDE inspection ran. Leave out counts that are zero, and the table
+when nothing was found. Every word, the labels in angle brackets included, is in the user's
+language.

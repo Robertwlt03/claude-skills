@@ -16,7 +16,7 @@ has no "Decisions" section). Write for a builder who has not seen the conversati
   what must not change>
 - Work on one task only. Read this plan's header and that task, then only the files it names.
 - When the task's check passes, tick it under Progress and add a line for any decision you had
-  to make that the brief did not settle.
+  to make that the brief did not settle. When tasks run side by side, the main session ticks.
 
 ## Decisions
 
