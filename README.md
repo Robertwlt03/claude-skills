@@ -4,7 +4,7 @@
 
 # Make Claude check its work before it says "done"
 
-Double Sniff is a free set of 34 skills for Claude Code: for code, teamwork, web pages, slides, texts and games. They
+Double Sniff is a free set of 35 skills for Claude Code: for code, teamwork, web pages, slides, texts and games. They
 make Claude look first, do the work, check the result, and tell you what it could not check.
 
 <p align="center">
@@ -116,7 +116,7 @@ its `evals/` folder.</sub>
 Install only what you need. Open a line to see its skills:
 
 <details>
-<summary><b>Code</b>: plan it, write it, check it. Start here (6 skills)</summary>
+<summary><b>Code</b>: plan it, write it, check it. Start here (7 skills)</summary>
 
 ```text
 /plugin install workflow@double-sniff
@@ -129,6 +129,7 @@ Install only what you need. Open a line to see its skills:
 | [automation-blueprint](plugins/workflow/skills/automation-blueprint/SKILL.md) | Works out whether a recurring chore is worth automating, and how, on one page you approve. |
 | [lean-code](plugins/workflow/skills/lean-code/SKILL.md) | Fixes bugs at the root and writes only the code a task needs. Validation, security and tests stay. |
 | [review-until-clean](plugins/workflow/skills/review-until-clean/SKILL.md) | Reviews your finished change, fixes what it confirms, then breaks each fix on purpose to see whether the tests notice. |
+| [code-cleanup](plugins/workflow/skills/code-cleanup/SKILL.md) | Turns messy or generated code back into good code: a few places worth it, you pick, tests first, behavior unchanged. |
 | [skill-audit](plugins/workflow/skills/skill-audit/SKILL.md) | Reads someone else's skill or plugin before you install it, runs nothing, and ends with a verdict. |
 
 </details>
