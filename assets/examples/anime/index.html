@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rank F: Echo, an anime series</title>
+<meta name="description" content="Every broken weapon holds one last strike, and only Milo Varga can use it. Season 1 starts on April 3, 2027.">
+<meta name="theme-color" content="#070c16">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23070c16' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ff5a4f' d='m1.500 5 5.500 4.500-3.500-1zM14.500 5 9 9.500l3.500-1z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#characters">Skip the opening</a>
+<header class="top">
+  <a class="logo" href="#main">Rank F: Echo</a>
+  <nav aria-label="Main"><a href="#strike">Strike</a><a href="#characters">Characters</a><a href="#episodes">Episodes</a></nav>
+</header>
+
+<main id="main">
+  <div class="film">
+    <div class="stage">
+      <section class="shot title on">
+        <div class="art" role="img" aria-label="A young man with a broken sword stands on a ruined ledge. Behind him a knight as large as a house leans out of the dark, his eyes glowing red. Above both, a city hangs upside down.">
+        <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/title-tall-back.avif" width="864" height="1536"><img class="back" src="img/title-wide-back.avif" alt="" width="1536" height="864"></picture>
+        <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/title-tall-eyes.avif" width="864" height="1536"><img class="back eyes" src="img/title-wide-eyes.avif" alt="" width="1536" height="864"></picture>
+          <div class="mist far"></div>
+        <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/title-tall-front.avif" width="864" height="1536"><img class="front" src="img/title-wide-front.avif" alt="" width="1536" height="864"></picture>
+        <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/title-tall-ember.avif" width="864" height="1536"><img class="front ember" src="img/title-wide-ember.avif" alt="" width="1536" height="864"></picture>
+          <div class="mist near"></div>
+        </div>
+        <div class="title-text">
+          <h1><span class="rank">Rank F:</span> <span class="echo" data-text="Echo">Echo</span></h1>
+          <p class="line">Every broken weapon holds one last strike. Only Milo can use it.</p>
+          <p class="act"><a class="button" id="play" href="#opening">Play the opening</a> <span>Season 1 starts April 3, 2027</span></p>
+          <p class="note">An example page. Its pictures are made with AI.</p>
+        </div>
+      </section>
+
+      <section class="shot" data-pan=".5 .5" data-zoom="1.02 1.16" id="opening">
+        <h2 class="unseen">The opening</h2>
+        <img src="img/street.avif" alt="An empty avenue at night. A second city hangs upside down above it, and one man stands in the middle, looking up." width="1536" height="864" loading="lazy">
+        <div class="subs"><p>Nine years ago, a second city appeared in the sky.</p><p>It is full of monsters. Fighters go up there to stop them.</p></div>
+      </section>
+
+      <section class="shot" data-pan=".2 .86" data-zoom="1.12 1.12">
+        <img src="img/left-behind.avif" alt="Milo sits against a pillar in a dark hall, the broken sword beside him. Far away his team walks out into the light." width="1536" height="864" loading="lazy">
+        <div class="subs"><p>Milo Varga is the weakest of these fighters. His rank is F.</p><p>His team left him behind, with nothing but a broken sword.</p></div>
+      </section>
+
+      <section class="shot" data-pan=".34 .8" data-zoom="1.14 1.06">
+        <img src="img/weapons.avif" alt="A square full of broken weapons in the mist. Milo walks between them. In front stands a cracked sword, glowing red at the break." width="1536" height="864" loading="lazy">
+        <div class="subs"><p>But every broken weapon still holds one last, powerful strike.</p><p>Milo can set it free, once. This gift is called Echo.</p></div>
+      </section>
+
+      <section class="shot strike" data-pan=".38 .38" data-zoom="1.04 1.04" id="strike">
+        <h2 class="unseen">The strike</h2>
+        <div class="frame">
+          <img class="before" src="img/strike-before.avif" alt="Milo in a low stance on wet ground, both hands on a sword whose blade is only a stump." width="1536" height="864" loading="lazy">
+          <img class="after" src="img/strike.avif" alt="The missing blade is back, made of red light, and draws a wide arc. Behind Milo the outline of the sword’s first owner makes the same strike." width="1536" height="864" loading="lazy">
+          <img class="slash" src="img/strike-slash.avif" alt="" width="1536" height="864" loading="lazy">
+        </div>
+        <div class="subs still"><p id="said" role="status">This sword has one strike left.</p><button class="button red" id="swing" type="button" hidden>Swing it</button></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="cast" id="characters" aria-labelledby="cast-title">
+    <h2 id="cast-title">Characters</h2>
+    <article class="person">
+      <img src="img/milo.avif" alt="Milo, 21, holds the broken sword upright. Its edge glows red." width="960" height="1280" loading="lazy">
+      <div><h3>Milo Varga</h3><p class="role">Rank F, the lowest</p><p>He collects the broken weapons that others throw away. Each one gives him a single powerful strike, so he has to choose the right moment.</p></div>
+    </article>
+    <article class="person flip">
+      <img src="img/ines.avif" alt="Ines, 30, with short white hair and a long dark coat, sits with a lance against her shoulder." width="960" height="1280" loading="lazy">
+      <div><h3>Ines Okoro</h3><p class="role">Rank A, the highest</p><p>She lost her brother in the city above. His broken lance is still up there, and she wants Milo to help her find it.</p></div>
+    </article>
+    <article class="person owner">
+      <img src="img/owner.avif" alt="The knight stands between skyscrapers that reach to his waist, both hands on a gigantic sword." width="960" height="1280" loading="lazy">
+      <div><h3>The Knight</h3><p class="role">First owner of the sword</p><p>Milo’s broken sword once belonged to this giant knight. When Milo uses it, the knight wakes up. Now he wants his sword back.</p></div>
+    </article>
+  </section>
+
+  <section class="episodes" id="episodes" aria-labelledby="episodes-title">
+    <div class="intro"><h2 id="episodes-title">Season 1</h2><p>Twelve episodes of 24 minutes, a new one every Saturday.</p><p id="next">It starts on April 3, 2027.</p></div>
+    <ol>
+      <li><span class="no">1</span><span class="name">Left behind</span><time datetime="2027-04-03">April 3</time></li>
+      <li><span class="no">2</span><span class="name">The broken sword</span><time datetime="2027-04-10">April 10</time></li>
+      <li><span class="no">3</span><span class="name">Only one strike</span><time datetime="2027-04-17">April 17</time></li>
+      <li><span class="no">4</span><span class="name">Ines Okoro joins</span><time datetime="2027-04-24">April 24</time></li>
+      <li><span class="no">5</span><span class="name">Half a shield</span><time datetime="2027-05-01">May 1</time></li>
+      <li><span class="no">6</span><span class="name">The city above</span><time datetime="2027-05-08">May 8</time></li>
+      <li><span class="no">7</span><span class="name">The old axe</span><time datetime="2027-05-15">May 15</time></li>
+      <li><span class="no">8</span><span class="name">Nobody looks up</span><time datetime="2027-05-22">May 22</time></li>
+      <li><span class="no">9</span><span class="name">Her brother’s lance</span><time datetime="2027-05-29">May 29</time></li>
+      <li><span class="no">10</span><span class="name">The last weapon</span><time datetime="2027-06-05">June 5</time></li>
+      <li><span class="no">11</span><span class="name">The knight comes down</span><time datetime="2027-06-12">June 12</time></li>
+      <li><span class="no">12</span><span class="name">The sword goes back</span><time datetime="2027-06-19">June 19</time></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>Rank F: Echo is an invented series, made as an example for Double Sniff. The pictures were made with AI, then cut into layers and animated in code.</p>
+  <p>Type: <a href="fonts/OFL-shippori-mincho.txt">Shippori Mincho</a> and <a href="fonts/OFL-zen-kaku-gothic-new.txt">Zen Kaku Gothic New</a>, both under the SIL Open Font License.</p>
+</footer>
+<button class="stop" type="button" hidden>Stop</button>
+<script src="page.js"></script>
+</body>
+</html>

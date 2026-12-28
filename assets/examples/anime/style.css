@@ -1,0 +1,105 @@
+/* Rank F: Echo. Night, one cold light. Red belongs to what is broken and to the one who wants it back. */
+@font-face { font-family: "Shippori Mincho"; src: url("fonts/shippori-mincho.woff") format("woff"); font-weight: 800; font-display: swap }
+@font-face { font-family: "Zen Kaku"; src: url("fonts/zen-kaku-gothic-new.woff2") format("woff2"); font-weight: 400; font-display: swap }
+@font-face { font-family: "Zen Kaku"; src: url("fonts/zen-kaku-gothic-new-bold.woff2") format("woff2"); font-weight: 700; font-display: swap }
+:root {
+  --ground: #070c16; --light: #dfeaf0; --muted: #93a9b7; --rule: #1f2f3f; --red: #c4213b; --ring: #fff;
+  --face: "Shippori Mincho", "Hiragino Mincho ProN", Georgia, serif; --text: "Zen Kaku", "Hiragino Sans", "Helvetica Neue", Arial, sans-serif;
+  --h2: clamp(2.25rem, 4.6vw, 4.5rem); --h3: clamp(2rem, 3.6vw, 3.5rem);
+  --edge: clamp(1.25rem, 4.4vw, 5rem); --air: clamp(6rem, 13vw, 13rem);
+  --out: cubic-bezier(.16, 1, .3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+html { background: var(--ground); color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem }
+body { font: 400 1.125rem/1.65 var(--text); color: var(--light); overflow-x: clip; -webkit-font-smoothing: antialiased }
+h1, h2, h3 { font-family: var(--face); font-weight: 800; line-height: 1.08; letter-spacing: -.01em; text-wrap: balance }
+h2 { font-size: var(--h2) } h3 { font-size: var(--h3) }
+p { text-wrap: pretty } img { display: block; max-width: 100%; height: auto } a { color: inherit; text-underline-offset: .22em }
+button { font: inherit; color: inherit }
+::selection { background: var(--light); color: var(--ground) }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.skip { position: absolute; z-index: 30; left: 1rem; top: -6rem; padding: .8rem 1.1rem; background: var(--light); color: var(--ground) } .skip:focus { top: 1rem }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .4rem 1.75rem; border: 0; background: var(--light); color: var(--ground); font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background-color .2s }
+.button:hover { background: #fff } .button.red { background: var(--red); color: #fff } .button.red:hover { background: #d62c47 }
+.stop { position: fixed; z-index: 25; right: var(--edge); bottom: 1.5rem; min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid var(--muted); background: rgb(7 12 22 / .8); cursor: pointer }
+
+/* header */
+.top { position: fixed; z-index: 20; inset: 0 0 auto; height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-inline: var(--edge); font-size: .9375rem }
+.top::before { content: ""; position: absolute; inset: 0; bottom: -2.5rem; z-index: -1; pointer-events: none; background: linear-gradient(rgb(7 12 22 / .98) 45%, rgb(7 12 22 / .75) 65%, transparent) }
+.top a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none } .top a:hover { text-decoration: underline }
+.top nav { display: flex; gap: clamp(1rem, 2.6vw, 2.5rem) } .top .logo { font: 800 1.0625rem var(--face); white-space: nowrap }
+
+/* the film: without script every shot simply follows the one before */
+.shot { position: relative; min-height: max(100svh, 30rem); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end }
+.shot > img, .frame, .frame img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover }
+.subs { position: relative; z-index: 2; padding: 6rem var(--edge) max(2.25rem, 6svh); text-align: center; background: linear-gradient(transparent, rgb(7 12 22 / .8) 70%) }
+.subs p { max-width: 32em; margin-inline: auto; font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 700; line-height: 1.4; text-wrap: balance }
+.subs.still { display: flex; flex-direction: column; align-items: center; gap: 1.25rem }
+.js .subs.still { min-height: 19rem; justify-content: flex-end }
+
+.film { position: relative } .film-on { height: calc(var(--length) * 100svh) }
+.film-on .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--ground) }
+.film-on .shot { position: absolute; inset: 0; min-height: 0; visibility: hidden } .film-on .shot.on { visibility: visible }
+.film-on .shot > img, .film-on .frame { inset: 0 auto auto 0; will-change: transform; transform-origin: 0 0 }
+.film-on .subs:not(.still) { display: grid } .film-on .subs:not(.still) p { grid-area: 1 / 1; align-self: end; width: 100%; opacity: 0; transition: opacity .35s } .film-on .subs p.now { opacity: 1 }
+.film-on .still { opacity: 0; transition: opacity .35s } .film-on .still.now { opacity: 1 }
+.mark { position: absolute; left: 0; width: 1px; height: 1px }
+
+/* title */
+.art, .art img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 22% }
+.art .back { transform: translate3d(calc(var(--mx, 0) * -7px), calc(var(--my, 0) * -4px), 0) scale(calc(1.03 + var(--in, 0) * .07)); transform-origin: 50% 20% }
+.art .front { transform: translate3d(calc(var(--mx, 0) * 12px), calc(var(--my, 0) * 4px), 0) scale(calc(1.03 + var(--in, 0) * .3)); transform-origin: 41% 96% }
+.mist { position: absolute; left: 0; width: 200%; background: url("img/mist.webp") 0 0 / 50% 100% repeat-x; animation: drift 80s linear infinite }
+.mist.far { top: 34%; height: 62% } .mist.near { bottom: -12%; height: 44%; animation-duration: 46s; animation-direction: reverse; opacity: .8 }
+@keyframes drift { to { transform: translate3d(-50%, 0, 0) } }
+.eyes { animation: wake .9s .9s linear both } .ember { animation: glow 1.1s .45s ease-out both }
+@keyframes glow { from { opacity: 0 } } @keyframes wake { 0% { opacity: 0 } 14% { opacity: .75 } 34% { opacity: .2 } 60%, 100% { opacity: 1 } }
+.art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 52%, rgb(7 12 22 / .5) 78%), linear-gradient(transparent 70%, rgb(7 12 22 / .75)) }
+.title-text { position: relative; z-index: 2; align-self: flex-end; width: 45%; padding: 0 var(--edge) max(1.5rem, 5svh) 0; opacity: calc(1 - var(--in, 0) * 2.4) }
+.rank { display: block; font-size: clamp(1.5rem, 2.9vw, 3.25rem); line-height: 1 }
+.echo { position: relative; display: block; width: max-content; margin-left: -.05em; font-size: min(17.5vw, 38svh); line-height: .98; letter-spacing: -.035em; color: transparent }
+.echo::before, .echo::after { content: attr(data-text); content: attr(data-text) / ""; position: absolute; inset: 0 -.1em; padding-inline: .1em; color: var(--light) }
+.echo::before { clip-path: polygon(0 0, 100% 0, 100% 40%, 0 66%) }
+.echo::after { clip-path: polygon(0 66%, 100% 40%, 100% 100%, 0 100%); transform: translate(.045em, .035em); animation: slip .7s 1.05s var(--out) backwards }
+@keyframes slip { from { transform: none } }
+.line { margin-top: 1rem; max-width: 24em; font-size: clamp(1.125rem, 1.55vw, 1.5rem); line-height: 1.45 }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.5rem } .note { margin-top: 1rem; font-size: .875rem; color: var(--muted) }
+
+/* the strike */
+.js .after, .slash { opacity: 0 } html:not(.js) .before { display: none }
+.struck .before { opacity: 0 } .struck .slash { animation: cut .62s linear both } .struck .after { opacity: 1; animation: flash .5s .24s var(--out) both }
+@keyframes cut { 0% { opacity: 1; clip-path: inset(0 100% 0 0) } 38% { clip-path: inset(0 0 0 0) } 60% { opacity: 1; clip-path: inset(0 0 0 0) } 100% { opacity: 0; clip-path: inset(0 0 0 0) } }
+@keyframes flash { from { opacity: 0; transform: scale(1.05) } }
+
+/* characters */
+.cast { padding: var(--air) var(--edge) 0; max-width: 100rem; margin-inline: auto } .cast h2 { max-width: 13em }
+.person { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; margin-top: clamp(4rem, 7vw, 7rem) }
+.person img { grid-area: 1 / 1 / 2 / 8; width: 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 14% 82%, transparent), linear-gradient(transparent, #000 10% 84%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 14% 82%, transparent), linear-gradient(transparent, #000 10% 84%, transparent); mask-composite: intersect }
+.person > div { grid-area: 1 / 8 / 2 / 13; position: relative } .role { margin: .5rem 0 1.25rem; color: var(--muted) } .person p:last-child { max-width: 26em; font-size: 1.25rem } .owner p:last-child { margin-inline: auto }
+.flip img { grid-area: 1 / 6 / 2 / 13 } .flip > div { grid-area: 1 / 1 / 2 / 6 }
+.owner { margin-top: 0 } .owner img { grid-area: 1 / 3 / 2 / 11; -webkit-mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent), linear-gradient(transparent, #000 10% 66%, transparent 84%); mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent), linear-gradient(transparent, #000 10% 66%, transparent 84%); -webkit-mask-composite: source-in; mask-composite: intersect } .owner > div { grid-area: 1 / 1 / 2 / 13; align-self: end; justify-self: center; text-align: center; padding: 0 1rem } .owner h3 { font-size: clamp(2.75rem, 7vw, 7rem) }
+
+/* episodes */
+.episodes { display: grid; grid-template-columns: 5fr 7fr; gap: 3rem clamp(2rem, 6vw, 7rem); padding: var(--air) var(--edge); max-width: 100rem; margin-inline: auto }
+.intro p { max-width: 22em; margin-top: 1.25rem; font-size: 1.25rem } .intro #next { margin-top: .25rem; color: var(--muted) }
+ol { list-style: none; padding: 0 } li { display: grid; grid-template-columns: 2.5rem 1fr auto; align-items: baseline; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid var(--rule) } li:first-child { padding-top: .4rem }
+.no, li time { color: var(--muted); font-variant-numeric: tabular-nums } .name { font: 800 clamp(1.25rem, 1.8vw, 1.625rem)/1.25 var(--face) }
+footer { padding: 2.5rem var(--edge) 3.5rem; max-width: 100rem; margin-inline: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 4rem; font-size: .9375rem; color: var(--muted) }
+
+@media (max-aspect-ratio: 4/5) {
+  .title { justify-content: flex-end } .art { bottom: 15svh; height: auto } .art img { object-position: 50% 0 }
+  .art::after { background: linear-gradient(transparent 58%, rgb(7 12 22 / .85) 84%, var(--ground)) }
+  .film-on .frame { -webkit-mask: linear-gradient(transparent, #000 16% 80%, transparent); mask: linear-gradient(transparent, #000 16% 80%, transparent) }
+  .title-text { width: 100%; padding-inline: var(--edge) } .echo { font-size: min(32vw, 20svh) } .rank { font-size: clamp(1.25rem, 5.6vw, 2.5rem) } .line { margin-top: .5rem } .act { margin-top: 1rem }
+}
+@media (max-width: 760px) {
+  body { font-size: 1.0625rem } .top .logo { font-size: 1rem }
+  .person, .flip, .owner { display: block } .person > div { margin-top: -3.5rem } .person p:last-child { font-size: 1.125rem } .person img { width: calc(100% + 2 * var(--edge)); max-width: none; margin-inline: calc(var(--edge) * -1) }
+  .owner > div { margin-top: -5rem } .episodes, footer { grid-template-columns: 1fr } li { grid-template-columns: 1.75rem 1fr auto; gap: .5rem }
+}
+@media (max-width: 360px) { .top { gap: .5rem; font-size: .8125rem } .top nav { gap: .625rem } .top .logo { font-size: .875rem } }
+@media (max-height: 560px) and (min-aspect-ratio: 4/5) { .top::before { bottom: 1.25rem } .echo { font-size: min(14vw, 30svh) } .line { margin-top: .35rem; font-size: 1rem } .act { margin-top: .6rem } .title-text { padding-bottom: .75rem } .note { margin-top: .4rem; font-size: .8125rem } .button { min-height: 2.75rem } .rank { font-size: 1.25rem } .subs { padding-bottom: 1.25rem } .film-on .shot.title { justify-content: flex-end } }
+@media (scripting: none) { .top { position: absolute } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }

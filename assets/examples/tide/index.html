@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewright, a puzzle game about redirecting tides</title>
+<meta name="description" content="Place sluices and seawalls on hand-made island maps, then let the tide run. 60 levels, out March 2027 on Steam for PC and Steam Deck.">
+<meta property="og:title" content="Tidewright, a puzzle game about redirecting tides">
+<meta property="og:description" content="Place sluices and seawalls on hand-made island maps, then let the tide run. March 2027 on Steam.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E7BDB3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23E7BDB3'/%3E%3Cpath d='M12 24V13l4-8 4 8v11z' fill='%231B2747'/%3E%3Cpath d='M6 25h20' stroke='%233A8C98' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>if (window.WebGL2RenderingContext && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("live");</script>
+<script type="importmap">
+{
+  "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js" },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js": "sha384-kpr3QEh3zBB1JNRR3Gw6ivsRaHFnU6x5SBj7N0Pu3WQQp2BBy+C6pUvpRFEmHj41",
+    "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.core.js": "sha384-VLRUfTdVxHZhG/FAIK9aHlL1CRYMWaGD5M8ifi/oH8xU4OLsSkV+BmRK97htvynD"
+  }
+}
+</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js" integrity="sha384-kpr3QEh3zBB1JNRR3Gw6ivsRaHFnU6x5SBj7N0Pu3WQQp2BBy+C6pUvpRFEmHj41" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.core.js" integrity="sha384-VLRUfTdVxHZhG/FAIK9aHlL1CRYMWaGD5M8ifi/oH8xU4OLsSkV+BmRK97htvynD" crossorigin>
+<script defer src="tide.js"></script>
+<script defer src="kit.js"></script>
+<script defer src="island.js"></script>
+<script defer src="world.js"></script>
+<script defer src="poses.js"></script>
+<script defer src="sound.js"></script>
+<script defer src="page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<canvas class="world" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#start">Tidewright</a>
+  <nav aria-label="Main">
+    <a href="#tide">The tide</a>
+    <a href="#play">Play a level</a>
+    <a href="#game">The game</a>
+  </nav>
+  <a class="button button--small" href="https://store.steampowered.com/search/?term=Tidewright">Wishlist</a>
+</header>
+
+<main id="main">
+<section class="start" id="start" aria-labelledby="title">
+  <picture class="still"><source media="(max-aspect-ratio: 9/10)" srcset="img/hero-tall.webp" width="900" height="1600"><img src="img/hero.webp" width="1920" height="1200" fetchpriority="high" alt="A town of slender pale towers, arches and bridges standing in a calm teal sea at dawn."></picture>
+  <div class="words">
+    <h1 id="title">Tidewright</h1>
+    <p class="lead">A puzzle game about redirecting tides through an archipelago of tiny islands.</p>
+    <p class="actions"><a class="button" href="https://store.steampowered.com/search/?term=Tidewright">Wishlist on Steam</a> <a class="button button--quiet" href="#play">Play a level</a></p>
+    <p class="fine">March 2027, for PC and Steam Deck. An invented game.</p>
+  </div>
+</section>
+
+<section class="tide" id="tide" aria-labelledby="tide-title">
+  <picture class="still"><source media="(max-aspect-ratio: 9/10)" srcset="img/low-tall.webp" width="900" height="1600"><img src="img/low.webp" width="1920" height="1200" loading="lazy" alt="The same islands at low tide. Walls, paved causeways and the seabed between them lie dry, and two boats rest on the sand."></picture>
+  <div class="words">
+    <h2 id="tide-title">The tide goes out</h2>
+    <p>It leaves walls, causeways and two boats that expected more water.</p>
+  </div>
+  <div class="words words--later">
+    <p>Now you can see every way the sea will take when it returns.</p>
+  </div>
+</section>
+
+<section class="play" id="play" aria-labelledby="play-title">
+  <div class="hold">
+    <picture class="still"><source media="(max-aspect-ratio: 9/10)" srcset="img/play-tall.webp" width="900" height="1600"><img src="img/play.webp" width="1920" height="1200" loading="lazy" alt="The level from above: four channels around a walled pond, a garden near the lower edge, and a boat on the sand in the bay and in the pond."></picture>
+    <div class="spots" role="group" aria-label="Places to build" hidden></div>
+    <div class="words panel">
+      <h2 id="play-title">Play a level</h2>
+      <p class="brief">Tap a mark to build. Two seawalls can shut channels, one sluice can open a dike.</p>
+      <ul class="goals">
+        <li data-goal="bay"><span>Float the boat in the bay</span> <b></b></li>
+        <li data-goal="pond"><span>Float the boat in the pond</span> <b></b></li>
+        <li data-goal="garden"><span>Keep the garden dry</span> <b></b></li>
+      </ul>
+      <div class="controls" hidden>
+        <p class="stock" id="stock"></p>
+        <p class="actions"><button class="button" id="run" type="button">Let the tide run</button> <button class="button button--quiet" id="clear" type="button">Clear the map</button></p>
+        <p class="status" role="status"></p>
+      </div>
+      <p class="needs">The playable level needs JavaScript and WebGL. The picture shows it at low tide.</p>
+    </div>
+  </div>
+</section>
+
+<section class="game" id="game" aria-labelledby="game-title">
+  <picture class="still"><source media="(max-aspect-ratio: 9/10)" srcset="img/game-tall.webp" width="900" height="1600"><img src="img/game.webp" width="1920" height="1200" loading="lazy" alt="The lighthouse and the long aqueduct at high tide, with a white sail in the bay."></picture>
+  <div class="words">
+    <h2 id="game-title">The game</h2>
+    <dl>
+      <div><dt>60 levels</dt><dd>Each one a hand-made island map.</dd></div>
+      <div><dt>About 8 hours</dt><dd>Then a new tide to solve every day.</dd></div>
+      <div><dt>March 2027</dt><dd>On Steam. No microtransactions.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="makers" id="makers" aria-labelledby="makers-title">
+  <picture class="still"><source media="(max-aspect-ratio: 9/10)" srcset="img/night-tall.webp" width="900" height="1600"><img src="img/night.webp" width="1920" height="1200" loading="lazy" alt="The islands at night. Windows are lit, and the lighthouse sends its beam over the water."></picture>
+  <div class="words">
+    <h2 id="makers-title">Made by two people</h2>
+    <p>Mira Okafor writes the code, Jules Brandt makes the art. They live in Rotterdam, where keeping the sea out is a day job.</p>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <div class="words">
+    <h2>High tide in March 2027</h2>
+    <p class="actions"><a class="button" href="https://store.steampowered.com/search/?term=Tidewright">Wishlist on Steam</a></p>
+    <p class="fine">Example page. The game and its makers are invented, so the Steam link only opens a search.</p>
+  </div>
+</footer>
+<div class="switches"><button class="hush" id="sound" type="button" aria-pressed="false" hidden>Sound</button> <button class="hush" id="hush" type="button" aria-pressed="false" hidden>Hold the water still</button></div>
+</body>
+</html>

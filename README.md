@@ -8,29 +8,34 @@ Double Sniff is a free set of 34 skills for Claude Code: for code, teamwork, web
 make Claude look first, do the work, check the result, and tell you what it could not check.
 
 <p align="center">
-  <img src="assets/examples/four-pages.webp" alt="Four real pages, built by Claude. Large: a honey shop, where a bee on a marigold sits in front of the giant word honey. Small: a dance studio whose dancer jumps through the orange word Offbeat; a bakery whose name and pretzel are laid in pebble mosaic; and the puzzle game Tidewright, a 3D map of small islands in a green sea." width="100%">
+  <img src="assets/examples/eight-pages.webp" alt="Eight real pages, built by Claude, one for each kind of page: a table lamp, a honey shop, a bakery, a barbell gym, an energy dashboard, a puzzle game, an anime and a magazine article." width="100%">
 </p>
 
-Every page began with a small file of facts. Claude chose the look, built the page, looked at screenshots from top to
-bottom and fixed what looked wrong. They move, too:
+Eight kinds of pages, and none looks like the next. Before Claude draws anything, it asks what kind of page this is:
+a game may be 3D, a shop needs photographs, an anime is drawn, a tool stays calm.
 
-- **[Honey](assets/examples/honey):** a bee flies through April, May, June and August as you scroll.
-- **[Dance studio](assets/examples/dance-studio):** powder flies off the dancer as you scroll, and you can listen to how
-  each class counts.
-- **[Bakery](assets/examples/bakery):** the stones of one bread come loose and form the next one.
-- **[Puzzle](assets/examples/puzzle-game):** build walls and a sluice, then let the tide run in. Claude played all 48 ways
-  to build: exactly one solves it.
+| Page | Kind | Try this |
+|---|---|---|
+| [Dusk](assets/examples/lamp) | A product, a table lamp | Turn the ring: the lamp dims from 400 lumens to 2. |
+| [Four Fields](assets/examples/honey) | An online shop | Add a few jars, and watch the total. |
+| [Krume](assets/examples/bakery) | A local business | It knows whether it is open, and which day you can pick up. |
+| [Twenty Kilo](assets/examples/gym) | A gym with a timetable | Set a weight, and the right plates slide on the bar. |
+| [Wattle](assets/examples/app) | Software and its [dashboard](assets/examples/app/dashboard.html) | Mark an alert as solved, and the counts follow. |
+| [Tidewright](assets/examples/tide) | A game, in 3D | Scroll down to the seabed, then play the level. Of 48 ways to build, one is right. |
+| [Rank F: Echo](assets/examples/anime) | An anime, drawn in 2D | Play the opening, then swing the broken sword. It works once. |
+| [Interval](assets/examples/magazine) | A magazine article | Scroll, and the tide comes in through the channels. |
 
-To see them move, [download this repository](https://github.com/Robertwlt03/double-sniff-claude-skills/archive/refs/heads/main.zip),
-unpack it and open the `index.html` of a page.
+To open them, [download this repository](https://github.com/Robertwlt03/double-sniff-claude-skills/archive/refs/heads/main.zip),
+unpack it and open the `index.html` of a page. The game loads its 3D library from the web; offline it shows still
+pictures instead.
 
-<sub>None of them is a first try. The honey page got a longer brief and photographs chosen for it, the bakery was rebuilt from
-a list of its faults, and the dance studio and the puzzle were rebuilt after a person found their first versions too flat.
-The businesses are made up, and the people and places in the photographs are stand-ins. Photographs: Wikimedia Commons,
-credited at the end of each page. The bee on the marigold is by
-[Ivan Radic](https://commons.wikimedia.org/wiki/File:Macro_shot_of_a_honey_bee_on_a_flower_(32068102187).jpg),
-[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), adapted: cropped, with type set behind the bee. The dancer is by
-Miguel Salgado, CC0, cut out and toned.</sub>
+<sub>None of them is a first try. A person looked at earlier versions, called them playful and choppy, and asked for calm,
+real pictures and smooth motion. What those rounds taught is now part of the `design` skills. The businesses are made up;
+the Wadden Sea in the magazine is real, and its sources are listed there. The lamp is rendered in Blender and the game is
+drawn live, both by code Claude wrote. Some pictures were made with AI, which each page says. Photographs: Wikimedia
+Commons, credited on each page; the island in the pictures above is Neuwerk by
+[Ralf Roletschek](https://commons.wikimedia.org/wiki/File:13-09-29-nordfriesisches-wattenmeer-RalfR-15.jpg),
+[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0), cropped.</sub>
 
 **New here?** A *skill* is a set of instructions Claude follows for one kind of job. A *plugin* is a pack of skills you
 install with one line. You need [Claude Code](https://code.claude.com/docs), nothing else to start.
