@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="assets/sketches/head-rules.svg" alt="Double Sniff house rules: what every skill here keeps to." width="100%">
-</p>
+# House rules of Double Sniff
 
 ## Toolchain
 
@@ -36,11 +34,22 @@
 - Marketplace: `.claude-plugin/marketplace.json`; plugin manifests: `plugins/<plugin>/.claude-plugin/`
 - Skills: `plugins/<plugin>/skills/<skill>/SKILL.md`, longer material in its `references/`, its
   sources in `SOURCES.md` (for people; Claude never loads it)
-- Graphics: the logo and header in `assets/`, the pen drawings on paper in `assets/sketches/`; never
-  replace them with generated banners
-- A new drawing keeps the style: dotted paper `#FFFDF4`, ink `#16130F`, lime `#D8F24A` for the main
-  point, coral `#FF6B57` for one accent, lettering in Patrick Hand (SIL OFL) as outlines, one claim
-  per picture, and everything it says in the `alt` text too
+- Graphics: the logo and the banner in `assets/`, all other drawings in `assets/sketches/`; never
+  replace them with generated pictures
+- A new drawing keeps the banner's style: flat shapes, even ink lines without wobble (`#16130F`),
+  white, lime `#D8F24A` for the main point, coral `#FF6B57` for one accent, lettering in JetBrains
+  Mono (SIL OFL) as outlines, one claim per picture, not too symmetrical, and everything it says in
+  the `alt` text too
+- Pages for people open with their picture from `assets/sketches/head-*.svg` and a real `#` title,
+  say the most important thing first, and end with the footer. This file has no pictures, because
+  Claude loads it in every session
+- The README shows checked code first and design later. At most two memes, drawn here, never
+  someone else's picture. What is long belongs in `docs/`: `scope.md`, `results.md`,
+  `example-review.md`
+- Every number in the README has its row in `docs/results.md`, with model and number of runs, and
+  bad results stay in. A job a new skill covers changes its row in `docs/scope.md`
+- What a script or a skill can do to someone's machine stands in `SECURITY.md`; a new script or a
+  new outside tool gets its row there
 - Real results of a skill, never mocked up, in `assets/examples/`; the caption says how they came about
 - The picture people see when they share the link: `assets/social-preview.png`, uploaded by hand under
   Settings, Social preview
@@ -57,17 +66,5 @@ user notices, and raise the plugin's `version` in its `plugin.json` with it.
 ## Git
 
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:` …).
-- A release is a tag `vX.Y.Z` that matches `CHANGELOG.md` and the plugin versions.
-
-<p align="center">
-  <img src="assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">
-</p>
-
-<p align="center"><sub>
-  <a href="README.md">Overview</a> ·
-  <a href="CONTRIBUTING.md">Contributing</a> ·
-  <a href="SECURITY.md">Security</a> ·
-  <a href="CODE_OF_CONDUCT.md">Code of conduct</a> ·
-  <a href="CHANGELOG.md">Changelog</a> ·
-  <a href="LICENSE">License</a>
-</sub></p>
+- A release is a tag `vX.Y.Z` that matches `CHANGELOG.md`. Each plugin counts its own version.
+- A release whose users have to do something opens with "Before you update".

@@ -1,16 +1,18 @@
 <p align="center">
-  <img src="assets/sketches/head-conduct.svg" alt="Double Sniff code of conduct: how we treat each other." width="100%">
+  <img src="assets/sketches/head-conduct.svg" alt="Double Sniff code of conduct: how to treat each other." width="100%">
 </p>
+
+# Code of conduct
 
 Everyone should enjoy taking part here, no matter how much experience they have, where they come from or which
 language they speak.
 
-## What we expect
+## What to expect here
 
-- **Kind**: we treat each other kindly and patiently, even when we disagree.
-- **About the work**: we criticize ideas and code, never people.
-- **Welcoming**: we help newcomers find their way.
-- **Private**: we respect other people's privacy. Please never publish a screenshot or a log that shows someone's
+- **Kind**: treat each other kindly and patiently, even when you disagree.
+- **About the work**: criticize ideas and code, never people.
+- **Welcoming**: help newcomers find their way.
+- **Private**: respect other people's privacy. Please never publish a screenshot or a log that shows someone's
   private names, paths or data.
 
 ## What is not okay
