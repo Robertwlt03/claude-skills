@@ -63,7 +63,10 @@ A short review is one round, done by you without a subagent:
 2. Read the diff once against the task: every item done, wrong results and crashes on empty and
    edge input, callers, the same mistake elsewhere, code that can go, names, outdated idioms.
    Look up only an API you are not sure of; the rule about docs above is for the full review.
-3. Break the riskiest new line once. When no test notices, add the test.
+3. Test the tests. Copy the file you will break to a folder outside the project and name the copy
+   in the chat, so the user can restore it if the review stops halfway. Break the riskiest new
+   line once, run the tests, put the line back at once, and compare the file with the copy: they
+   must be equal. When no test noticed, add the test. Break further lines only in the same way.
 4. After a fix, run the checks again and read the fix. Turn to the full review when you find
    one of the risks above, or a second real bug.
 
@@ -81,7 +84,7 @@ A full review follows `references/full-review.md` from start to end. Read it onl
 | ⚠️ | `file:line` | <what goes wrong> | <your recommendation as a yes-or-no question> |
 | ➖ | `file:line` | <the point> | <why it is left> |
 
-<Short review>: <checks and results, language version> · <breaks on purpose: caught n of m> · <not checked: IDE inspection, linter, docs, git, whatever was missing>
+<Short review>: <checks and results, language version> · <breaks on purpose: caught n of m, all put back> · <not checked: IDE inspection, linter, docs, git, whatever was missing>
 ```
 
 Every finding is one row, tidied names and minor points too, with about ten words per cell. Nothing

@@ -2,23 +2,40 @@
   <img src="assets/sketches/head-contributing.svg" alt="Double Sniff contributing guide: how a change gets in." width="100%">
 </p>
 
-Thank you for helping. A typo, a better example or a whole new skill: every size of change is welcome.
+# Contributing
 
-## From idea to merge
+Thank you for helping. What I ask for depends on how big your change is.
 
-<p align="center">
-  <img src="assets/sketches/contribute.svg" alt="The way of a change: 1, issue, agree on the idea first. 2, branch from main. 3, commits in small steps. 4, pull request, merged once the checks are green." width="100%">
-</p>
+## How big is your change?
 
-1. **Issue first** for anything bigger than a small fix, so nobody builds something that is not wanted.
-2. **A branch from `main`**, named after the kind of change: `feat/short-topic`, `fix/short-topic`, `docs/short-topic`.
-3. **Commits** in [Conventional Commits](https://www.conventionalcommits.org): a kind, maybe a part in brackets,
-   then what changed, such as `fix(lean-code): keep the check for empty input`.
-4. **A pull request** that fills in the template. It is merged as one squashed commit once the checks are green.
+| Change | What I ask for |
+|---|---|
+| A typo or a clearer example | A pull request. No issue, no test run |
+| A fix to a skill | A pull request with one test case that shows the problem |
+| A new skill | An issue first. New skills are built and tried together with the maintainer, one at a time |
+
+A test run costs money, because it uses Claude. You do not have to pay for it: write "please run the tests" in the pull
+request, and the maintainer runs them.
+
+## Prove a skill wrong
+
+The most useful thing you can send is a task where plain Claude does better than one of my skills. Open an issue with the
+request you typed, the skill, the model and both answers. Leave out private data. If it holds up, it goes into the
+[results](docs/results.md).
+
+These skills have no stored test result yet, so a first report counts the most: `code-cleanup`, `ui-polish`, `brand-kit`,
+`image-prompts`, `explainer-video`, `social-carousel`, `link-digest`, `game-feel` and `roblox-starter`.
+
+## Send a pull request
+
+1. Branch from `main`, named after the kind of change: `feat/short-topic`, `fix/short-topic`, `docs/short-topic`.
+2. Write commits as [Conventional Commits](https://www.conventionalcommits.org), such as
+   `fix(lean-code): keep the check for empty input`.
+3. Run the checks below and fill in the template.
 
 ## Run the checks
 
-The pull request runs the same ones:
+You need Python 3.13 or newer. The pull request runs the first check again.
 
 ```bash
 pip install git+https://github.com/Robertwlt03/check-pipeline@v0.1.0
@@ -28,26 +45,37 @@ pip install git+https://github.com/Robertwlt03/check-pipeline@v0.1.0
 check-pipeline
 ```
 
-## A new or changed skill
+```bash
+claude plugin validate .
+```
 
-- It ends by checking its own result and says what it could not check. That is the second sniff.
+## Test a skill
+
+A test case is a folder in the skill's `evals/`: a request, the files it needs, and what must be true at the end. This runs
+one case with and without the skill, once each:
+
+```bash
+claude plugin eval plugins/workflow --case finished-feature-before-commit --runs 1 \
+  --no-publish --max-cost-usd 5 --scaffold --allow-tools Bash Write Edit
+```
+
+`--scaffold` runs the case's own setup script on your computer, so use it only for cases you have read. My short reviews
+cost about $0.50 a run, full ones up to $2.40.
+
+## What every skill keeps to
+
+- It ends by checking its own result and says what it could not check. That is the second look.
 - Its description says when to use it, what it does and what it is not for.
 - It never commits, pushes, sends or publishes anything unless its user asks.
 - It works on its own, without another skill, and names its sources in `SOURCES.md`.
-- It comes with test cases, tried with and without the skill. The pull request says how that went.
 
-[CLAUDE.md](CLAUDE.md) has all the rules, for people and for Claude.
-
-## What every change keeps
-
-- American English in texts, code and commits.
-- A line in [CHANGELOG.md](CHANGELOG.md) for anything a user notices.
-- No passwords, tokens or private data, not even in a test.
+And every change: American English, a line in [CHANGELOG.md](CHANGELOG.md) for anything a user notices, and no passwords,
+tokens or private data, not even in a test. [CLAUDE.md](CLAUDE.md) has all the rules, for people and for Claude.
 
 ## Bugs, ideas and trouble
 
 Open an issue for a bug or an idea. A security problem never goes into an issue; see [SECURITY.md](SECURITY.md).
-We treat each other as the [code of conduct](CODE_OF_CONDUCT.md) describes.
+Please treat each other as the [code of conduct](CODE_OF_CONDUCT.md) describes.
 
 <p align="center">
   <img src="assets/sketches/footer.svg" alt="Double Sniff. Copyright 2026 Robert Walter. Free and open source, AGPL-3.0-or-later. Not affiliated with Anthropic." width="100%">

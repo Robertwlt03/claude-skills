@@ -2,6 +2,8 @@
   <img src="assets/sketches/head-changelog.svg" alt="Double Sniff changelog: every release, newest first." width="100%">
 </p>
 
+# Changelog
+
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
@@ -13,7 +15,14 @@ All notable changes to this project are listed here. The format follows
 - Eight pages built with the `design` skills in `assets/examples/`, one for each kind of page, with
   the facts each one started from: a product, a shop, a bakery, a gym, software with its dashboard,
   a game, an anime and a magazine article.
-- A contributing guide, a security policy and a code of conduct of its own.
+- The README opens with the same review with and without the skill, says who needs which pack, and says when
+  plain Claude is enough and what I do not know.
+- Three pages behind it: what the skills can and cannot do (`docs/scope.md`), every measurement,
+  bad ones included (`docs/results.md`), and the full answer behind the example
+  (`docs/example-review.md`).
+- The security policy says what runs on your machine, what the skills do to your files and how to
+  get back. The contributing guide asks for less when the change is small, and invites you to prove
+  a skill wrong. A code of conduct.
 - New plugin `teamwork` (0.1.0) with ten skills for working with others: `split-changes`,
   `ticket-batch`, `ship-pr`, `review-pr`, `answer-review`, `test-page`, `doc-screenshots`,
   `persona-jury`, `chat-housekeeping` and `learn-from-chat`. Each takes a team's own formats,
@@ -57,9 +66,7 @@ All notable changes to this project are listed here. The format follows
 
 ### Changed
 
-- The collection is called Double Sniff, with its own logo, a shorter README and pen drawings on
-  paper that explain how to start, how the skills work and which plugin to pick. The marketplace is
-  now `double-sniff`: remove the old one with `/plugin marketplace remove robertwlt03`, add
+- The collection is called Double Sniff, with its own logo and drawings. The marketplace is now `double-sniff`: remove the old one with `/plugin marketplace remove robertwlt03`, add
   `Robertwlt03/double-sniff-claude-skills`, and install your plugins again.
 - Every skill in `workflow`, `writing` and `design` has a description less than half as long that
   opens with when to use it. Claude Code shortens the list of skills when it gets too long, the
@@ -86,8 +93,16 @@ All notable changes to this project are listed here. The format follows
 - The README's table says in one sentence what each skill does. It also names the two lines for a
   `CLAUDE.md` that make Claude load `lean-code` and `review-until-clean` on every code task.
 
+### Removed
+
+- The chart "8 of 16 without the skill, 10 of 16 with it". `lean-code` had been changed after I saw
+  one of those four tasks; its first version solved 6 of 16. All numbers are in `docs/results.md`.
+
 ### Fixed
 
+- `review-until-clean`: the short review keeps a copy outside the project before it breaks a line on
+  purpose, names the copy in the chat, and checks that everything is back. Before, a review that
+  stopped halfway could leave the broken line behind. `workflow` is 0.8.1.
 - `local-business-site`: the check no longer fails when address and phone are both still open.
 
 ## [1.0.0] - 2026-12-04
