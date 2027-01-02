@@ -10,6 +10,19 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+## [2.0.0] - 2027-01-02
+
+### Before you update
+
+The collection has a new name. If you installed version 1, take it out and install the packs again.
+
+- Remove the old marketplace, which also removes its plugins: `/plugin marketplace remove robertwlt03`
+- Add the new one: `/plugin marketplace add Robertwlt03/double-sniff-claude-skills`
+- Install the packs you want again, such as `/plugin install workflow@double-sniff`. The packs are `workflow`, `teamwork`,
+  `writing`, `design` and `games`.
+- If your Roblox game uses the player data module of `roblox-starter`, replace it with the new one and shut down all old
+  servers. Saved data stays readable.
+
 ### Added
 
 - Eight pages built with the `design` skills in `assets/examples/`, one for each kind of page, with
@@ -64,10 +77,108 @@ All notable changes to this project are listed here. The format follows
 - `image-prompts` makes the picture too when you ask for it: it says what it costs first, never
   asks for a key in the chat, and uploads nothing without a yes. `design` is 0.11.0.
 
+- Five more skills in `games`, written for a whole game's life. `games` is 0.4.0. Nothing in them has run in
+  Godot, Unity, Unreal or on Windows yet, and they say so where it matters.
+  - `game-project` takes a prototype to a finished game in the browser, Godot, Unity, Unreal or Roblox, with
+    notes for smaller engines and 32 genres. One agent builds, a second one plays without seeing the code.
+    Starter games for the browser, Godot, Unity and Unreal come with it.
+  - `game-setup` checks what a PC is enough for, installs in stages with a yes for each program, and creates a
+    game folder with tested Git rules.
+  - `game-assets` keeps pictures, sounds and music in one style, measures every file, and blocks a release while
+    a file has no approved license.
+  - `game-playtest` prepares tests with real people and traces every cause back to a line in the notes.
+  - `game-launch` counts back from the release date, checks store pages, and leaves price, contracts and
+    publishing to you.
+- The skills in `games` now do more of the work and check more of it.
+  - `game-feel` finds moments without feedback, judges a recording of the running game, and brings tested code for
+    hit stop, shake, a flash limit and jump help. New: a guide to movement and camera, and code for Godot and Unity.
+    The Roblox switches are now `Feel.Settings.shake`, `flashes`, `hitStop` and `reducedMotion`.
+  - `level-design` finds places players should not reach, counts a jump measured in play, checks the camera in
+    doors, warns about pacing, draws the plan and writes a starter level. Level files with doors or low ceilings
+    now need `camera`.
+  - `game-ui` measures a browser game at every screen size with one command, finds dead labels and windows, tries
+    longer texts, warns about a crowded HUD and uneven order, and brings a settings module.
+  - `game-slice` opens the game in your Chrome, presses its real keys, tries touch at phone size and keeps a
+    picture of each phase. It offers three pitches for a vague wish and protects what you liked when you ask for
+    a change. Its sample has sliders for tuning.
+  - `game-project` calls something proven only with a fresh proof, can undo a worse change, and makes a moved
+    browser prototype play the same run again. One page per engine shows how to prove the check on a new computer.
+  - `game-playtest` counts form answers without showing names, compares what testers say with what they did,
+    checks sorted comments, repairs leading questions and says where to find testers.
+  - `game-launch` checks a Steam build before the upload, blocks discounts Steam does not allow, checks clips, tags
+    and events, and helps to find a price range. Steam listings now need `tags`, and `aboutMedia` if the text
+    shows pictures.
+  - `game-setup` helps to choose an engine, proves Godot with a first project, compares
+    the project's engine version with the installed one, and has one command that tests all
+    game skills on Windows. Its disk check names the drive it judged.
+    A Unity or Unreal log counts only with a file from the same run or a line the game prints itself.
+  - `game-assets` makes a first set of pictures and sounds, repairs generated sprites, checks joining tiles, and
+    blocks files that changed after approval or are not licensed where the game is sold. Older license lists need
+    four new columns; `--seal` adds them. A license the check does not know by name needs its
+    link or file and the quoted sentence that allows selling; lists that passed before may block.
+    New: sheets with frame data, and sets of 47 tiles.
+  - `roblox-starter` writes a tested project from files, tests saves and purchases without Studio, checks everything
+    with one command, and shows whether Studio runs the current code. It pins the tool versions it was tried with.
+  - `roblox-check` lists every remote with its checks, finds free or repeated rewards, unsafe trades and endless loops, reads
+    places saved as XML, audits the place, and explains why a published fix may not be live.
+    It follows a failed load through helpers, `xpcall` and retries, and names the loads it cannot follow.
+  - `game-model` checks whether models fit together, bend-tests any rig, makes and judges detail levels, bakes maps,
+    checks Roblox's limits for avatars and accessories, and finds data maps marked as color.
+    When a bake fails, it tries other settings first and only recommends one that passed.
+  - `game-animation` makes two-handed strikes, a jog, and clips for start, stop, crouch and death, and lets R6 arms
+    reach further. It checks GLB clips from elsewhere for jumps, reversed knees and sliding feet.
+    It also checks that the player sees the weapon, that a blow is not in slow motion, and that neck and legs
+    stay possible.
+  - The checks themselves got harder to fool: a wall across the only way, a wrong number format, an error page, a
+    misspelled Steam entry or an end screen that says nothing no longer passes. Undoing a change in `game-project`
+    shows every file first and waits for a yes, and a proof there must name a passed test.
+    `game-slice` notices when the text at the end cannot be read. `game-launch` also
+    finds passwords under short names and Google API keys. `game-playtest` holds back
+    every form column until it is classed, and rejects general claims about players from small tests.
+- New skill `game-effects` in `games`: plans hits, slashes, explosions, pickups and dust as data, computes their textures,
+  checks cost, flashes and cleaning up, shows them frozen at fixed moments, and plays them in Roblox and browser games.
+  Notes for Godot, Unity and Unreal. Nothing in it has run in Roblox Studio or in those engines yet.
+- More in the other `games` skills. The Roblox parts ran only in tests without Studio.
+  - `game-animation` lets bodies fall by physics in Roblox: death, a knock-down with getting up, and a stumble, with a
+    recorder and a check for the recorded fall. Corrected: joints at death on R15, ending an `IKControl`, and contact on a
+    moving floor.
+  - `game-feel` builds cutscenes and camera moves that end in the same state after finish, skip, death or an error, and
+    checks a recorded camera. Flickering room lights now count as flashes.
+  - `game-playtest` turns a recording of your game into picture sheets with the true time of every picture, and puts two
+    recordings side by side at the same event. A tester's recording needs covered areas or a person who checked it. It
+    now says plainly that every picture an AI opens is sent to the AI service, and asks testers for that.
+  - `game-launch` compares store pictures: how many views a test needs, a verdict of clear, not clear or too few, free
+    ways before ads, and rules for ads that children see.
+  - `game-project` has a new plan state, `never run`: the plan check does not pass while such a line exists, and fails at the
+    second one. The first screen is tried with a real pointer and touch. New rules for horror games and opening films.
+  - `game-slice` asks whether an idea lives from a rule or a mood, and builds one finished room first for a mood.
+  - `roblox-check` knows five more symptoms, such as an NPC that flies away after welding. `level-design` has trigger zones
+    that do not flicker at their edge. `game-assets` works from several reference pictures and names Roblox's upload
+    limits for sounds. `game-setup` says what to do when the editor closes overnight.
+- What the `games` skills make or copy into your game is now free to use, also in a game you sell with closed source:
+  `plugins/games/FREE-FILES.md`. The skills themselves stay under the AGPL. Parts of the 3D kit, the example models and
+  the example clips come from somebody else and ask you to name the author.
+- Six new skills in `games`, each with its own checks.
+  - `game-slice` turns an idea into the smallest game you can play from start to restart, and a
+    script plays it with five simulated players.
+  - `level-design` calculates every jump from the game's own movement, builds the level in gray
+    shapes and measures what was built.
+  - `game-model` builds 3D models with Blender scripts and measures them before and after export.
+    A longsword, a cabin and a dog with a skeleton come as examples.
+  - `game-animation` makes walks, runs and sword strikes from a few poses and measures the motion
+    between them.
+  - `game-ui` builds a game's interface for a small phone first and measures it on seven screens.
+  - `roblox-check` reads a Roblox game for security holes, lost data, slow spots and publishing
+    rules, requests that work at the wrong time, and data that can be forged.
+- `game-feel` tells a miss, a hit and a perfect hit apart before any effect grows, keeps the camera still in VR and
+  has notes for Unreal. Its Roblox camera shake no longer goes still on a computer that has run for days.
+- `roblox-starter` is refreshed to January 2027: corrected paths and permissions, a way to move an existing place to
+  files, and a dated table of what is still beta.
+
 ### Changed
 
-- The collection is called Double Sniff, with its own logo and drawings. The marketplace is now `double-sniff`: remove the old one with `/plugin marketplace remove robertwlt03`, add
-  `Robertwlt03/double-sniff-claude-skills`, and install your plugins again.
+- The collection is called Double Sniff, with its own logo and drawings. The marketplace is now
+  `double-sniff`.
 - Every skill in `workflow`, `writing` and `design` has a description less than half as long that
   opens with when to use it. Claude Code shortens the list of skills when it gets too long, the
   rarely used ones first, and used to cut exactly that part. `writing` is 0.5.1.
@@ -104,6 +215,20 @@ All notable changes to this project are listed here. The format follows
   purpose, names the copy in the chat, and checks that everything is back. Before, a review that
   stopped halfway could leave the broken line behind. `workflow` is 0.8.1.
 - `local-business-site`: the check no longer fails when address and phone are both still open.
+- The check scripts of `explainer-video`, `local-business-site`, `slide-story` and `skill-audit` did
+  nothing and still reported success when their folder was reached through a symbolic link. They now
+  run there as anywhere else. The palette check of `charts` also starts under another name, and no
+  longer when a different script imports it. `design` is 0.11.1, `workflow` is 0.8.2.
+- `roblox-starter`: player data is locked while a server uses it, so changing servers or
+  rejoining during the last save no longer loses progress. Leaving while the data loads no longer
+  brings back an old state, and purchases are stored together with the data and granted once.
+  If your game uses the old module, replace it with the new one and shut down all old servers;
+  saved data stays readable.
+- `roblox-starter`: current rules for content ratings, text filtering, 3D sound and deleting a
+  player's data, and current tool versions.
+- `game-feel`: the camera shake no longer turns the player's view, overlapping hits no longer
+  freeze an animation for good, and flashes stay at three a second at most. Shake by rotation works
+  in Godot. All of this ran in a simulation, not yet in Roblox Studio.
 
 ## [1.0.0] - 2026-12-04
 
@@ -309,6 +434,7 @@ All notable changes to this project are listed here. The format follows
   move plan one motion moment with the lightest tool, from CSS to GSAP to WebGL.
 - Every skill folder has a `SOURCES.md` naming the sources its ideas come from.
 
+[2.0.0]: https://github.com/Robertwlt03/double-sniff-claude-skills/releases/tag/v2.0.0
 [1.0.0]: https://github.com/Robertwlt03/double-sniff-claude-skills/releases/tag/v1.0.0
 [0.1.0]: https://github.com/Robertwlt03/double-sniff-claude-skills/releases/tag/v0.1.0
 

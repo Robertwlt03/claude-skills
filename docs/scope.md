@@ -68,9 +68,23 @@ are in the [results](results.md).
 
 | You want to | Answer |
 |---|---|
-| make jumps, hits and pickups feel better | `game-feel` · code for Roblox, notes for browser, Godot and Unity · not measured yet |
-| start a new game | `roblox-starter`, only for Roblox · not measured yet |
-| make 3D models or music | Not covered: that needs a tool of its own |
+| set up a PC for making games | `game-setup` · written for Windows, not tried there yet · not measured yet |
+| judge an idea and make it playable | `game-slice` · browser first, also Roblox, Godot, Unity and Unreal · not measured yet |
+| turn a prototype into a finished game | `game-project` · browser check tried on a real small game; Godot, Unity and Unreal only against stored logs · not measured yet |
+| keep pictures and sounds in one style, with licenses | `game-assets` · draws and computes a simple first set and measures files; cannot hear or judge taste · not measured yet |
+| test with real people | `game-playtest` · needs real players, never invents them; reads a recording as pictures, without sound · not measured yet |
+| sell a game and look after it | `game-launch` · dates and rules as of 2 January 2027; judges tests of store pictures, never buys ads; no tax or legal advice · not measured yet |
+| build a level, a map or an obby | `level-design` · code for Roblox, untried builders for Godot, Unity and Unreal · not measured yet |
+| make a 3D model | `game-model` · needs Blender. Good for props, weapons, buildings and simple creatures; for realistic ones it names generators and their licenses · not measured yet |
+| animate a character | `game-animation` · for important sword fights it recommends recorded clips; falling bodies with code for Roblox only, never run in Studio · not measured yet |
+| build a HUD, a shop or a settings menu | `game-ui` · code for Roblox, a check for browser games, parts for Godot, Unity and Unreal · not measured yet |
+| make jumps, hits and pickups feel better | `game-feel` · code for Roblox, Godot and Unity, the last two never run in their engines; notes for browser and Unreal · not measured yet |
+| stage a cutscene or a camera move | `game-feel` · code for Roblox, never run in Studio; notes for other engines · not measured yet |
+| make particle effects, such as hits and explosions | `game-effects` · code for Roblox and the browser, the first never run in Studio; no weather, water, sky or shaders · not measured yet |
+| set up a new Roblox project | `roblox-starter` · its checks ran on a Mac, nothing ran in Studio yet · not measured yet |
+| check a Roblox game before launch | `roblox-check` · its script found 8 of 26 faults it had never seen, so Claude has to read the code as well · not measured yet |
+| balance prices and waiting times | Plain Claude calculated them on its own in both of my tries. `game-project` only adds traps and checks |
+| make music | Not covered: that needs a tool of its own |
 
 Something missing? [Open an issue](https://github.com/Robertwlt03/double-sniff-claude-skills/issues) with the job you wanted
 done.

@@ -1,0 +1,5 @@
+file,source,author,license,url,ai_used,ai_tool,changes,checked_on,ok,ai_input_allowed,sha256,style_version,made_from,no_sale_in
+art/export/sprites/hero.png,own,Sam,own work,,no,,,2026-12-10,yes,no,f684335a4f00548e4f2383fe142e3a03edf5fcc61df71060cb3585454c3ad32d,1,,
+art/export/sprites/chest.png,Chest Kit,Kim Example,Student License,https://example.com/chest,no,,,2026-12-10,yes,no,a947cf17fe0f8002c48d445b63097a4eb9bc60e284b83423486be06b70d06f71,1,,none
+art/export/sfx/hit.wav,Impact Pack,Kim Example,Example Store Standard License,https://example.com/impact,no,,,2026-12-11,yes,no,fb162daa2608caac80cbaa71d1713a93c4702add36df6df949111b320ed215a0,1,,none
+art/export/sfx/coin.wav,Coin Pack,Kim Example,CC-BY-4.0,https://example.com/coin,no,,,2026-12-11,yes,yes,e40d4bad67712d2611627e7dae97f0099467835749fa4df67782f8991b7b27cf,1,,none

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" start-time="2026-12-31 10:00:00Z" end-time="2026-12-31 10:00:01Z" duration="0.5">
+  <test-suite type="TestSuite" id="1000" name="Spiel" fullname="Spiel" testcasecount="3" runstate="Runnable" result="Passed">
+    <test-case id="1001" name="Wins(1,&quot;a&gt;b&quot;)" fullname="Game.Tests.RulesTests.Wins(1,&quot;a>b&quot;)" runstate="Runnable" result="Passed" duration="0.1" />
+    <test-case id="1002" name="Loses" fullname="Game.Tests.RulesTests.Loses" runstate="Runnable" result="Passed" duration="0.1">
+      <output><![CDATA[Expected log line]]></output>
+    </test-case>
+    <test-case id="1003" name="Restarts" fullname="Game.Tests.RulesTests.Restarts" runstate="Runnable" result="Passed" duration="0.1" />
+  </test-suite>
+</test-run>

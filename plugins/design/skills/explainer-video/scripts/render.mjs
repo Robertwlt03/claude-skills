@@ -12,9 +12,11 @@
 
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync,
+} from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
 const CHROMES = [
@@ -186,7 +188,10 @@ export async function render(options) {
   }
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+// Real paths, because the folder of the skill may be reached through a link.
+const started = process.argv[1];
+const self = realpathSync(fileURLToPath(import.meta.url));
+if (started && existsSync(started) && realpathSync(started) === self) {
   try {
     const result = await render(parse(process.argv.slice(2)));
     console.log(`${result.duration} s rendered: ${result.files.join(", ")}`);

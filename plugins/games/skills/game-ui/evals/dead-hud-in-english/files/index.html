@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Slime Yard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div class="plate">Coins <span id="coins">0</span></div>
+    <div class="plate second">Wave <span id="wave">0</span></div>
+    <button id="open-settings">Settings</button>
+    <dialog id="settings">
+      <h1>Settings</h1>
+      <label>Music <input id="music" type="range" min="0" max="1" step="0.1" value="1" /></label>
+      <label>Effects <input id="effects" type="range" min="0" max="1" step="0.1" value="1" /></label>
+      <label><input id="shake" type="checkbox" checked /> Screen shake</label>
+      <button id="close-settings">Close</button>
+    </dialog>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

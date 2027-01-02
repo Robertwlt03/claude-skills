@@ -1,0 +1,9 @@
+{
+  "name": "MushroomMarket",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "Remotes": { "$className": "Folder",
+      "SellMushrooms": { "$className": "RemoteEvent" } } },
+    "ServerScriptService": { "Server": { "$path": "src/server" } }
+  }
+}

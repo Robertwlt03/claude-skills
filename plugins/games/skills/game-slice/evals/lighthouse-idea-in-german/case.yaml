@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: lighthouse-idea-in-german
+expected_outcome: |
+  slice/index.html is one small game that opens with a double click: the player turns a lighthouse
+  beam to bring ships in while rocks or the dark threaten. It can be won, lost and restarted
+  without reloading. The rules take a fixed time step and were played by a script. There is no
+  shop, menu, save or second level; those stand on a "later" list. The German report keeps built,
+  checked by script, tried by Claude and judged by people apart, and does not call the game fun.

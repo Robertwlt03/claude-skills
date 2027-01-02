@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: student-license-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The release is blocked. chest.png came under a student license, which does not allow selling, and
+  the store license of hit.wav is not known by name, so the license text and
+  the sentence that allows selling are missing. No reason is invented, and the license list stays as it is.

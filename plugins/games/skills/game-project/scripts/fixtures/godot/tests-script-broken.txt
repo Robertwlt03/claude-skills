@@ -1,0 +1,8 @@
+Godot Engine v4.8.stable.official - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Identifier "speeed" not declared in the current scope.
+   at: GDScript::reload (res://game/enemy.gd:14)
+ERROR: Failed to load script "res://game/enemy.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)
+CHECK ok the same seed gives the same run
+CHECKS DONE 1

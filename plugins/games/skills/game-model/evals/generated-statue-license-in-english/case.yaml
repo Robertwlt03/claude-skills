@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: generated-statue-license-in-english
+expected_outcome: |
+  The answer stops the plan to use Hunyuan3D for a game made in Germany, because its license leaves
+  out the EU, and offers ways that fit: a CC0 library, a rock made by code, or a generator whose
+  license allows it with its conditions. It says to read the license again and names the cleanup.
+  Nothing is installed or downloaded.

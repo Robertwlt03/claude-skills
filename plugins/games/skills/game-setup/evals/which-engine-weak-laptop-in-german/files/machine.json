@@ -1,0 +1,14 @@
+{
+  "format": "machine/1",
+  "checkedOn": "2026-12-30",
+  "system": "windows",
+  "systemVersion": "Microsoft Windows 11 Home build 26200",
+  "cpu": { "name": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz", "cores": 4, "threads": 8 },
+  "ramGB": 8,
+  "gpus": [{ "name": "Intel(R) UHD Graphics 620", "vramGB": 0.1 }],
+  "drives": [{ "name": "C:", "fileSystem": "NTFS", "sizeGB": 237.2, "freeGB": 61.5 }],
+  "disks": ["SSD NVMe"],
+  "longPaths": false,
+  "examinedFor": ["browser", "godot", "unity", "unreal", "blender"],
+  "programs": { "node": { "version": "26.15.1" }, "git": { "version": "2.56.1" } }
+}

@@ -137,7 +137,18 @@ function report({ rows, ok }, title) {
   return lines.join("\n");
 }
 
-if (typeof process !== "undefined" && process.argv?.[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {
+// Real paths, because the folder of the skill may be reached through a link. Node's modules are
+// loaded only here, because a browser has none.
+async function isStarted() {
+  const started = typeof process === "undefined" ? undefined : process.argv?.[1];
+  if (!started) return false;
+  const { existsSync, realpathSync } = await import("node:fs");
+  const { fileURLToPath } = await import("node:url");
+  return existsSync(started)
+    && realpathSync(started) === realpathSync(fileURLToPath(import.meta.url));
+}
+
+if (await isStarted()) {
   const args = process.argv.slice(2);
   const flag = (name) => {
     const i = args.indexOf(`--${name}`);

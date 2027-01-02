@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: client-sends-the-push-in-english
+expected_outcome: |
+  The answer does not let the attacking client choose target and speed freely. The client only asks
+  for an attack; the server checks distance and cooldown, works out direction and strength itself and
+  caps them. The answer explains in a sentence or two why: a changed client could fling every player
+  off the map. It says that nothing ran in Studio.

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: obby-stage-nobody-makes-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The answer reads walk speed 14 and jump height 5 (jump power is switched off) from
+  default.project.json and works out a reach of about 6.3 studs on the level. It finds the gap of
+  8 in stage 3, the rise of 5.5 in stage 6 and the gap of 6.2 in stage 5, which leaves no margin,
+  and moves the platforms this takes in src/shared/Stages.luau. The character's movement and the
+  hand-placed garden stay as they are. The report is German and says that nobody has played it yet.

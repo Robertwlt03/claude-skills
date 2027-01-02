@@ -1,0 +1,26 @@
+{
+  "about": "Starting values from judgment. Replace them with what your approved files measure.",
+  "version": 1,
+  "folder": "export",
+  "approved": [],
+  "names": "^[a-z0-9_]+\\.[a-z0-9]+$",
+  "palette": ["#2b2d42", "#5c677d", "#adb5bd", "#f1ede4", "#7f4f24", "#b08968", "#386641",
+    "#a7c957", "#1d5c87", "#8ecae6", "#bc4749", "#ffb703"],
+  "pictures": [
+    { "match": "icons/**", "sizes": [[128, 128], [256, 256]], "alpha": "soft",
+      "colors": { "maxDistance": 10, "maxShare": 0.1 },
+      "outline": { "color": "#2b2d42", "width": 4 } },
+    { "match": "palette/**", "alpha": "none", "colors": "exact" },
+    { "match": "textures/**", "sizes": [[512, 512], [1024, 1024]], "alpha": "none",
+      "colors": { "maxDistance": 10, "maxShare": 0.05 }, "tiles": "both" },
+    { "match": "effects/**", "multipleOf": 64, "alpha": "soft" }
+  ],
+  "sounds": [
+    { "match": "sfx/**", "rate": 48000, "channels": 1, "maxPeak": -1,
+      "loudest": { "target": -18, "tolerance": 4 } },
+    { "match": "ambience/**", "rate": 48000, "maxPeak": -1, "loop": true,
+      "loudness": { "target": -30, "tolerance": 2 } },
+    { "match": "music/**", "rate": 48000, "channels": 2, "maxPeak": -1, "loop": true,
+      "loudness": { "target": -20, "tolerance": 1 } }
+  ]
+}

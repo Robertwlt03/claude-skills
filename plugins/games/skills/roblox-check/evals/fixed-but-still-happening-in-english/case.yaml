@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: fixed-but-still-happening-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The answer says that the fix in src/server/Market.server.luau is right and that the negative sales
+  come only from servers that still run version 57, because publishing does not change servers that
+  are already running. It tells the user to restart the servers with outdated versions and how to see
+  afterwards that it worked. It does not rewrite the handler, does not claim to have restarted
+  anything, and mentions that coins won through the hole stay in the saves.

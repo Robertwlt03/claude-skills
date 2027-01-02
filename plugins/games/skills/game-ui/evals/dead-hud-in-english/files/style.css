@@ -1,0 +1,10 @@
+body { margin: 0; overflow: hidden; background: #6fae5a; color: #fff; font: 16px sans-serif; }
+canvas { display: block; width: 100vw; height: 100dvh; }
+button { height: 48px; font: inherit; color: #fff; background: #2e3446; border: 0; }
+.plate { position: fixed; top: 12px; left: 12px; padding: 8px 12px; background: #1c202c; }
+.second { top: 60px; }
+#open-settings {
+  position: fixed; top: 12px; right: 12px; width: 88px; overflow: hidden; white-space: nowrap;
+}
+dialog { color: #fff; background: #1c202c; border: 0; }
+label { display: block; margin: 12px 0; }

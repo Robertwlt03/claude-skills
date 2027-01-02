@@ -1,0 +1,15 @@
+"AppBuild"
+{
+  "AppID" "3141590"
+  "Desc" "first release"
+  "SetLive" "default"
+  "ContentRoot" "..\content\"
+  "BuildOutput" "..\output\"
+  "Depots"
+  {
+    "3141591"
+    {
+      "FileMapping" { "LocalPath" "*" "DepotPath" "." "Recursive" "1" }
+    }
+  }
+}

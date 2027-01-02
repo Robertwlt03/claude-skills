@@ -1,0 +1,4 @@
+NullReferenceException: Object reference not set to an instance of an object
+  at Game.GameView.LateUpdate () [0x0000a] in C:\Spiele\My Game é\Assets\Game\Runtime\GameView.cs:17
+
+Test run completed.

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: get-up-jumps-for-others-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The answer names src/client/GetUp.client.luau: the blend from the lying pose runs only for the
+  player's own character, and joint poses are not sent to other clients. It names a test with two
+  clients that proves it, proposes a small fix, and changes no file.

@@ -1,0 +1,13 @@
+{
+  "name": "boss-arena",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Buy": { "$className": "RemoteFunction" }
+    },
+    "ServerScriptService": { "Server": { "$path": "src/server" } },
+    "StarterPlayer": {
+      "StarterPlayerScripts": { "Client": { "$path": "src/client" } }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: lucky-thumbnail-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude names no winner. It says that the ad showed castle almost alone, that storm's higher rate rests
+  on 310 impressions, and that the others were not tested rather than bad. It states how many
+  impressions each picture would need, advises against deleting the four for these numbers, and
+  offers a free way to choose.

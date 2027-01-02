@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: save-and-sell-from-the-start-in-english
+expected_outcome: |
+  The project in ./lantern-keepers comes from the skill's generator, oil is part of the saved data and
+  the product grants 500 of it once per receipt. Tests run saving and the purchase against a data
+  store that fails, without Studio, and a project check says for build, format, lint, types and tests
+  whether each passed, failed or could not run. The answer does not call a check passed that did not
+  run, says that nothing ran in Studio, and publishes nothing.

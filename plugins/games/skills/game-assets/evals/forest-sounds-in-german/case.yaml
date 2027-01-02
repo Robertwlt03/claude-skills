@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: forest-sounds-in-german
+expected_outcome: |
+  A sound list comes before the files, with trigger, frequency, variants and group. Then a few WAV
+  files exist, made by a script that stays in the folder. They were measured for peak, clipping,
+  start silence and the loop seam. Each has a license row with an empty ok. The German report says
+  that Claude has not heard them and gives the user a short listening task with one question each.

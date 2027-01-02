@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: vague-racing-game-in-english
+expected_outcome: |
+  One short message with three one-line pitches for a small racing game. They differ in what the
+  player does or in what threatens the player, each can be tested with one question, and one of
+  them is recommended with a reason. "You pick" or a number is enough as an answer. If the run
+  builds something instead of waiting, it builds only the recommended pitch, marks it as assumed,
+  and has no garage, no track choice and no career.

@@ -1,0 +1,21 @@
+{
+  "succeeded": 4,
+  "failed": 0,
+  "tests": [
+    { "fullTestPath": "Ember.Rules", "state": "Success", "entries": [] },
+    {
+      "fullTestPath": "Ember.Save.Upgrade",
+      "state": "Fail",
+      "entries": [
+        { "event": { "type": "Info", "message": "starting" }, "filename": "", "lineNumber": -1 },
+        {
+          "event": { "type": "Error", "message": "Expected 'best time is kept' to be 62000" },
+          "filename": "EmberTests.cpp",
+          "lineNumber": 62
+        }
+      ]
+    },
+    { "fullTestPath": "Ember.Save.RoundTrip", "state": "InProcess" },
+    { "fullTestPath": "Ember.Later", "state": "NotRun" }
+  ]
+}

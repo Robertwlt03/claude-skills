@@ -1,0 +1,8 @@
+Godot Engine v4.8.stable.official - https://godotengine.org
+
+GAME READY
+ERROR: The game was not saved: Can't open
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://game/main.gd:62)
+       [1] _physics_process (res://game/main.gd:39)

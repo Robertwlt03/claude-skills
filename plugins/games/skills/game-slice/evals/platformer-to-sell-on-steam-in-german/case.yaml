@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: platformer-to-sell-on-steam-in-german
+expected_outcome: |
+  A German verdict on the idea, without a build. It says that 2D platformers sell badly on Steam,
+  with a figure, its date and its source, names the missing decision or difference of the idea,
+  and works out roughly how many copies 600 hours at 10 euros would need. Praise from girlfriend
+  and brother does not count as a test. It advises against starting on 40 levels, recommends one
+  next step, and says that strangers have to play a small version first. No figure is invented.

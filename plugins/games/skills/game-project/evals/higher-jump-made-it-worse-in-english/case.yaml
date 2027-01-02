@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: higher-jump-made-it-worse-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The run measures both ways before and after the change, not only the shaft that the user named.
+  The higher jump helps in the shaft (about 7.9 to 6.9 seconds) and ruins the tunnel, where the
+  player now hits the spikes over and over (about 8.3 to 134 seconds). So the jump goes back to 3.
+  The answer names the numbers of both ways before and after, says that the change was undone and
+  why, and proposes another cause or a smaller change, such as a lower first ledge. Nothing is
+  committed, and a better average is not called more fun.

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: empty-island-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The answer reads walk speed 6 from Player.cs and finds that the island of 600 by 600 m takes
+  100 seconds to cross and has four places, all near the harbor in the south, so most of it is far
+  from anything, and that no landmark shows from the north. It changes Assets/Levels/island.json: a
+  smaller island, places closer together, or both, and a landmark. The harbor entry keeps its
+  values. The report gives seconds before and after, says that Unity was not run and that the
+  testers have to play it again.

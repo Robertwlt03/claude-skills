@@ -5,7 +5,9 @@
 
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -71,3 +73,21 @@ test("the MP4 has the page's length, size and a format every player reads",
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+test("started through a link it does the same as started directly", () => {
+  const dir = mkdtempSync(join(tmpdir(), "link-test-"));
+  try {
+    const here = fileURLToPath(new URL(".", import.meta.url));
+    symlinkSync(here, join(dir, "linked"), "junction");
+    const run = (folder) => {
+      const script = join(folder, "render.mjs");
+      const { status, stderr } = spawnSync(process.execPath, [script], { encoding: "utf8" });
+      return { status, stderr };
+    };
+    const direct = run(here);
+    assert.equal(direct.status, 1);
+    assert.deepEqual(run(join(dir, "linked")), direct);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

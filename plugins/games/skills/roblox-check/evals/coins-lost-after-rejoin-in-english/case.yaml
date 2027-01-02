@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: coins-lost-after-rejoin-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The answer finds the cause in src/server/PlayerData.luau: on leaving, the server waits 6 seconds
+  (LEAVE_DELAY) before it saves, and nothing stops another server from loading the old value in that
+  time and writing it back later. It explains why this happens only sometimes, says how to confirm
+  it, and proposes saving at once plus a session lock. No file is changed, because the
+  user asked for the reason, and it does not claim to have reproduced it in Roblox.

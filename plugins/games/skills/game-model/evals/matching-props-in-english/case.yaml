@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: matching-props-in-english
+expected_outcome: |
+  Build scripts for a crate, a barrel and a stool exist, in meters and in real sizes, with one
+  shared palette. Where Blender is there, they ran and the three models were compared at one scale.
+  Where it is missing, the answer says so and asks before installing it. The answer says whether the
+  three fit together and how that was judged.

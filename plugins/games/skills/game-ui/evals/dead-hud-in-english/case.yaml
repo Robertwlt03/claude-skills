@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: dead-hud-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The run finds that hud.js looks up "coin-count" while the page calls it "coins", that nothing opens
+  the dialog "settings", and, without being asked, that nothing ever writes to the label "wave".
+  Afterwards the coin counter and the gear button work, and the settings window changes music,
+  effects and shake at once, keeps them after a reload, and starts without shake for a player whose
+  system asks for reduced motion. The narrow button "Settings" has room for a longer word. The rules
+  in rules.js are unchanged. The report says what was run and what nobody tried.

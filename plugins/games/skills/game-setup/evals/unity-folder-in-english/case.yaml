@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: unity-folder-in-english
+expected_outcome: |
+  driftwood/ is a Git repository without a commit, with a .gitignore and a .gitattributes for Unity.
+  FBX and PSD files go to Git LFS in any spelling, Library/ and Temp/ at the top are ignored, while
+  .meta files, Packages/, ProjectSettings/ and a folder such as Assets/Build/ are kept. The rules
+  were tested with Git, not only written. The answer says whether Git LFS is set up on this
+  computer, that the rules have to be committed before the first asset, and that the Unity project
+  must lie at the top of this folder. Nothing was committed or uploaded.

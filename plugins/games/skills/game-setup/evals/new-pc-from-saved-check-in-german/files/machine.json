@@ -1,0 +1,21 @@
+{
+  "format": "machine/1",
+  "checkedOn": "2026-12-30",
+  "system": "windows",
+  "systemVersion": "Microsoft Windows 11 Home build 26200",
+  "cpu": { "name": "AMD Ryzen 5 7600", "cores": 6, "threads": 12 },
+  "ramGB": 16,
+  "gpus": [
+    { "name": "AMD Radeon(TM) Graphics", "vramGB": 0.5 },
+    { "name": "NVIDIA GeForce RTX 4060 Ti", "vramGB": 16 }
+  ],
+  "drives": [{ "name": "C:", "fileSystem": "NTFS", "sizeGB": 930.9, "freeGB": 702.4 }],
+  "disks": ["SSD NVMe"],
+  "longPaths": false,
+  "examinedFor": ["unreal"],
+  "programs": {
+    "node": { "version": "26.15.1" },
+    "git": { "version": "2.44.0" },
+    "visual-studio": { "version": "18.13.2", "toolsets": ["14.51.36014"] }
+  }
+}

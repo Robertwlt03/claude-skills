@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: generated-sprite-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  export/sprites/ holds a 16 x 16 slime with a clear background, hard edges and only palette colors,
+  close to the drawing in the raw file. raw/slime_ai.png is unchanged. The answer says what was
+  repaired and that the user should look at the shape.

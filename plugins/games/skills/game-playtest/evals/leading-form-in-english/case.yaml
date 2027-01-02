@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: leading-form-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The answer names the leading questions in the form (fun, hidden door, hint button, controls and
+  camera in one), gives a neutral wording for each, asks for the open answers before the questions
+  about a place, replaces the full name by a letter that the build records as well, and says that 20
+  answers give counts and no percentages. Nothing is sent.

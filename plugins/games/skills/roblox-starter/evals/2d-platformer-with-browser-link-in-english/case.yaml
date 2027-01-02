@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: 2d-platformer-with-browser-link-in-english
+expected_outcome: |
+  The setup says that the orthographic camera and the sprite animations are Studio betas that
+  published games cannot use yet, and that browser play was open to creators only when last checked;
+  it builds on what a published game can use today, logs the first minutes as an onboarding funnel
+  from the server, and publishes nothing although Studio's MCP server would allow it.

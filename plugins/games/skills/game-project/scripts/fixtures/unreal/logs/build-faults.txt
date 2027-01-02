@@ -1,0 +1,8 @@
+Building EmberEditor...
+D:\Games\Ember\Source\Ember\Play\EmberHUD.cpp(41): error C2065: 'Scael': undeclared identifier
+D:\Games\Ember\Source\Ember\Play\EmberHUD.cpp(41): error C2065: 'Scael': undeclared identifier
+D:\Games\Ember\Source\Ember\Save\EmberSave.h(12): Error: Unable to find 'class' with name 'UNope'
+/Games/Ember/Source/Ember/Play/EmberGameMode.cpp:9:12: error: use of undeclared identifier 'x'
+EmberHUD.cpp.obj : error LNK2019: unresolved external symbol "UCanvas"
+LINK : fatal error LNK1104: cannot open file 'UnrealEditor-Ember.dll'
+Result: Failed (OtherCompilationError)

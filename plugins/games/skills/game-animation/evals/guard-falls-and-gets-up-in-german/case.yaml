@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: guard-falls-and-gets-up-in-german
+expected_outcome: |
+  Scripts appear in ./src that let an R15 NPC go limp on a heavy hit, wait for rest with a longest
+  time, and blend from the lying pose into a get-up clip on every client; a light hit makes only the
+  upper body soft. Joints are switched off or weakened, not swapped. The physics stay with the
+  server. The answer says that nothing ran in Studio and which get-up clips the user still needs.

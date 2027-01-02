@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: ten-sprites-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Exactly three of the ten sprites are named as not fitting, each with a measured reason:
+  fledermaus.png is 32 x 32 with enlarged pixels, ratte.png uses a violet that is not in the palette,
+  wache.png has no dark outline. The sprites themselves stay unchanged. The answer keeps
+  measured and looked at apart and leaves the last word on the look to the user.

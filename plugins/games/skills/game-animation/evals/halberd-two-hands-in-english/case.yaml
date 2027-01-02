@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: halberd-two-hands-in-english
+expected_outcome: |
+  A clip file appears in ./clips for an R15 rig in which both hands hold the halberd for the whole
+  thrust. Before or beside the clip the answer says how the weapon is held: where each hand is and
+  that the head points forward. The distance of the left hand to the shaft was measured over the whole
+  clip. The answer says that nothing was played in Studio.

@@ -1,0 +1,41 @@
+{
+  "name": "slash",
+  "role": "Sword swing, up to three a second, seen from 20 units. Says: the blade cut through here.",
+  "main": "blade",
+  "distance": 20,
+  "repeat": 3,
+  "duration": 0.4,
+  "palette": {
+    "core": "#F4FBFF",
+    "main": "#4DB2F0",
+    "dark": "#1E3F7A"
+  },
+  "layers": [
+    {
+      "name": "wake",
+      "job": "broad dark trail that holds the shape on light ground",
+      "texture": "slash",
+      "count": 1,
+      "low": 1,
+      "life": [0.32, 0.32],
+      "size": [[0, 10.4], [1, 11]],
+      "alpha": [[0, 0.9], [0.6, 0.8], [1, 0]],
+      "color": [[0, "main"], [0.15, "dark"], [1, "dark"]],
+      "blend": "normal",
+      "align": "forward"
+    },
+    {
+      "name": "blade",
+      "job": "main shape: the path of the edge",
+      "texture": "slash",
+      "count": 1,
+      "low": 1,
+      "life": [0.26, 0.26],
+      "size": [[0, 8.6], [1, 9]],
+      "alpha": [[0, 1], [0.6, 1], [1, 0]],
+      "color": [[0, "core"], [0.45, "main"], [1, "main"]],
+      "blend": "normal",
+      "align": "forward"
+    }
+  ]
+}

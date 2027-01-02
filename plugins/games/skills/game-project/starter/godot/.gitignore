@@ -1,0 +1,9 @@
+# Godot rebuilds .godot/. Commit every .uid and .import file together with the file it belongs to.
+.godot/
+/build/
+/reports/
+/.best/
+/.check/
+# Signing keys never belong in a repository.
+*.keystore
+*.jks

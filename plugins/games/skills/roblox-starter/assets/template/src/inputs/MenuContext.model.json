@@ -1,0 +1,15 @@
+{
+  "className": "InputContext",
+  "children": [
+    {
+      "name": "ToggleSettings",
+      "className": "InputAction",
+      "properties": { "Type": "Bool", "DisplayName": "Settings" },
+      "children": [
+        { "name": "Keyboard", "className": "InputBinding", "properties": { "KeyCode": "M" } },
+        { "name": "Gamepad", "className": "InputBinding", "properties": { "KeyCode": "DPadUp" } },
+        { "name": "Touch", "className": "InputBinding" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<title>Drachenpost</title>
+<body style="margin:0;background:#20304a;color:#fff;font:18px sans-serif;text-align:center">
+<h1>Drachenpost</h1>
+<p>Name: <input id="name"> <button id="go">Brief ausliefern</button></p>
+<p id="score"></p>
+<label><input type="checkbox" id="sound"> Ton</label>
+<script>
+const VERSION = "0.9.2";
+const save = JSON.parse(localStorage.getItem("drachenpost") || '{"name":"","letters":0}');
+const settings = JSON.parse(localStorage.getItem("drachenpost-settings") || '{"sound":true}');
+const el = id => document.getElementById(id);
+
+function show() {
+  el("name").value = save.name;
+  el("score").textContent = `${save.letters} Briefe ausgeliefert`;
+  el("sound").checked = settings.sound;
+}
+el("go").onclick = () => {
+  save.name = el("name").value;
+  save.letters += 1;
+  localStorage.setItem("drachenpost", JSON.stringify(save));
+  show();
+};
+el("sound").onchange = () => {
+  settings.sound = el("sound").checked;
+  localStorage.setItem("drachenpost-settings", JSON.stringify(settings));
+};
+show();
+</script>

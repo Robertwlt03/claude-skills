@@ -1,0 +1,10 @@
+{
+  "width": 600,
+  "depth": 600,
+  "places": [
+    { "name": "harbor", "x": 12.5, "z": -281, "height": 3 },
+    { "name": "shop", "x": 40, "z": -250, "height": 4 },
+    { "name": "well", "x": -30, "z": -240, "height": 2 },
+    { "name": "old man", "x": 20, "z": -200, "height": 2 }
+  ]
+}

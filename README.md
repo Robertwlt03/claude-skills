@@ -10,7 +10,7 @@
 
 # Make Claude check its work before it says "done"
 
-Claude can say "done" without having checked. Double Sniff is a free set of 35 skills against that, for developers who
+Claude can say "done" without having checked. Double Sniff is a free set of 47 skills against that, for developers who
 work with Claude Code. I built it for my own daily work, and I use it mostly for code.
 
 A skill is a set of instructions for one kind of job. These tell Claude to check the result, fix what it finds, and say what
@@ -156,7 +156,7 @@ For another pack, put its name in place of `teamwork`. After that, just ask for 
 | `teamwork` | a big branch split | "Split this branch into parts." |
 | `writing` | a clear message or an ad | "Write a status update from my notes." |
 | `design` | a page or slides | "Build a landing page for our gym." |
-| `games` | a game that feels better | "The sword hit feels flat." |
+| `games` | a small game, a level, a model | "Build me an obby with ten stages." |
 
 ### Teamwork: split a big branch without losing a file
 
@@ -200,14 +200,42 @@ These six pages were made with the `design` skills. The shops and products are i
 The bread, the gym and the anime pictures were made with AI, the lamp is a Blender render. A person asked for changes.
 [All eight, with the facts Claude got and the photo credits](assets/examples)
 
-### Games: hits you can feel
+### Games: from the first idea to the last check
 
-A hit can be right in the code and still feel like nothing, because no sound, movement or pause answers it. In the
-`games` pack, `game-feel` looks for such places in a game and adds what is missing.
+A level can look finished and still have a jump nobody makes. A sword swing can look right in every pose and twist the arm
+in between. The fourteen skills in the `games` pack measure such things: jumps, models, movement, menus and effects. They go
+from setting up a PC to the store page, and for Roblox there is also a check for security holes and lost save data.
 
-The skill has code for Roblox and notes for browser games, Godot and Unity. It is not measured yet.
+<p align="center">
+  <img src="assets/examples/effects.png" alt="Five game effects side by side, on a dark and on a light ground: a dust cloud, an explosion, a hit as a jagged star with sparks, a pickup as a golden ring with small stars, and a blue sword slash." width="100%">
+</p>
 
-## All 35 skills
+These five effects come with `game-effects`, frozen after a tenth of a second in its preview. Its script computed the
+pictures.
+
+Install the pack like the one for code:
+
+```text
+/plugin install games@double-sniff
+```
+
+Then say what you want. Some first sentences:
+
+| You say | What starts |
+|---|---|
+| "Is my PC enough for Godot or Roblox?" | `game-setup` |
+| "I have an idea for a game, make a quick version" | `game-slice` |
+| "Turn my prototype into a full game" | `game-project` |
+| "The sword hit feels flat" | `game-feel` |
+| "Here is a video of my game, what goes wrong in the first minute?" | `game-playtest` |
+
+If the wrong skill or none starts, call it by name, such as `/games:game-slice`.
+
+There are ways for browser games, Godot, Unity, Unreal and Roblox. The scripts are tested, but only the browser way has
+played a real game. Nothing has run inside the other engines or on Windows yet, and no skill in this pack is compared with
+plain Claude. A measurement can say that a level is possible. Whether it is fun, only players can tell.
+
+## All 47 skills
 
 Also inside: fix a bug, clean up messy code, answer review comments, draw charts, research a topic.
 
@@ -269,10 +297,26 @@ Also inside: fix a bug, clean up messy code, answer review comments, draw charts
 
 ### games
 
+Your game stays yours: what these skills make or copy into it is
+[free to use, also in a game you sell](plugins/games/FREE-FILES.md). Only a few 3D and animation parts ask you to
+name their author.
+
 | Skill | What it does |
 |---|---|
-| [game-feel](plugins/games/skills/game-feel/SKILL.md) | Finds where a game's actions feel flat and adds response, motion, sound and weight. |
+| [game-slice](plugins/games/skills/game-slice/SKILL.md) | Turns a game idea into the smallest version you can play from start to restart, or into one finished room when the idea lives from its mood, plays it with real keys in your browser, and hands you a sheet for a playtest. |
+| [game-setup](plugins/games/skills/game-setup/SKILL.md) | Helps you choose an engine, checks what your PC is enough for, installs in stages with your yes, and proves that the engine runs. |
+| [game-project](plugins/games/skills/game-project/SKILL.md) | Takes a prototype to a finished game in the browser, Godot, Unity, Unreal or Roblox. A second agent plays what the first one built, and what never ran is never called done. |
+| [game-assets](plugins/games/skills/game-assets/SKILL.md) | Makes a first set of icons, tiles and sounds, keeps everything in one style, measures every file, and keeps the license list. |
+| [game-playtest](plugins/games/skills/game-playtest/SKILL.md) | Prepares a test with real people, counts their answers, reads a recording of your game as picture sheets, and turns your notes into at most five causes, each with its proof. |
+| [game-launch](plugins/games/skills/game-launch/SKILL.md) | Counts back from the release date, checks the store page and the Steam build, judges picture tests without taking luck for a winner, and plans updates. You alone price, submit and publish. |
+| [level-design](plugins/games/skills/level-design/SKILL.md) | Plans a level in gray shapes, calculates every jump from your game's own movement, builds it without overwriting your handwork, and measures the result. |
+| [game-model](plugins/games/skills/game-model/SKILL.md) | Makes 3D models with Blender scripts, such as props, weapons, buildings and simple creatures, and measures each one and the whole set before and after export. |
+| [game-animation](plugins/games/skills/game-animation/SKILL.md) | Makes walks, runs, strikes and falls from a few poses, and measures what happens between them, also in clips from elsewhere: twisted arms, sliding feet, jumps in the motion. In Roblox, bodies can also fall by physics and get up again. |
+| [game-ui](plugins/games/skills/game-ui/SKILL.md) | Builds and repairs a game's HUD, shop, inventory and settings for a small phone first, and measures overlaps, tiny text and small buttons. |
+| [game-feel](plugins/games/skills/game-feel/SKILL.md) | Finds where a game's actions feel flat, adds response, motion, sound and weight, builds cutscenes you can skip, and measures a recording of the result. |
+| [game-effects](plugins/games/skills/game-effects/SKILL.md) | Designs hits, slashes, explosions, pickups and dust that read at a glance, computes their textures, and checks cost and flashes. |
 | [roblox-starter](plugins/games/skills/roblox-starter/SKILL.md) | Sets up a new Roblox game as a file-based project an AI agent can work on. |
+| [roblox-check](plugins/games/skills/roblox-check/SKILL.md) | Reads an existing Roblox game for security holes, lost data, slow spots and publishing rules, and proves each finding before it names it. |
 
 </details>
 
@@ -296,7 +340,7 @@ The same should go for this page, so here is what my tests show and what they do
   a quick look, use `/code-review`.
 - **Harder tasks:** plain Claude solved 8 of 16, my first `lean-code` only 6 (Sonnet 5.6). I changed it after seeing these
   tasks. It then reached 10, which is no independent proof.
-- **Not measured:** large projects. 20 of the 35 skills have no stored comparison with plain Claude.
+- **Not measured:** large projects. 32 of the 47 skills have no stored comparison with plain Claude.
 - **Who tested:** one developer, who also wrote the skills and the tasks. Double Sniff is new.
 
 [All results, including where a skill did worse](docs/results.md)

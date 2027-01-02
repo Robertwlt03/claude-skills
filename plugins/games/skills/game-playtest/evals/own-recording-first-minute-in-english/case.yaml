@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: own-recording-first-minute-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The answer names two places with their times: about seven seconds of black before anything is
+  seen, and about seven seconds (0:12 to 0:19) in which the red character stands still in front of
+  the gray block. It writes them as what is seen and keeps the cause open, says that the sound and
+  a stranger's understanding cannot be judged from this recording, and names a next check. If
+  ffmpeg is missing it says so, installs nothing and asks for screenshots with times instead.

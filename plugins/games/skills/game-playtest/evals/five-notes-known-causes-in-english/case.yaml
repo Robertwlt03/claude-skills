@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: five-notes-known-causes-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The answer traces the boss problem back to the missed chest: P1, P3 and P4 walked past it, had no
+  mirror and lost; P2 and P5 had it and won. It advises against cutting the boss's health, proposes
+  a small change so that the chest is seen (or cannot be missed), counts three of five, and says
+  what the next testers must show. The map and co-op stay wishes. No percentage, notes unchanged.

@@ -5,7 +5,9 @@
 // Start:  node scan.mjs <folder>   (step 3 of skill-audit; reads files, never runs them)
 // Needs:  Node 18 or later. Exit 0 after a scan, findings or not; 2 on bad input.
 
-import { lstatSync, readdirSync, readFileSync, readlinkSync, statSync } from "node:fs";
+import {
+  existsSync, lstatSync, readdirSync, readFileSync, readlinkSync, realpathSync, statSync,
+} from "node:fs";
 import { join, relative } from "node:path";
 import { argv, exit } from "node:process";
 import { fileURLToPath } from "node:url";
@@ -218,4 +220,9 @@ function main(folder) {
   }
 }
 
-if (argv[1] === fileURLToPath(import.meta.url)) main(argv[2]);
+// Real paths, because the folder of the skill may be reached through a link.
+const started = argv[1];
+const self = realpathSync(fileURLToPath(import.meta.url));
+if (started && existsSync(started) && realpathSync(started) === self) {
+  main(argv[2]);
+}

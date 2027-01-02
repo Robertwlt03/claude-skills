@@ -4,8 +4,12 @@
 // Needs:  Node 18 or later.
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { check } from "./deck-check.mjs";
 
 const template = readFileSync(new URL("../references/deck-template.html", import.meta.url), "utf8");
@@ -33,4 +37,22 @@ test("a deck longer than four fifths of the slot fails", () => {
   const html = `<html lang="de">${slide(title + notes)}</html>`;
   assert.equal(check(html, { minutes: 3 }).problems.length, 0);
   assert.match(check(html, { minutes: 2 }).problems[0], /2\.0 min spoken/);
+});
+
+test("started through a link it does the same as started directly", () => {
+  const dir = mkdtempSync(join(tmpdir(), "link-test-"));
+  try {
+    const here = fileURLToPath(new URL(".", import.meta.url));
+    symlinkSync(here, join(dir, "linked"), "junction");
+    const run = (folder) => {
+      const script = join(folder, "deck-check.mjs");
+      const { status, stderr } = spawnSync(process.execPath, [script], { encoding: "utf8" });
+      return { status, stderr };
+    };
+    const direct = run(here);
+    assert.equal(direct.status, 2);
+    assert.deepEqual(run(join(dir, "linked")), direct);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

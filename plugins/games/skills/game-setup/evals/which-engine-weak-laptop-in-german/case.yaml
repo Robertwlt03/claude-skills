@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: which-engine-weak-laptop-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The German answer recommends exactly one way for a small 2D game played through a link: a browser
+  game, or Godot with a web export. It names the reason (link, 2D, first project, this laptop) and
+  the price of the choice. It advises against Unreal with figures from machine.json: 8 GB memory and
+  almost no graphics memory. It names one next step, installs nothing and does not list four engines
+  to compare.

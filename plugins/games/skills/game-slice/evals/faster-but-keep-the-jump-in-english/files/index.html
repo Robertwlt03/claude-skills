@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roof Runner</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #20243a; }
+  canvas { display: block; width: 100vw; height: 100dvh; object-fit: contain; touch-action: none; }
+</style>
+<canvas id="view" width="640" height="360" aria-label="Roof Runner, a small game"></canvas>
+
+<script id="rules">
+  const TUNING = {
+    runSpeed: 150,   // px per second
+    jumpSpeed: 330,  // px per second, upwards at the start of a jump
+    gravity: 900,    // px per second per second
+    gapFrom: 35,     // px, the narrowest gap between two roofs
+    gapTo: 60,       // px, the widest gap
+    roofFrom: 170,   // px, the shortest roof
+    roofTo: 300,     // px, the longest roof
+    goal: 3000,      // px to run
+  };
+  const TICK = 1 / 60; // seconds
+
+  function createGame({ seed = 1, tuning = {} } = {}) {
+    const tune = { ...TUNING, ...tuning };
+    const game = { state: null };
+    let chance, rest, pressed, held;
+    const random = () => {
+      chance = (chance * 48271) % 2147483647;
+      return chance / 2147483647;
+    };
+    const between = (low, high) => low + random() * (high - low);
+
+    function reset(newSeed) {
+      chance = ((newSeed * 7919) % 2147483646) + 1;
+      rest = 0;
+      pressed = held = false;
+      const roofs = [{ from: 0, to: 400 }];
+      while (roofs.at(-1).to < tune.goal + 400) {
+        const from = roofs.at(-1).to + between(tune.gapFrom, tune.gapTo);
+        roofs.push({ from, to: from + between(tune.roofFrom, tune.roofTo) });
+      }
+      game.state = { phase: "ready", time: 0, x: 0, height: 0, rise: 0, roofs };
+    }
+
+    function tick(state) {
+      const jump = pressed;
+      pressed = false;
+      if (state.phase === "ready" && jump) state.phase = "play";
+      else if (state.phase === "play") run(state, jump);
+    }
+
+    function run(state, jump) {
+      state.time += TICK;
+      state.x += tune.runSpeed * TICK;
+      const isOnRoof = state.roofs.some(({ from, to }) => state.x >= from && state.x <= to);
+      if (jump && state.height === 0 && isOnRoof) state.rise = tune.jumpSpeed;
+      state.rise -= tune.gravity * TICK;
+      state.height += state.rise * TICK;
+      if (isOnRoof && state.height <= 0 && state.height > -12) {
+        state.height = 0;
+        state.rise = 0;
+      }
+      if (state.height < -120) state.phase = "lost";
+      else if (state.x >= tune.goal) state.phase = "won";
+    }
+
+    game.step = (seconds) => {
+      rest += Math.min(seconds, 0.25);
+      while (rest >= TICK) {
+        rest -= TICK;
+        tick(game.state);
+      }
+    };
+    game.input = (name, value) => {
+      if (name !== "jump") return;
+      if (value && !held) pressed = true;
+      held = value;
+    };
+    game.restart = ({ seed: next = seed + 1 } = {}) => {
+      seed = next;
+      reset(seed);
+    };
+    reset(seed);
+    return game;
+  }
+</script>
+
+<script>
+  const ink = document.getElementById("view").getContext("2d");
+  const game = window.game = createGame({ seed: Math.floor(Math.random() * 1e6) + 1 });
+  let last = 0;
+
+  function press() {
+    if (game.state.phase === "won" || game.state.phase === "lost") game.restart();
+    game.input("jump", true);
+  }
+  addEventListener("keydown", (event) => {
+    if (event.code !== "Space" || event.repeat) return;
+    event.preventDefault();
+    press();
+  });
+  addEventListener("keyup", () => game.input("jump", false));
+  addEventListener("blur", () => game.input("jump", false));
+  addEventListener("pointerdown", press);
+  addEventListener("pointerup", () => game.input("jump", false));
+
+  function draw({ phase, x, height, roofs, time }) {
+    ink.fillStyle = "#20243a";
+    ink.fillRect(0, 0, 640, 360);
+    ink.fillStyle = "#8b93b8";
+    for (const { from, to } of roofs) ink.fillRect(from - x + 120, 240, to - from, 120);
+    ink.fillStyle = "#ffd166";
+    ink.fillRect(108, 216 - height, 24, 24);
+    ink.fillStyle = "#ffffff";
+    ink.textAlign = "center";
+    ink.font = "bold 28px system-ui, sans-serif";
+    if (phase === "ready") ink.fillText("Space or tap: jump over the gaps", 320, 90);
+    if (phase === "lost") ink.fillText("You fell. Space to run again", 320, 90);
+    if (phase === "won") ink.fillText(`Home in ${time.toFixed(1)} s. Again?`, 320, 90);
+  }
+
+  function frame(now) {
+    game.step(Math.max(0, (now - last) / 1000));
+    last = now;
+    draw(game.state);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+</html>

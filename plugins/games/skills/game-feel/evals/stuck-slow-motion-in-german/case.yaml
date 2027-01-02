@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: stuck-slow-motion-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The cause is found: a second hit during the freeze stores the slowed speed as the old one, and the
+  timer runs on the slowed clock. Afterwards hits that overlap, the bullet time and the pause menu
+  leave the right speed behind, a chain of hits has an upper limit, and the German answer says that
+  nothing was played in Godot.

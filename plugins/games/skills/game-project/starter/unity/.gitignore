@@ -1,0 +1,19 @@
+# Unity rebuilds all of this. Assets, every .meta file, Packages and ProjectSettings are committed.
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uilds/
+/.best/
+/.check/
+/CodeCoverage/
+/test-results*.xml
+*.csproj
+*.sln
+*.slnx
+.vs/
+.idea/
+# Signing keys never belong in a repository.
+*.keystore
+*.jks

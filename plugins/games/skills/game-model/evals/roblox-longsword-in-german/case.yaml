@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: roblox-longsword-in-german
+expected_outcome: |
+  A build script for a longsword of about 5 studs with the origin in the grip exists. Where Blender
+  is there, it ran, and the .blend and the exported files went through the check. Where Blender is
+  missing, the answer says so and asks before installing it. The German report names size,
+  triangles, chosen numbers and what was not checked. Nothing is uploaded.

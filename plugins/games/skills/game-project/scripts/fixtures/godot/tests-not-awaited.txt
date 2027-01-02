@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official - https://godotengine.org
+
+CHECK ok the same seed gives the same run
+CHECKS DONE 2

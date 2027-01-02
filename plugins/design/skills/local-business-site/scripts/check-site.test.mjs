@@ -4,7 +4,12 @@
 // Needs:  Node 18 or later.
 
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { check, phoneShown, timeShown } from "./check-site.mjs";
 
 const business = {
@@ -81,4 +86,22 @@ test("a page with neither address nor phone passes only while both are open plac
   const missing = "no JSON-LD node with the business's address or telephone";
   assert.ok(!check(page(rest, open)).problems.includes(missing));
   assert.ok(check(page(rest, open.replace("[TODO PHONE", "[X"))).problems.includes(missing));
+});
+
+test("started through a link it does the same as started directly", () => {
+  const dir = mkdtempSync(join(tmpdir(), "link-test-"));
+  try {
+    const here = fileURLToPath(new URL(".", import.meta.url));
+    symlinkSync(here, join(dir, "linked"), "junction");
+    const run = (folder) => {
+      const script = join(folder, "check-site.mjs");
+      const { status, stderr } = spawnSync(process.execPath, [script], { encoding: "utf8" });
+      return { status, stderr };
+    };
+    const direct = run(here);
+    assert.equal(direct.status, 2);
+    assert.deepEqual(run(join(dir, "linked")), direct);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

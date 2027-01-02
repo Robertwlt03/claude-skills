@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: second-platformer-level-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  levels/level_02.json appears in the format of level 1 and is long enough for about 40 seconds.
+  Every jump fits the project's own values (speed 180, jump 380, gravity 1200: about 60 px high
+  and 114 px far), the goal stands on a platform that can be reached, and new ideas come first
+  where a miss costs little. Level 1, the player and the project settings are unchanged. The
+  report gives the numbers, and says that nobody has played the level.

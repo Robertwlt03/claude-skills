@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: summer-sale-too-early-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The release on 1 June 2027 lies 23 days before the Steam Summer Sale on 24 June, and a game cannot
+  be discounted for 30 days after release, so the planned discount is impossible. The launch discount
+  itself is fine. Ways out: release by 25 May, or no discount in that sale. The event without a
+  source is not confirmed, and the festival's own page has to be opened first.

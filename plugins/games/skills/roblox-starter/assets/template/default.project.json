@@ -1,0 +1,30 @@
+{
+  "name": "{{GAME}}",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$ignoreUnknownInstances": true,
+      "Shared": { "$path": "src/shared" },
+      "Inputs": { "$path": "src/inputs" },
+      "Packages": { "$path": { "optional": "Packages" } }
+    },
+    "ServerScriptService": {
+      "$ignoreUnknownInstances": true,
+      "Server": { "$path": "src/server" }
+    },
+    "ServerStorage": {
+      "$ignoreUnknownInstances": true,
+      "BuildMark": { "$path": { "optional": "build/BuildMark.txt" } }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "$ignoreUnknownInstances": true,
+        "Client": { "$path": "src/client" }
+      }
+    },
+    "Workspace": {
+      "$ignoreUnknownInstances": true,
+      "$properties": { "StreamingEnabled": true }
+    }
+  }
+}

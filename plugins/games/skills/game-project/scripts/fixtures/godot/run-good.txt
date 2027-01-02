@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official - https://godotengine.org
+OpenGL API 3.3.0 - Compatibility - Using Device: Dummy
+
+GAME READY

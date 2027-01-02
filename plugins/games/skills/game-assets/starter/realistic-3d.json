@@ -1,0 +1,23 @@
+{
+  "about": "Starting values from judgment. Replace them with what your approved files measure.",
+  "version": 1,
+  "folder": "export",
+  "approved": [],
+  "names": "^[a-zA-Z0-9_]+\\.[a-z0-9]+$",
+  "palette": ["#26241f", "#4d4a42", "#77736a", "#a8a296", "#d8d3c6", "#3f4a35", "#6b5440",
+    "#8a6f52", "#4a5a66"],
+  "pictures": [
+    { "match": "icons/**", "sizes": [[128, 128], [256, 256]], "alpha": "soft",
+      "colors": { "maxDistance": 10, "maxShare": 0.1 } },
+    { "match": "textures/**/*_basecolor.png", "sizes": [[1024, 1024], [2048, 2048]],
+      "alpha": "none", "colors": { "maxDistance": 18, "maxShare": 0.15 }, "tiles": "both" }
+  ],
+  "sounds": [
+    { "match": "sfx/**", "rate": 48000, "channels": 1, "maxPeak": -1,
+      "loudest": { "target": -20, "tolerance": 6 } },
+    { "match": "ambience/**", "rate": 48000, "maxPeak": -1, "loop": true,
+      "loudness": { "target": -32, "tolerance": 2 } },
+    { "match": "music/**", "rate": 48000, "channels": 2, "maxPeak": -1, "loop": true,
+      "loudness": { "target": -22, "tolerance": 1 } }
+  ]
+}

@@ -9,8 +9,8 @@
 // not a full HTML parser, so a deck in another structure needs its own check. Chart text inside
 // an <svg> is not counted as on-screen words; table cells are.
 
-import { readFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const WORDS_PER_MINUTE = 130; // speaking pace for notes read aloud
 const MINUTES_PER_SLIDE = 1.5; // live talk, used when a slide has no notes
@@ -95,6 +95,9 @@ function main(args) {
   return problems.length ? 1 : 0;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+// Real paths, because the folder of the skill may be reached through a link.
+const started = process.argv[1];
+const self = realpathSync(fileURLToPath(import.meta.url));
+if (started && existsSync(started) && realpathSync(started) === self) {
   process.exitCode = main(process.argv.slice(2));
 }
