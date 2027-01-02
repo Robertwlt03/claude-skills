@@ -4,10 +4,12 @@
 // Needs:  Node 18 or later.
 
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { scan } from "./scan.mjs";
 
 const created = [];
@@ -96,4 +98,22 @@ test("a symbolic link is listed, not followed", () => {
   const root = folder({ "README.md": "Hello\n" });
   symlinkSync("/etc/hosts", join(root, "data"));
   assert.deepEqual(scan(root).summary.links, ["data -> /etc/hosts"]);
+});
+
+test("started through a link it does the same as started directly", () => {
+  const dir = mkdtempSync(join(tmpdir(), "link-test-"));
+  try {
+    const here = fileURLToPath(new URL(".", import.meta.url));
+    symlinkSync(here, join(dir, "linked"), "junction");
+    const run = (folder) => {
+      const script = join(folder, "scan.mjs");
+      const { status, stderr } = spawnSync(process.execPath, [script], { encoding: "utf8" });
+      return { status, stderr };
+    };
+    const direct = run(here);
+    assert.equal(direct.status, 2);
+    assert.deepEqual(run(join(dir, "linked")), direct);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
