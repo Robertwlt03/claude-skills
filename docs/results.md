@@ -113,7 +113,9 @@ are from version 0.7.0. `conversion-copy` ran the olive oil case twice more late
 ## Not measured yet
 
 - **No stored result at all:** `code-cleanup`, `ui-polish`, `brand-kit`, `image-prompts`, `explainer-video`,
-  `social-carousel`, `link-digest`, `game-feel` and `roblox-starter`.
+  `social-carousel`, `link-digest`, `game-feel`, `roblox-starter`,
+  `game-slice`, `level-design`, `game-model`, `game-animation`, `game-ui`, `roblox-check`,
+  `game-setup`, `game-project`, `game-assets`, `game-playtest`, `game-launch` and `game-effects`.
 - **Tried, but not stored next to plain Claude:** `automation-blueprint`, `build-plan`, `skill-audit`, `skill-benchmark`,
   `artifact-page`, `charts`, `design-direction`, `diagram`, `legal-pages-de`, `plain-writing` and `topic-scan`.
 - **The short review since 0.8.1.** It now keeps a copy before it breaks a line. I have not run that version yet.

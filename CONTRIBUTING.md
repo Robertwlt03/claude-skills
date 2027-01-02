@@ -24,7 +24,9 @@ request you typed, the skill, the model and both answers. Leave out private data
 [results](docs/results.md).
 
 These skills have no stored test result yet, so a first report counts the most: `code-cleanup`, `ui-polish`, `brand-kit`,
-`image-prompts`, `explainer-video`, `social-carousel`, `link-digest`, `game-feel` and `roblox-starter`.
+`image-prompts`, `explainer-video`, `social-carousel`, `link-digest`, `game-feel`, `roblox-starter`,
+`game-slice`, `level-design`, `game-model`, `game-animation`, `game-ui`, `roblox-check`,
+`game-setup`, `game-project`, `game-assets`, `game-playtest`, `game-launch` and `game-effects`.
 
 ## Send a pull request
 
