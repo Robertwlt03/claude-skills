@@ -7,7 +7,7 @@
 // Start:  node check-site.mjs site/index.html
 // Needs:  Node 18 or later. Exit 0 when nothing fails, 1 when something does, 2 on bad input.
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -154,7 +154,10 @@ export function check(html, styles = "") {
   return { problems, placeholders };
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// Real paths, because the folder of the skill may be reached through a link.
+const started = process.argv[1];
+const self = realpathSync(fileURLToPath(import.meta.url));
+if (started && existsSync(started) && realpathSync(started) === self) {
   const [file] = process.argv.slice(2);
   if (!file) {
     console.error("usage: node check-site.mjs <page.html>");
