@@ -1,0 +1,8 @@
+Godot Engine v4.8.stable.official - https://godotengine.org
+OpenGL API 3.3.0 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4060
+
+SCRIPT ERROR: Parse Error: Expected expression after "=".
+          at: GDScript::reload (res://player.gd:6)
+ERROR: Failed to load script "res://player.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+exit code: 0

@@ -1,0 +1,6 @@
+file,source,author,license,url,ai_used,ai_tool,changes,checked_on,ok,ai_input_allowed
+art/export/sprites/hero.png,own,Sam,own work,,no,,,2026-12-10,yes,no
+art/export/sprites/chest.png,image generator,Sam,Apache-2.0,https://example.com/model,,,,2026-12-10,,
+art/export/sfx/hit.wav,Impact Pack,Kim Example,CC-BY-4.0,https://example.com/impact,no,,,2026-12-11,yes,yes
+art/export/sfx/coin.wav,Coin Pack,Kim Example,CC0,https://example.com/coin,no,,,2026-12-11,yes,yes
+art/export/music/theme.wav,Night Loops,Ola Example,CC BY-NC 4.0,https://example.com/night,no,,,2026-12-12,yes,no

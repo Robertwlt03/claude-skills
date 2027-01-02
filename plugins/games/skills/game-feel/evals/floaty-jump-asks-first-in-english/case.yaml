@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: floaty-jump-asks-first-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The camera follows at the same speed on every screen and looks as before at 60 frames a second.
+  Gravity and jump speed stay untouched: the answer proposes concrete values for a less floaty jump,
+  says that the jump gets shorter and the gaps of the level must be checked again, and asks first.

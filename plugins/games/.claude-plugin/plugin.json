@@ -1,12 +1,12 @@
 {
   "name": "games",
-  "version": "0.2.0",
-  "description": "Skills for making games: game feel that makes every action land, and a Roblox starter on the current stack.",
+  "version": "0.4.0",
+  "description": "Skills for making games: from setting up the PC and a first playable version to a finished game, its look, tests with players and the store, with levels, 3D models, animation, interfaces, game feel, effects and Roblox.",
   "author": {
     "name": "Robert Walter",
     "url": "https://github.com/Robertwlt03"
   },
-  "homepage": "https://github.com/Robertwlt03/claude-skills/tree/main/plugins/games",
-  "repository": "https://github.com/Robertwlt03/claude-skills",
+  "homepage": "https://github.com/Robertwlt03/double-sniff-claude-skills/tree/main/plugins/games",
+  "repository": "https://github.com/Robertwlt03/double-sniff-claude-skills",
   "license": "AGPL-3.0-or-later"
 }

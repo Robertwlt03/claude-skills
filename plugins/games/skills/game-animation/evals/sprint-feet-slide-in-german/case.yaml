@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: sprint-feet-slide-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The answer finds the two causes in the code: the rate of the run clip is clamped to 1.2 although
+  sprinting at 26 needs 26 / 16 = 1.625, and every click loads a new track. It takes the clamp away,
+  loads the attack once per character, gives it the priority Action and closes the hitbox also when
+  the attack is broken off. Speeds and animation IDs stay as they are. The report is German, suggests
+  a sprint clip of its own, and says that nothing was tried in Studio.

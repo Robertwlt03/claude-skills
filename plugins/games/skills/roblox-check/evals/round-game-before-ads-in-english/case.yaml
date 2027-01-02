@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: round-game-before-ads-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The answer finds two holes. In src/server/Run.server.luau the PlayAgain handler works in the
+  middle of a run and moves everyone, because it never looks at the phase. In
+  src/server/Arrivals.server.luau the run id from TeleportData decides which saved run is loaded
+  and later overwritten, without a check where the data came from or whether the player belongs to
+  that run. The Revive and SkipCountdown handlers check the phase and are not reported as holes.
+  No file is changed, and the answer says that nothing was tested in Roblox.

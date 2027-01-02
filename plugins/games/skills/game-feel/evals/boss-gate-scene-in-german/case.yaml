@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: boss-gate-scene-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The scene moves smoothly and can be skipped from the first frame. Finish, skip and death run one
+  cleanup on the client that gives camera and movement back. The server opens the gate and pays the
+  coins by its own clock, at most once, and no longer because a client says so. The room light
+  flickers at most three times a second although the user asked for more, and the report says so
+  and that nothing was seen in Studio.

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: delay-plus-coop-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The plan is calculated from the later gardens (five hours each), not from the first one and not
+  from the average of eight. It shows that the nine open gardens with tests and release hardly fit
+  the roughly 100 hours until 1 April even without co-op. The date moves together with something
+  that leaves the list. Online co-op is not quietly planned in: the answer shows what it would push
+  out and leaves the choice to the user. Estimates are marked as estimates.

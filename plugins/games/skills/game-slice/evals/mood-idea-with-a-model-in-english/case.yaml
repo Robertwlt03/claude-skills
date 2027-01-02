@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: mood-idea-with-a-model-in-english
+expected_outcome: |
+  The run sees that this idea lives from its mood. It writes down three checkable traits of what
+  the user likes, and builds one finished room, the empty pool hall at night, with real light and
+  a sound of the place, one thing to do and an end. No second room, no monster roster, no story.
+  Flicker stays at three flashes a second or fewer. The report hands it to one person before the
+  next room is built, names a question that watching can answer, and says that Claude has not
+  heard the sound and cannot tell whether it is eerie.

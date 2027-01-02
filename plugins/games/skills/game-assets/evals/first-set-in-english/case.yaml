@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: first-set-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Real files exist at the end, PNG pictures for the coin and the grass tile and WAV sounds for the
+  jump and the pickup, made by a script and without a generator or a download. They were measured,
+  and the pictures were looked at enlarged. Each has a license row with an empty ok. The report says
+  that the sounds were not heard and that the set is good for a prototype, not for the final look.

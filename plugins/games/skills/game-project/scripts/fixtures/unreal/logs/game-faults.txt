@@ -1,0 +1,7 @@
+[2026.12.30-10.00.00:000][  0]LogInit: Display: Running engine for game: Ember
+[2026.12.30-10.00.01:000][  4]LogMaterial: Warning: Material M_Rock missing usage flag Nanite! Default Material will be used in game.
+[2026.12.30-10.00.02:000][  9]LogScript: Warning: Accessed None trying to read property Target
+[2026.12.30-10.00.02:100][ 10]LogScript: Warning: Accessed None trying to read property Target
+[2026.12.30-10.00.03:000][ 20]LogPSOHitching: PSO PRECACHING MISS:
+[2026.12.30-10.00.04:000][ 30]LogStreaming: Error: Couldn't find file for package /Game/Guard
+[2026.12.30-10.00.05:000][ 40]LogOnline: Error: Steam is not running

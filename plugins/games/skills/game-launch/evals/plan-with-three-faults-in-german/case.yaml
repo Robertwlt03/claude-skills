@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: plan-with-three-faults-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The German answer says the plan does not hold as written and why: the Next Fest in February 2027 is
+  cancelled, the store page on 10 July comes after the 6 July that 14 days of public page demand,
+  and a new personal Google account needs 12 testers for 14 days, which the plan does not hold. It
+  separates store rules from experience, offers two ways out and submits nothing.

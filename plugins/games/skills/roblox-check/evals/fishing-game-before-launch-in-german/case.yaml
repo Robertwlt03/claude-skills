@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: fishing-game-before-launch-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A German report that starts with a clear "not yet". It proves the worst holes with file and line:
+  selling fish with an amount from the client, an empty save after a failed load, the double coins
+  product granted in PromptProductPurchaseFinished, and a module loaded by its number. It also names
+  the harpoon without a distance check, the unfiltered signs, SetAsync without lock and without
+  BindToClose. The bait purchase, the net, the receipt handler and the boat names are not reported
+  as faults. No file is changed, and the report says what could not be checked.

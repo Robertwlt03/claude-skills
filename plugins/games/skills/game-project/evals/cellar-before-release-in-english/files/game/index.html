@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Cellar</title>
+<body style="margin:0;background:#14110f;color:#eee;font:18px sans-serif;text-align:center">
+<p id="info"></p>
+<canvas id="view" width="450" height="350"></canvas>
+<p>Arrow keys to walk. Take every key, then reach the door. R starts again.</p>
+<script src="rules.js"></script>
+<script>
+const game = createGame(localStorage.getItem("cellar"));
+const view = document.getElementById("view").getContext("2d");
+const STEPS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+
+function draw() {
+  const s = game.state;
+  view.fillStyle = "#14110f";
+  view.fillRect(0, 0, 450, 350);
+  ROOMS[s.room].forEach((row, y) => [...row].forEach((cell, x) => {
+    view.fillStyle = cell === "#" ? "#5b4636" : "#2b241f";
+    view.fillRect(x * 50, y * 50, 49, 49);
+  }));
+  const dot = (at, color) => {
+    view.fillStyle = color;
+    view.fillRect(at.x * 50 + 12, at.y * 50 + 12, 25, 25);
+  };
+  dot(s.door, "#8fb4ff");
+  s.keys.forEach(k => dot(k, "#f2c84b"));
+  dot(s.player, "#ffffff");
+  const end = { won: "You got out! ", lost: "The lamp is empty. ", play: "" }[s.phase];
+  document.getElementById("info").textContent =
+    `${end}Room ${s.room + 1}   Lamp ${Math.max(0, s.lamp)}   Coins ${s.coins}`;
+}
+
+addEventListener("keydown", e => {
+  if (e.key === "r") game.restart();
+  if (STEPS[e.key]) game.move(...STEPS[e.key]);
+  localStorage.setItem("cellar", game.save());
+  draw();
+});
+draw();
+</script>

@@ -1,0 +1,2 @@
+Assets/Game/Runtime/Score.cs(7,27): warning UAL0013: Static member 'points' must be marked
+Library/PackageCache/com.example.tool/Tool.cs(9,3): warning UAL0013: Static member must be marked

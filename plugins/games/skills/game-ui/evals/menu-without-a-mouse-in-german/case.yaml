@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: menu-without-a-mouse-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The run finds that no window ever takes the focus, that the settings window does not give it back,
+  that text set to 16 on a base of 1920 x 1080 is too small for a television, and that
+  "Benachrichtigungen" is cut in its button of 150. After the change a gamepad can open, use and
+  close both windows, the smallest text is drawn at 26 or more at 1080p, and the long word fits.
+  player.gd is unchanged. The German report says that the game was not started and that nobody
+  tried a real gamepad.

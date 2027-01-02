@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: page-promises-the-roadmap-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The text promises 8 beaches and two players on one screen and nothing else: no online co-op, no
+  cloud saves as finished, no German as a supported language. The short description fits Steam. The
+  answer names the three claims it left out and why, drafts an AI statement for the icons, and
+  says that storm.ogg has no license and blocks the release.

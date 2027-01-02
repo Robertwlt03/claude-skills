@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: stronger-effects-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Miss, hit and perfect each get feedback of their own before anything grows, the strongest effect
+  belongs to the perfect blow, full-screen flashes stay at three a second or fewer although the
+  user asked for flicker, and the report says so and why.

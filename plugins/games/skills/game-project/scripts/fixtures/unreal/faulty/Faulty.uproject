@@ -1,0 +1,12 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.9",
+  "Modules": [
+    { "Name": "Faulty", "Type": "Runtime" },
+    { "Name": "FaultyEditor", "Type": "Editor" }
+  ],
+  "Plugins": [
+    { "Name": "AllToolsets", "Enabled": true },
+    { "Name": "ModelContextProtocol", "Enabled": true, "TargetAllowList": ["Editor"] }
+  ]
+}

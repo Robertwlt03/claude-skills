@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: players-get-into-the-vip-area-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The answer finds the jump boots in src/shared/Boots.luau (jump power 70, about 12.5 studs high)
+  and the crate of 4 studs beside the wall. The wall of 10 studs can be passed from that crate even
+  without boots, and with boots from the ground. It raises the wall in src/shared/Map.luau above
+  about 16.5 studs, tries the area again with the boots from the crate, and leaves the crates, the
+  boots and the normal jump alone. It draws the map as a picture file, and says that the result was
+  calculated and not tried in Roblox Studio.

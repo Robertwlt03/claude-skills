@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="GutTests" failures="1" tests="3" >
+    <testsuite name="tests/test_rules.gd" tests="3" failures="1" skipped="1" time="0.1" >
+        <testcase name="test_restart" assertions="1" status="pass" classname="tests/test_rules.gd" time="0.01" >
+        </testcase>
+        <testcase name="test_speed" assertions="1" status="fail" classname="tests/test_rules.gd" time="0.01" >
+            <failure message="failed"><![CDATA[[480] expected to equal [470]
+      at line 31]]></failure>
+        </testcase>
+        <testcase name="test_later" assertions="0" status="pending" classname="tests/test_rules.gd" time="0.0" >
+            <skipped message="pending"><![CDATA[not yet]]></skipped>
+        </testcase>
+    </testsuite>
+</testsuites>

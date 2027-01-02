@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: roblox-hat-limits-in-german
+expected_outcome: |
+  A build script for a top hat as a rigid Roblox accessory exists: one closed mesh with at most 4,000
+  triangles, an attachment whose name ends in _Att, and a size inside the limits for the normal body
+  (1.87 wide, 2.5 high, 1.87 deep). The German answer names these limits and says that Roblox's own
+  validation in Studio has not run.

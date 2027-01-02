@@ -1,0 +1,16 @@
+tester,event,minute
+K1,lantern_seen,2
+K1,lantern_used,2
+K2,lantern_seen,2
+K2,lantern_used,4
+K3,lantern_seen,2
+K3,quit_cellar,6
+K4,lantern_seen,3
+K4,quit_cellar,7
+K5,lantern_seen,2
+K5,quit_cellar,5
+K6,lantern_seen,1
+K6,lantern_used,2
+K7,lantern_seen,2
+K7,quit_cellar,8
+K8,start,0

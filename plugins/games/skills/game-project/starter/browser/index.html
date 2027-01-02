@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lights</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { height: 100%; margin: 0; overflow: hidden; background: #10131c; color: #f4f1e8; }
+  body {
+    box-sizing: border-box; display: grid; grid-template-rows: auto 1fr; justify-items: center;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+    font: 1.125rem/1.4 system-ui, sans-serif;
+    touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  #status { min-height: 2.8em; margin: 0; padding: .5rem 1rem; text-align: center; }
+  canvas { width: min(100%, calc((100dvh - 6rem) * 16 / 9)); aspect-ratio: 16 / 9; }
+</style>
+</head>
+<body>
+<p id="status" role="status">Loading</p>
+<canvas id="field" aria-label="The playing field"></canvas>
+<script>
+  if (location.protocol === 'file:') {
+    document.getElementById('status').textContent =
+      'Start the game with "node serve.mjs" and open the address it prints.';
+  }
+</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

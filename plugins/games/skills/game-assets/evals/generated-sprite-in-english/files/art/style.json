@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "folder": "export",
+  "approved": [
+    "sprites/hero.png"
+  ],
+  "palette": [
+    "#16130f",
+    "#3b3a4f",
+    "#5d6a7d",
+    "#9fb0b8",
+    "#eceadf",
+    "#5b3a29",
+    "#9a6240",
+    "#d8a25e",
+    "#2f5d3a",
+    "#6aa84f",
+    "#b8d86b",
+    "#2c5f8a",
+    "#57a5d8",
+    "#8c2f39",
+    "#e4572e",
+    "#ffc53d"
+  ],
+  "pictures": [
+    {
+      "match": "sprites/**",
+      "multipleOf": 16,
+      "alpha": "hard",
+      "colors": "exact",
+      "pixelSize": 1,
+      "outline": {
+        "color": "#16130f",
+        "width": 1
+      },
+      "ground": "#5d6a7d",
+      "minLightnessGap": 25
+    }
+  ]
+}

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Tide</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1d2b33; }
+  canvas { display: block; width: 100vw; height: 100dvh; object-fit: contain; touch-action: none; }
+  #tuning { position: fixed; inset: 8px 8px auto auto; width: 300px;
+    max-height: calc(100dvh - 40px); overflow: auto; padding: 12px;
+    background: #1d2b33; color: #fff7e6;
+    font: 14px/1.4 system-ui, sans-serif; }
+  #tuning label { display: block; margin-bottom: 8px; }
+  #tuning input, #tuning textarea { box-sizing: border-box; width: 100%; font-size: 14px; }
+  #tuning button { min-height: 44px; margin-right: 8px; font-size: 14px; }
+</style>
+<canvas id="view" width="640" height="360" aria-label="Low Tide, a small game"></canvas>
+
+<!-- The rules: no page, no drawing, no clock, no Math.random. play-check.mjs runs this part. -->
+<script id="rules">
+  // Change the numbers here, or try one without editing: index.html?walkSpeed=120&seed=7
+  const TUNING = {
+    walkSpeed: 105,     // px per second with empty hands
+    loadSlowdown: 0.28, // share added to the walking time per shell carried
+    shellsToWin: 10,    // shells in the boat
+    shellsOnBeach: 4,   // shells lying around at a time
+    waveEvery: 2.6,     // seconds between two waves
+    waveWarning: 1.1,   // seconds the line is shown before the water comes
+    waveSpeed: 210,     // px per second, in and out
+    waveNear: 215,      // px from the left: the weakest first wave
+    waveFar: 110,       // px from the left: the strongest first wave
+    tideRise: 5,        // px every wave reaches further than the one before
+  };
+  const TICK = 1 / 60;       // seconds, the only step the rules ever take
+  const LONGEST_FRAME = 0.25; // seconds, so a hidden tab does not play on
+  const BEACH = { width: 320, height: 180, boat: 28, sea: 306, body: 6 };
+
+  function randomFrom(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), a | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function createGame({ seed = 1, tuning = {} } = {}) {
+    const tune = { ...TUNING, ...tuning };
+    // What the last frame did, for sound and drawing. Not part of the state: it lasts one frame.
+    // `tuning` is the table this game plays with; the panel changes it, a restart keeps it.
+    const game = { state: null, events: [], tuning: tune };
+    let random, rest, held, pressed;
+
+    function newShell() {
+      return { x: 120 + random() * 170, y: 16 + random() * (BEACH.height - 32) };
+    }
+
+    function reset(newSeed) {
+      random = randomFrom(newSeed);
+      rest = 0;
+      held = { x: 0, y: 0 };
+      pressed = false;
+      game.state = {
+        phase: "ready", time: 0, stored: 0,
+        player: { x: 150, y: 90, load: 0 },
+        sea: { x: BEACH.sea, phase: "calm", left: tune.waveEvery, reach: BEACH.sea, waves: 0 },
+        shells: Array.from({ length: tune.shellsOnBeach }, newShell),
+      };
+    }
+
+    function moveSea(sea) {
+      sea.left -= TICK;
+      if (sea.phase === "calm" && sea.left <= 0) {
+        const strength = tune.waveNear + random() * (tune.waveFar - tune.waveNear);
+        sea.reach = Math.max(0, strength - tune.tideRise * sea.waves);
+        sea.waves += 1;
+        sea.phase = "warning";
+        sea.left = tune.waveWarning;
+        game.events.push("warning");
+      } else if (sea.phase === "warning" && sea.left <= 0) {
+        sea.phase = "in";
+      } else if (sea.phase === "in") {
+        sea.x = Math.max(sea.reach, sea.x - tune.waveSpeed * TICK);
+        if (sea.x === sea.reach) sea.phase = "out";
+      } else if (sea.phase === "out") {
+        sea.x = Math.min(BEACH.sea, sea.x + tune.waveSpeed * TICK);
+        if (sea.x === BEACH.sea) Object.assign(sea, { phase: "calm", left: tune.waveEvery });
+      }
+    }
+
+    function movePlayer(player) {
+      const length = Math.max(1, Math.hypot(held.x, held.y));
+      const step = (tune.walkSpeed * TICK) / (1 + tune.loadSlowdown * player.load) / length;
+      const { body, sea, height } = BEACH;
+      player.x = Math.min(sea - body, Math.max(body, player.x + held.x * step));
+      player.y = Math.min(height - body, Math.max(body, player.y + held.y * step));
+    }
+
+    function collect(state) {
+      const { player } = state;
+      state.shells.forEach((shell, i) => {
+        if (Math.hypot(shell.x - player.x, shell.y - player.y) > BEACH.body * 2) return;
+        player.load += 1;
+        state.shells[i] = newShell();
+        game.events.push("pickup");
+      });
+      if (player.load > 0 && player.x <= BEACH.boat + BEACH.body) {
+        state.stored = Math.min(tune.shellsToWin, state.stored + player.load);
+        player.load = 0;
+        game.events.push("stored");
+      }
+    }
+
+    function tick() {
+      const { state } = game;
+      if (state.phase === "ready" && pressed) state.phase = "play";
+      pressed = false;
+      if (state.phase !== "play") return;
+      state.time += TICK;
+      movePlayer(state.player);
+      moveSea(state.sea);
+      collect(state);
+      if (state.stored >= tune.shellsToWin) state.phase = "won";
+      else if (state.player.x + BEACH.body > state.sea.x) state.phase = "lost";
+      if (state.phase !== "play") game.events.push(state.phase);
+    }
+
+    game.step = (seconds) => {
+      rest += Math.min(seconds, LONGEST_FRAME);
+      if (rest >= TICK) game.events = [];
+      while (rest >= TICK) {
+        rest -= TICK;
+        tick();
+      }
+    };
+    game.input = (name, value) => {
+      if (name === "go") pressed ||= value === true; // kept until a tick has used it
+      else if (name in held) held[name] = Math.max(-1, Math.min(1, Number(value) || 0));
+    };
+    game.restart = ({ seed: next = seed + 1 } = {}) => {
+      seed = next;
+      reset(seed);
+    };
+    reset(seed);
+    return game;
+  }
+</script>
+
+<!-- The page: input, drawing, sound. It reads the state and never changes it. -->
+<script>
+  const view = document.getElementById("view");
+  const ink = view.getContext("2d");
+  const asked = new URLSearchParams(location.search);
+  const tuning = { ...TUNING };
+  for (const [name, value] of asked) {
+    if (name in tuning && Number.isFinite(Number(value))) tuning[name] = Number(value);
+  }
+  const seed = Number(asked.get("seed")) || Math.floor(Math.random() * 1e9);
+  const game = window.game = createGame({ seed, tuning });
+  const table = game.tuning;
+
+  const KEYS = { ArrowLeft: ["x", -1], KeyA: ["x", -1], ArrowRight: ["x", 1], KeyD: ["x", 1],
+    ArrowUp: ["y", -1], KeyW: ["y", -1], ArrowDown: ["y", 1], KeyS: ["y", 1] };
+  const down = new Set();
+  let drag = null, padWasDown = false, paused = false, last = 0, ended = 0, sound = null;
+  let muted = false;
+
+  // Every device ends up here: one press starts, resumes or restarts.
+  function press() {
+    sound ??= new AudioContext(); // browsers allow sound only after an input
+    sound.resume();
+    if (paused) {
+      paused = false;
+    } else if (game.state.phase === "won" || game.state.phase === "lost") {
+      if (performance.now() - ended < 400) return; // a key from the last second of play
+      game.restart();
+    }
+    game.input("go", true);
+  }
+
+  function pause() {
+    down.clear();
+    drag = null;
+    if (game.state.phase === "play") paused = true;
+    sound?.suspend();
+  }
+
+  addEventListener("keydown", (event) => {
+    if (event.code in KEYS || event.code === "Space") event.preventDefault();
+    if (event.repeat) return;
+    if (event.code === "KeyM") { muted = !muted; return; }
+    if (event.code === "KeyT") { togglePanel(); return; }
+    if (event.code === "Escape") { pause(); return; }
+    down.add(event.code);
+    press();
+  });
+  addEventListener("keyup", (event) => down.delete(event.code));
+  view.addEventListener("pointerdown", (event) => {
+    drag = { x: event.clientX, y: event.clientY, dx: 0, dy: 0 };
+    press();
+  });
+  addEventListener("pointermove", (event) => {
+    if (!drag) return;
+    drag.dx = (event.clientX - drag.x) / 40; // 40 px of finger travel is full speed
+    drag.dy = (event.clientY - drag.y) / 40;
+  });
+  for (const name of ["pointerup", "pointercancel"]) addEventListener(name, () => { drag = null; });
+  addEventListener("blur", pause);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+
+  function readDevices() {
+    let x = 0, y = 0;
+    for (const code of down) {
+      const [axis, value] = KEYS[code] ?? [];
+      if (axis === "x") x += value;
+      if (axis === "y") y += value;
+    }
+    if (drag) [x, y] = [drag.dx, drag.dy];
+    const pad = navigator.getGamepads?.().find((found) => found?.connected);
+    if (pad) {
+      const [padX, padY] = pad.axes;
+      if (Math.hypot(padX, padY) > 0.2) [x, y] = [padX, padY];
+      const isDown = pad.buttons.some((button) => button.pressed);
+      if (isDown && !padWasDown) press();
+      padWasDown = isDown;
+    }
+    game.input("x", x);
+    game.input("y", y);
+  }
+
+  const NOTES = { warning: 220, pickup: 660, stored: 880, lost: 110, won: 1175 }; // Hz
+  function playSound(name) {
+    if (!sound || muted) return;
+    const tone = sound.createOscillator(), volume = sound.createGain(), now = sound.currentTime;
+    tone.frequency.value = NOTES[name];
+    volume.gain.setValueAtTime(0.08, now);
+    volume.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    tone.connect(volume).connect(sound.destination);
+    tone.start(now);
+    tone.stop(now + 0.2);
+  }
+
+  const box = (color, x, y, w, h) => { ink.fillStyle = color; ink.fillRect(x, y, w, h); };
+  function text(line, y, size) {
+    box("#fff7e6", 30, y - size - 2, 260, size * 1.5 + 2); // readable on sand and on water
+    ink.font = `bold ${size}px system-ui, sans-serif`;
+    ink.fillStyle = "#1d2b33";
+    ink.fillText(line, 160, y);
+  }
+
+  function draw({ phase, player, sea, shells, stored }) {
+    ink.setTransform(2, 0, 0, 2, 0, 0);
+    ink.textAlign = "center";
+    box("#e9d3a1", 0, 0, 320, 180);
+    box("#8a5a3b", 0, 0, BEACH.boat, 180);
+    for (let i = 0; i < table.shellsToWin; i += 1) {
+      box(i < stored ? "#fff7e6" : "#6d4630", 9, 164 - i * 15, 10, 10);
+    }
+    if (sea.phase === "warning" || sea.phase === "in") {
+      box("rgba(31, 111, 139, 0.25)", sea.reach, 0, 320 - sea.reach, 180);
+      box("#1f6f8b", sea.reach, 0, 2, 180);
+    }
+    for (const shell of shells) box("#fff7e6", shell.x - 4, shell.y - 4, 8, 8);
+    box("#1f6f8b", sea.x, 0, 320 - sea.x, 180);
+    box("#d1495b", player.x - 6, player.y - 6, 12, 12);
+    for (let i = 0; i < player.load; i += 1) {
+      box("#fff7e6", player.x - 3, player.y - 13 - i * 7, 6, 6);
+    }
+    if (phase === "ready") {
+      text(`Carry ${table.shellsToWin} shells to the boat`, 60, 16);
+      text("Keep out of the water. Arrows, drag or stick.", 80, 10);
+    }
+    if (phase === "lost") text("The sea got you. Press to try again.", 80, 14);
+    if (phase === "won") text(`All aboard in ${game.state.time.toFixed(1)} s. Again?`, 80, 14);
+    if (paused) text("Paused. Press to go on.", 80, 14);
+  }
+
+  function frame(now) {
+    const seconds = Math.max(0, (now - last) / 1000);
+    last = now;
+    readDevices();
+    if (!paused) {
+      const before = game.events;
+      const { phase } = game.state;
+      game.step(seconds);
+      if (game.events !== before) game.events.forEach(playSound);
+      if (phase === "play" && game.state.phase !== "play") ended = now;
+    }
+    draw(game.state);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+
+<!-- Tuning by hand: key T, or index.html?tune. Only for the one who builds: take it out, with its
+     key and its styles, before strangers play. It knows nothing about this game but the table. -->
+<script>
+  // The text behind a number in the table, such as "px per second with empty hands".
+  function meaningOf(name) {
+    const line = new RegExp(`\\b${name}:.*?//\\s*(.*)`);
+    return line.exec(document.getElementById("rules").textContent)?.[1] ?? "";
+  }
+
+  function changedLines() {
+    return Object.keys(TUNING).filter((name) => game.tuning[name] !== TUNING[name])
+      .map((name) => `${name}: ${game.tuning[name]}, // was ${TUNING[name]}`).join("\n");
+  }
+
+  // One slider per number, from half to double the value in the table.
+  function sliderFor(name, showChanges) {
+    const label = document.createElement("label"), slider = document.createElement("input");
+    const caption = document.createElement("span");
+    const normal = TUNING[name];
+    const isCount = Number.isInteger(normal) && Math.abs(normal) < 20;
+    const write = () => {
+      caption.textContent = `${name} ${game.tuning[name]}: ${meaningOf(name)}`;
+    };
+    Object.assign(slider, { type: "range", min: 50, max: 200, step: 5 }); // percent of the table
+    slider.value = String((game.tuning[name] / normal) * 100);
+    slider.addEventListener("input", () => {
+      const value = (normal * slider.value) / 100;
+      game.tuning[name] = isCount ? Math.round(value) : Number(value.toPrecision(3));
+      write();
+      showChanges();
+    });
+    slider.addEventListener("pointerup", () => slider.blur()); // gives the arrow keys back
+    write();
+    label.append(caption, slider);
+    return label;
+  }
+
+  function togglePanel() {
+    const open = document.getElementById("tuning");
+    if (open) { open.remove(); return; }
+    const panel = document.createElement("section"), changes = document.createElement("textarea");
+    const copy = document.createElement("button"), close = document.createElement("button");
+    const showChanges = () => { changes.value = changedLines(); };
+    panel.id = "tuning";
+    panel.append("Numbers for the start of a round count from the next restart.");
+    changes.readOnly = true;
+    changes.rows = 4;
+    changes.setAttribute("aria-label", "Changed values");
+    copy.textContent = "Copy changes";
+    copy.addEventListener("click", async () => {
+      changes.select(); // stays selected where the browser does not let a page copy
+      await navigator.clipboard?.writeText(changes.value).catch(() => {});
+    });
+    close.textContent = "Close";
+    close.addEventListener("click", togglePanel);
+    // Keys on a slider are not meant for the game.
+    panel.addEventListener("keydown", (event) => event.stopPropagation());
+    for (const name of Object.keys(TUNING)) panel.append(sliderFor(name, showChanges));
+    panel.append(changes, copy, close);
+    document.body.append(panel);
+    showChanges();
+  }
+  if (asked.has("tune")) togglePanel();
+</script>
+</html>

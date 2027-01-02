@@ -1,0 +1,11 @@
+/build/
+/Packages/
+/DevPackages/
+/ServerPackages/
+/globalTypes.d.luau
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+.env
+.DS_Store

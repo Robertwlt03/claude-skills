@@ -1,0 +1,15 @@
+{
+  "name": "arena",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" }
+    },
+    "StarterPlayer": {
+      "$properties": { "CharacterWalkSpeed": 16 },
+      "StarterCharacterScripts": {
+        "Moves": { "$path": "src/client/Moves.client.luau" }
+      }
+    }
+  }
+}

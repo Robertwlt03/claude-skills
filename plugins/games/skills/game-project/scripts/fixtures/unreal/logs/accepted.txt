@@ -1,0 +1,2 @@
+# Lines that are known to be harmless.
+Steam is not running # started without the Steam client on purpose

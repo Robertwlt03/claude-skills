@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: mushy-hammer-sprite-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The answer finds two causes by measuring: all six pictures of the attack last 100 ms, and in its
+  third picture the hero stands three pixels too high. It makes the wind-up and the picture after
+  the contact longer and the blow shorter, moves the third picture down without touching hero.png,
+  and gives control back before the end of the swing. The hit still falls on picture four. It names
+  the time of the contact before and after, and says that nobody has watched it in the game yet.

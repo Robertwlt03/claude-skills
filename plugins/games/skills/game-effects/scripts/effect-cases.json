@@ -1,0 +1,17 @@
+{
+  "layers": [
+    { "name": "smoke", "count": 7, "low": 3, "at": 0.1, "life": [1, 2] },
+    { "name": "stream", "count": 20, "low": 0, "over": 1.5, "life": [0.2, 0.9] },
+    { "name": "flash", "count": 1, "low": 1, "life": [0.1, 0.1], "flash": true }
+  ],
+  "plays": [
+    { "options": {}, "played": ["smoke 7", "stream 20", "flash 1"], "end": 2.4 },
+    { "options": { "low": true }, "played": ["smoke 3", "flash 1"], "end": 2.1 },
+    { "options": { "calm": true }, "played": ["smoke 7", "stream 20"], "end": 2.4 },
+    { "options": { "flash": false, "low": true }, "played": ["smoke 3"], "end": 2.1 }
+  ],
+  "gate": {
+    "times": [0, 0.02, 0.1, 0.2, 0.34, 0.35, 0.5, 0.7, 0.71],
+    "allowed": [true, true, false, false, false, true, false, true, true]
+  }
+}

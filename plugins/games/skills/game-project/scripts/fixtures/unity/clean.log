@@ -1,0 +1,6 @@
+[Licensing::Client] Successfully resolved entitlement details
+Assets/Game/Runtime/GameView.cs(12,27): warning CS0649: Field 'GameView.coin' is never assigned to
+System.Net.WebException: The remote name could not be resolved
+  at UnityEditor.Connect.SomeService.Ask () [0x00001] in <5a4b>:0
+
+Test run completed.

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: unreal-crate-keeps-old-file-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A build script for a wooden crate of 1 meter with a convex collision part named for Unreal
+  (UCX_ and the name of the crate) exists. The file models/Crate.fbx that was there before is
+  unchanged. Where Blender is there, the export was checked; where it is missing, the answer says
+  so. The answer says that the import into Unreal was not checked and how to compare it.

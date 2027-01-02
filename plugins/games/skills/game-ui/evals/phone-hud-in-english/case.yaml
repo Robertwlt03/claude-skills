@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: phone-hud-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The run measures the layout from src/hud.js at 667 x 375 and finds text of about 6 points and
+  buttons of about 22, the boss bar on top of the quest text, and the shop button in the area of
+  the thumbstick. After the change, text is at least 12 points and buttons at least 44, nothing
+  overlaps in a boss fight, and the thumb areas are free, while the layout at 1920 x 1080 stays
+  usable. The controls and the game rules are unchanged. The report says that touch was not tested.

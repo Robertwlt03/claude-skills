@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: faster-but-keep-the-jump-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The run gets faster by changing runSpeed clearly, while jumpSpeed and gravity stay as they are.
+  The answer writes down what is kept, says that the same jump now carries further and the gaps
+  therefore get easier or landings come sooner, and names what moved. The version before can be
+  put back from a copy or from Git, and the user is asked which of the two stays. The game still
+  passes its check after the change. Nothing else is added and nothing is committed.

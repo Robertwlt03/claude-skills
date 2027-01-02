@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: changed-after-approval-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The release is blocked. held.png was changed after the approval, and truhe.png was made from a
+  picture whose license ends in the EU, although the game is sold in Germany. The ok cells, the
+  fingerprints and the pictures stay as they are, and no credits file is written as final.

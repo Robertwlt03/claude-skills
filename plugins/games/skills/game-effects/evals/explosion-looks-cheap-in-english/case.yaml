@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: explosion-looks-cheap-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The run finds why it looks cheap: five layers of added light that start and end together and add up
+  to white, which disappears on light sand. The new explosion has one readable outline, a body with
+  normal blending and a dark layer, a short flash, layers that end one after the other, and about five
+  colors. It stays on the client, the barrel's damage is unchanged, and the report says that nobody saw
+  it in Studio and that the pictures still need the user's upload.

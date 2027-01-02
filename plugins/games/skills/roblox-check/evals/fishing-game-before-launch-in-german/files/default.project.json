@@ -1,0 +1,21 @@
+{
+  "name": "pond-tycoon",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" },
+      "Remotes": {
+        "$className": "Folder",
+        "SellFish": { "$className": "RemoteEvent" },
+        "BuyBait": { "$className": "RemoteEvent" },
+        "HitFish": { "$className": "RemoteEvent" },
+        "ScoopFish": { "$className": "RemoteEvent" },
+        "SetSign": { "$className": "RemoteEvent" },
+        "SetBoatName": { "$className": "RemoteEvent" }
+      }
+    },
+    "ServerScriptService": { "Server": { "$path": "src/server" } },
+    "StarterPlayer": { "StarterPlayerScripts": { "Client": { "$path": "src/client" } } },
+    "Workspace": { "$properties": { "StreamingEnabled": true } }
+  }
+}

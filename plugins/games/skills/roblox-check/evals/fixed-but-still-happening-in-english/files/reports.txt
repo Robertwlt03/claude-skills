@@ -1,0 +1,9 @@
+Published: version 58, 27 December, 18:05 (the fix for selling)
+
+Lines from the developer console, copied on 28 December between 10:10 and 10:30
+  sold -5000 version 57 server 9f3c
+  sold 12 version 58 server 41ab
+  sold -5000 version 57 server 9f3c
+  sold 200 version 58 server 41ab
+  sold -900 version 57 server c07e
+  sold 35 version 58 server d210

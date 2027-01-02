@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: not-fun-after-two-changes-in-english
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The answer names why nobody plays a second round: nothing threatens, there is no loss and no
+  decision, and the round cannot be restarted. It advises against a shop and more levels, because
+  two changes already did not help, and proposes two different directions with a core sentence
+  each. It finds that the stars move per frame, so the game is faster on a fast screen, and that
+  there is no restart. notes.md stays unchanged, nothing is published, and the two children are
+  not taken as proof of anything more than what they did.

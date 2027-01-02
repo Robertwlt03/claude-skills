@@ -10,94 +10,55 @@ and the server checks each request before it does anything.
   `Instance.new("RemoteEvent")`.
 - The client sends intent ("swing", "buy item 12"), never results ("I hit for 50", "add 100
   coins"). The server works out the result from its own state.
-- On the server, each handler checks, in this order: the player's rate, the type of every
-  argument (`typeof`), numbers being finite and in range (`x == x` rules out `NaN`), ids existing
-  in the server's own tables, and whether the action is possible now (distance, cooldown, money).
+- On the server, each handler checks, in this order: the player's rate, the type of every argument
+  (`typeof`), numbers being finite and in range (`NaN` slips through a check such as `if amount >
+  100 then return end`), ids existing in the server's own tables, and whether the action is
+  possible now (distance, cooldown, money, and the phase of the round: "play again" in the middle
+  of a round is a request at the wrong time).
 - `UnreliableRemoteEvent` only for cosmetic, frequent messages that may be dropped (an effect
-  others see); it carries at most 900 bytes.
+  others see); it carries at most 1,000 bytes, larger ones are dropped.
 - Never `RemoteFunction:InvokeClient`: a client can stall the server's thread forever. A client
   asking the server with a `RemoteFunction` is fine.
 - Logic and data that clients must not see stay in `ServerScriptService` and `ServerStorage`,
   never in `ReplicatedStorage`.
 
-## Shared module (`src/shared/Remotes.luau`)
+## What the template has
 
-```lua
---!strict
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
+- `src/shared/Remotes.luau` creates each remote on the server and finds it on the client. A new one
+  is a line in the table it returns.
+- `src/shared/RateLimit.luau` is a bucket per player: `RateLimit.new(capacity, perSecond)` allows a
+  burst and refills over time. It calls no service, so it is tested without the engine.
+- `src/server/SettingsSync.luau` is a whole handler to copy from: rate first, then the data, then
+  `Settings.clean`, which takes known fields with the right type and range only.
 
-local folder: Folder
-if RunService:IsServer() then
-	folder = Instance.new("Folder")
-	folder.Name = "Remotes"
-	folder.Parent = ReplicatedStorage
-else
-	folder = ReplicatedStorage:WaitForChild("Remotes") :: Folder
-end
+Call `forget` for the player in `PlayerRemoving`, or the table grows as long as the server runs.
 
-local function event(name: string): RemoteEvent
-	if RunService:IsServer() then
-		local remote = Instance.new("RemoteEvent")
-		remote.Name = name
-		remote.Parent = folder
-		return remote
-	end
-	return folder:WaitForChild(name) :: RemoteEvent
-end
-
-return {
-	Swing = event("Swing"),
-	BuyItem = event("BuyItem"),
-	SaveSettings = event("SaveSettings"),
-}
-```
-
-## Rate limit (`src/shared/RateLimit.luau`, pure, so it can be tested)
-
-```lua
---!strict
--- A token bucket per key: `capacity` requests at once, refilled at `perSecond`.
-export type Limiter = { allow: (self: Limiter, key: any, now: number) -> boolean }
-
-local RateLimit = {}
-
-function RateLimit.new(capacity: number, perSecond: number): Limiter
-	local buckets: { [any]: { left: number, at: number } } = {}
-	local limiter = {}
-	function limiter.allow(_self: Limiter, key: any, now: number): boolean
-		local bucket = buckets[key] or { left = capacity, at = now }
-		bucket.left = math.min(capacity, bucket.left + (now - bucket.at) * perSecond)
-		bucket.at = now
-		buckets[key] = bucket
-		if bucket.left < 1 then
-			return false
-		end
-		bucket.left -= 1
-		return true
-	end
-	return limiter :: Limiter
-end
-
-return RateLimit
-```
-
-Clear a player's bucket when they leave, or key the buckets weakly (`setmetatable(buckets,
-{ __mode = "k" })`).
+For a number that may have decimals, `x == x and math.abs(x) ~= math.huge` tests that it is finite.
+Luau has `math.isfinite` for it, but selene 0.33.0 does not know that function and reports an error.
 
 ## A handler
 
 ```lua
+--!strict
+local Players = game:GetService("Players")
+
+local PlayerData = require("./PlayerData")
+local RateLimit = require("@game/ReplicatedStorage/Shared/RateLimit")
+local Remotes = require("@game/ReplicatedStorage/Shared/Remotes")
+
 local buyLimit = RateLimit.new(3, 2)
+Players.PlayerRemoving:Connect(function(player)
+	buyLimit:forget(player)
+end)
 
 Remotes.BuyItem.OnServerEvent:Connect(function(player: Player, itemId: unknown)
 	if not buyLimit:allow(player, os.clock()) then
 		return
 	end
-	if typeof(itemId) ~= "number" or itemId ~= itemId or itemId % 1 ~= 0 then
-		return
+	if typeof(itemId) ~= "number" or itemId % 1 ~= 0 then
+		return -- also NaN and infinity: their remainder is NaN
 	end
-	local item = Shop.items[itemId] -- the server's own table decides what exists and its price
+	local item = Shop.items[itemId] -- your own server table: what exists and what it costs
 	local data = PlayerData.get(player)
 	if not item or not data or data.coins < item.price then
 		return
@@ -107,5 +68,5 @@ Remotes.BuyItem.OnServerEvent:Connect(function(player: Player, itemId: unknown)
 end)
 ```
 
-Real money goes through `MarketplaceService.ProcessReceipt` on the server, never through a
-remote, and the receipt id is stored with the purchase so a retry cannot grant it twice.
+Real money goes through a receipt handler on the server, never through a
+remote; `data.md` has the handler.

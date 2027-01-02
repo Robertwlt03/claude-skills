@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Star Catcher</title>
+<body style="margin:0;background:#0b1026;text-align:center">
+<canvas id="c" width="400" height="600"></canvas>
+<script>
+const c = document.getElementById("c"), g = c.getContext("2d");
+let basket = 200, stars = [], score = 0, left = 60;
+let started = Date.now();
+
+c.addEventListener("pointermove", e => { basket = e.offsetX; });
+
+function loop() {
+  left = 60 - (Date.now() - started) / 1000;
+  g.fillStyle = "#0b1026";
+  g.fillRect(0, 0, 400, 600);
+  if (left <= 0) {
+    g.fillStyle = "white";
+    g.font = "32px sans-serif";
+    g.fillText("Time! Score: " + score, 80, 300);
+    return;
+  }
+  if (Math.random() < 0.03) {
+    stars.push({ x: Math.random() * 380 + 10, y: 0, gold: Math.random() < 0.1 });
+  }
+  for (const s of stars) {
+    s.y += 5;
+    if (s.y > 560 && s.y < 590 && Math.abs(s.x - basket) < 70) {
+      score += s.gold ? 5 : 1;
+      s.y = 9999;
+    }
+    g.fillStyle = s.gold ? "gold" : "white";
+    g.fillRect(s.x - 6, s.y - 6, 12, 12);
+  }
+  g.fillStyle = "#c98b4a";
+  g.fillRect(basket - 60, 570, 120, 20);
+  g.fillStyle = "white";
+  g.font = "20px sans-serif";
+  g.fillText(score + "   " + Math.ceil(left) + " s", 170, 30);
+  requestAnimationFrame(loop);
+}
+loop();
+</script>

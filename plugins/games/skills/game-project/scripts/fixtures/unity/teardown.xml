@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" duration="0.5">
+  <test-suite type="TestFixture" id="1000" name="SaveTests" fullname="Game.Tests.SaveTests" testcasecount="1" runstate="Runnable" result="Failed" label="Error" site="TearDown">
+    <failure><message><![CDATA[TearDown : System.IO.IOException : in use]]></message></failure>
+    <test-case id="1001" name="Saves" fullname="Game.Tests.SaveTests.Saves" runstate="Runnable" result="Passed" duration="0.1" />
+  </test-suite>
+</test-run>

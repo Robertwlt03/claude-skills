@@ -1,62 +1,67 @@
-# Tests, CI and the project's CLAUDE.md
+# Checks, tests, CI and the project's CLAUDE.md
+
+## One command
+
+`node tools/check-game.mjs --minimum 34` in the project runs everything a disk can show:
+
+| Step | Finds |
+|---|---|
+| build | a place that does not build; it also writes a new build mark |
+| tree | a `require` that finds nothing in the game, two children with one name, `Init` with a capital: all three build without a word |
+| format, lint | StyLua and selene over `src` and `tests` |
+| types | `luau-lsp analyze` with Roblox's definitions |
+| tests | `lune run tests/run`; fewer than `--minimum` is a failure, and so is none |
+
+`PASS`, `FAIL` and `NOT RUN` end with 0, 1 and 2. A missing tool, or one that does not start, is NOT
+RUN: never report it as passed. The log and `check-result.json` lie in `build/`.
+
+`luau-lsp analyze` does not fetch Roblox's definitions. Ask the user, then save
+`https://luau-lsp.pages.dev/type-definitions/globalTypes.None.d.luau` as `globalTypes.d.luau` in the
+project. Git leaves it out, and it ages: when the check does not know a new property that the docs
+have, fetch it again before doubting the code.
 
 ## Tests
 
-Jest Roblox (`roblox/jest` and `roblox/jest-globals` as Wally dev dependencies) runs `*.spec.luau`
-files in `__tests__` folders next to the code they test. Test the logic that does not need the
-engine first: data defaults and migration, the rate limiter, validation helpers, game rules. A
-small runner script (for example `tests/RunTests.server.luau`) calls Jest's `runCLI` on the test
-roots and errors when a test fails. It and `DevPackages` are mapped only in `test.project.json`,
-so they never ship in the published place.
+- **Without Studio (`tests/`)**: the rules of the game, saving, purchases and validation. Keep such
+  code in modules that get what they need as arguments. A test file `tests/<name>.test.luau` returns
+  a list of `{ "what must hold", function(world) ... end }`; `saves.test.luau` shows how to start
+  servers and let time pass. `world.luau` is missing a service? Add the few calls you need.
+- **In the engine**: only what needs physics, real instances or replication. Use Jest Roblox
+  (`roblox/jest` and `roblox/jest-globals` as Wally dev dependencies) with a second project file,
+  `test.project.json`, which adds `DevPackages` and a runner that calls `runCLI` and errors when
+  fewer tests ran than expected. Neither may be in `default.project.json`, or it ships.
 
 ## Workflow (`.github/workflows/ci.yml`)
 
-On every pull request and push to the main branch:
+The template's workflow installs Rokit from its release with a checked checksum, then the pinned
+tools, fetches the definitions and runs the one command on every pull request. It has not run on
+GitHub yet: look at its first run, and say so in the report. Add `wally install` with the first
+package.
 
-1. Check out the code. Pin every action to a commit, not a tag.
-2. Install Rokit with its install script from the Rokit repository (`scripts/install.sh`), then
-   run `rokit install --no-trust-check` and `wally install`.
-3. `stylua --check src`, then `selene src`.
-4. `rojo sourcemap default.project.json --output sourcemap.json`, download Roblox's type
-   definitions as the luau-lsp README names them, then `luau-lsp analyze` with the sourcemap and
-   the definitions on `src`.
-5. `rojo build default.project.json --output game.rbxl` (proves the shipped place builds), and
-   `rojo build test.project.json --output test.rbxl`.
-6. Tests in the cloud, only when the secret `ROBLOX_API_KEY` exists: upload `test.rbxl` to a test
-   place and run the test runner through the Open Cloud Luau Execution API (task scope
-   `universe.place.luau-execution-session:write`, plus `universe.places:write` for the upload),
-   as Roblox's `place-ci-cd-demo` repository shows. Use a `concurrency` group: the API allows 5
-   new tasks a minute and 10 open tasks a place. The universe and place ids are repository
-   variables.
+Tests in the cloud are the user's choice, and only when the secret `ROBLOX_API_KEY` exists: save a
+build of `test.project.json` as a new version of a place in a **separate test game** with `rojo
+upload --skip-publish`, and run the test runner through the Open Cloud Luau Execution API. The key
+needs `universe-places:write` and `universe.place.luau-execution-session:write`, for the test game
+only, and never `universe:publish`. Without `--skip-publish`, `rojo upload` publishes. Roblox's
+`place-ci-cd-demo` repository shows the calls (archived, last changed in 2024, so check each one
+against the current docs). Use a `concurrency` group: the API allows 5 new tasks a minute and 10
+running tasks a place, each at most 5 minutes. The universe and place ids are repository variables.
 
-Deploying to the live place is a separate, manual workflow the user adds when they want it.
+Say in the report which jobs never ran. Deploying to the live place is a separate, manual workflow
+the user adds when they want it.
+
+## Prove that the checks can fail
+
+A green check that cannot turn red is worth nothing. Where the tools run, plant one fault at a
+time, see the check fail, and take it out again: a badly indented line for StyLua, an unused
+variable for selene, `local x: number = "a"` for the type check, a wrong expected value for the
+tests.
 
 ## The project's CLAUDE.md
 
-Write it in the project root, in English, short:
+The generator writes it from `assets/template/CLAUDE.template.md`: what to read before writing Luau,
+the commands, the rules, and a table of what looks unused or doubled but must stay. Fill in the
+sentence about the game.
 
-```markdown
-# <Game name>
-
-<One sentence: what the game is and for whom.>
-
-## Before writing Luau
-
-- Read https://create.roblox.com/docs/best-practices.json and use what it marks stable.
-- Never use an API listed in https://create.roblox.com/docs/reference/engine/deprecated.md.
-- Look up anything unsure with https://create.roblox.com/docs/api/search?q=<words> or a docs
-  page with `.md` appended.
-
-## Commands
-
-- Tools: `rokit install`, packages: `wally install`
-- Live sync: `rojo serve` (Studio: Rojo plugin, connect)
-- Checks: `stylua --check src`, `selene src`, `luau-lsp analyze` (see the CI workflow)
-- Build: `rojo build -o game.rbxl`
-
-## Rules
-
-- `--!strict` in every file; the server decides, remotes are checked (see src/shared/Remotes).
-- Player data only through src/server/PlayerData; never `SetAsync`.
-- Studio MCP: read and playtest freely; never publish.
-```
+The table is the part a later session cannot work out from the code, so fill it with what this
+project really has. A row without a proof is the next test to write.

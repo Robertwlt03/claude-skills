@@ -1,0 +1,5 @@
+file,source,author,license,url,ai_used,ai_tool,changes,checked_on,ok,ai_input_allowed,sha256,style_version,made_from,no_sale_in
+art/export/sprites/held.png,own,Mia Example,own work,,no,,,2026-12-20,yes,no,8f5a6c83ecbffbb41b6056860246696f315002034ee964a62943b03c5792ac43,1,,
+art/export/sprites/truhe.png,own,Mia Example,own work,,yes,Some 3D Model 2.1,drawn over a rendered mesh,2026-12-20,yes,no,1d826a0639816ea2b4e18f9114d22cf2e2386f0476e00a1260042bdeb820b403,1,art/raw/truhe_render.png,none
+art/export/sprites/trank.png,Potion Pack,Kim Example,CC0,https://example.com/potions,no,,,2026-12-20,yes,yes,1f4174e3e80a469a67d04a000abd2fe3fddf96c11c20bdc2d32c5c6f09376a1f,1,,none
+art/raw/truhe_render.png,generator,Mia Example,Some 3D Model Community License,https://example.com/model-license,yes,Some 3D Model 2.1,,2026-12-20,yes,no,,,,EU GB KR

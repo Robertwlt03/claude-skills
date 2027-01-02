@@ -1,0 +1,14 @@
+{
+  "name": "boss-gate",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "StartScene": { "$className": "RemoteEvent" },
+      "SceneDone": { "$className": "RemoteEvent" }
+    },
+    "ServerScriptService": { "Server": { "$path": "src/server" } },
+    "StarterPlayer": {
+      "StarterPlayerScripts": { "Client": { "$path": "src/client" } }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "hit",
+  "role": "Light hit, up to four a second, seen from 20 units. Says: the blow landed here.",
+  "main": "star",
+  "distance": 20,
+  "repeat": 4,
+  "duration": 0.45,
+  "palette": {
+    "core": "#FFF3CF",
+    "main": "#FFB32B",
+    "edge": "#E5531D",
+    "dark": "#4A1B16"
+  },
+  "layers": [
+    {
+      "name": "shadow",
+      "job": "dark star behind the bright one, so the shape holds on light ground",
+      "texture": "spark",
+      "count": 1,
+      "low": 1,
+      "life": [0.26, 0.26],
+      "size": [[0, 4.8], [0.25, 8], [1, 5]],
+      "alpha": [[0, 1], [0.8, 0.9], [1, 0]],
+      "color": [[0, "edge"], [1, "dark"]],
+      "blend": "normal",
+      "align": "camera"
+    },
+    {
+      "name": "star",
+      "job": "main shape: where the blow landed",
+      "texture": "spark",
+      "count": 1,
+      "low": 1,
+      "life": [0.22, 0.22],
+      "size": [[0, 3.6], [0.25, 5.8], [1, 2]],
+      "alpha": [[0, 1], [0.8, 1], [1, 0]],
+      "color": [[0, "core"], [0.5, "core"], [1, "main"]],
+      "blend": "normal",
+      "align": "camera"
+    },
+    {
+      "name": "sparks",
+      "job": "direction of the blow",
+      "texture": "streak",
+      "count": 6,
+      "low": 3,
+      "life": [0.26, 0.4],
+      "size": [[0, 3], [0.4, 2.8], [1, 0.6]],
+      "alpha": [[0, 1], [0.7, 1], [1, 0]],
+      "color": [[0, "core"], [0.4, "main"], [1, "edge"]],
+      "blend": "normal",
+      "direction": "forward",
+      "spread": 40,
+      "speed": [24, 42],
+      "drag": 7,
+      "gravity": 14,
+      "align": "velocity"
+    }
+  ]
+}

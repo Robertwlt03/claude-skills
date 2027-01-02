@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: fireball-lags-in-german
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The run finds the causes: rates far above the documented limit, lifetimes of four seconds with large
+  soft smoke, new emitters for every cast, and effects made on the server. Afterwards the fireball has a
+  few layers with few particles, a smaller version for weak devices that keeps its shape, and runs on
+  the clients. Speed and damage are unchanged. The report is German and says that no phone was measured.

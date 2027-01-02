@@ -1,0 +1,10 @@
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+/.best/
+/.check/
+.vs/
+.idea/
+*.sln
+*.slnx

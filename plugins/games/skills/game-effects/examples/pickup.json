@@ -1,0 +1,57 @@
+{
+  "name": "pickup",
+  "role": "Coin collected, up to three a second, seen from 20 units. Says: this one is yours.",
+  "main": "ring",
+  "distance": 20,
+  "repeat": 3,
+  "duration": 0.6,
+  "palette": {
+    "core": "#FFF9D6",
+    "main": "#FFD23C",
+    "edge": "#B4690E"
+  },
+  "layers": [
+    {
+      "name": "rim",
+      "job": "dark line around the ring for light ground",
+      "texture": "ring",
+      "count": 1,
+      "low": 1,
+      "life": [0.3, 0.3],
+      "size": [[0, 2.6], [0.4, 6.9], [1, 7.6]],
+      "alpha": [[0, 1], [0.5, 1], [1, 0]],
+      "color": "edge",
+      "blend": "normal"
+    },
+    {
+      "name": "ring",
+      "job": "main shape: where the coin was",
+      "texture": "ring",
+      "count": 1,
+      "low": 1,
+      "life": [0.26, 0.26],
+      "size": [[0, 2], [0.4, 5.7], [1, 6.4]],
+      "alpha": [[0, 1], [0.5, 1], [1, 0]],
+      "color": [[0, "core"], [0.5, "main"], [1, "main"]],
+      "blend": "normal"
+    },
+    {
+      "name": "sparkle",
+      "job": "up and away: a gain, not a hit",
+      "texture": "spark",
+      "count": 6,
+      "low": 3,
+      "life": [0.35, 0.58],
+      "size": [[0, 1], [0.3, 2.6], [0.7, 2], [1, 0]],
+      "alpha": [[0, 1], [1, 1]],
+      "color": [[0, "core"], [0.5, "main"], [1, "main"]],
+      "blend": "normal",
+      "direction": "up",
+      "spread": 45,
+      "speed": [16, 30],
+      "drag": 5,
+      "turn": [0, 360],
+      "spin": [-180, 180]
+    }
+  ]
+}

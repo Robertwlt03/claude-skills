@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="1" failed="0" inconclusive="0" skipped="2" asserts="0" duration="0.5">
+  <test-suite type="TestSuite" id="1000" name="Spiel" fullname="Spiel" testcasecount="3" runstate="Runnable" result="Passed">
+    <test-case id="1001" name="Loses" fullname="Game.Tests.RulesTests.Loses" runstate="Runnable" result="Passed" duration="0.1" />
+    <test-case id="1002" name="Saves" fullname="Game.Tests.SaveTests.Saves" runstate="Ignored" result="Skipped" label="Ignored" duration="0">
+      <reason><message><![CDATA[later]]></message></reason>
+    </test-case>
+    <test-case id="1003" name="Long" fullname="Game.Tests.SaveTests.Long" runstate="Explicit" result="Skipped" label="Explicit" duration="0" />
+  </test-suite>
+</test-run>
